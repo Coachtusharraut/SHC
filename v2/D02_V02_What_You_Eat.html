@@ -389,13 +389,13 @@
 .proof-card:first-child .proof-copy strong{color:#FFFFFF}
 .proof-card:first-child .proof-copy span{color:#E2EAF0}
 
-/* === SHC v2: Bottom-Right Camera Safe Zone Override === */
+/* === SHC v2.1: Bottom-Right Camera Safe Zone & Vertical Optimization === */
 .webcam-safe {
   top: auto !important;
-  bottom: 24px !important;
-  right: 24px !important;
-  width: 480px !important;
-  height: 280px !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  width: 410px !important;
+  height: 270px !important;
   pointer-events: none !important;
   background: transparent !important;
   z-index: 5 !important;
@@ -414,27 +414,40 @@
   padding-right: 0 !important;
   max-width: 100% !important;
 }
+/* Optimize vertical space: lift slide body up & keep bottom-right camera zone 100% clear */
+.slide {
+  padding-bottom: 265px !important;
+}
+.slide .content,
+.slide .grid,
+.slide .cards,
+.slide .layout,
+.slide .two-col,
+.slide .three-col,
+.slide .cover-layout {
+  max-height: 100% !important;
+  min-height: 0 !important;
+  margin-bottom: 0 !important;
+}
 /* Reserve bottom-right corner so camera does not overlap footer/notes */
 .slide .footer,
 .footer,
 .cover-bottom {
-  right: 520px !important;
+  right: 450px !important;
+  bottom: 24px !important;
 }
 .slide .bottom-note,
 .bottom-note,
 .definition-strip,
 .security-note {
-  max-width: calc(100% - 520px) !important;
-  margin-right: 520px !important;
+  max-width: calc(100% - 440px) !important;
+  margin-right: 440px !important;
 }
-/* Slightly tighten bottom padding & keep lower-right content clear */
-.slide .content,
-.slide .grid,
-.slide .cards {
-  padding-right: 0 !important;
-  padding-bottom: 12px !important;
+/* Keep cover slides balanced above the camera zone */
+.slide.cover {
+  padding-bottom: 265px !important;
 }
-/* === End SHC v2 Override === */
+/* === End SHC v2.1 Override === */
 </style></head><body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage" aria-label="Smart Health Club Day 2 Video 2 — What You Eat"><section class="slide cover" data-index="0" data-label="DAY 2 · VIDEO 2 · WHAT YOU EAT">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="kicker-line">DAY 2 · VIDEO 2 · WHAT YOU EAT</div>

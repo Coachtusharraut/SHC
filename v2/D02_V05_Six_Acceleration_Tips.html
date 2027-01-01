@@ -99,13 +99,13 @@ h1{font-size:64px;line-height:1.08;letter-spacing:-2px;color:var(--navy);max-wid
 @media(max-width:900px){.app{padding:6px}.stage-wrap{width:calc(100vw - 12px);border-radius:14px}.controls{width:calc(100vw - 16px)}.help{font-size:11px}.ctrl{padding:7px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* === SHC v2: Bottom-Right Camera Safe Zone Override === */
+/* === SHC v2.1: Bottom-Right Camera Safe Zone & Vertical Optimization === */
 .webcam-safe {
   top: auto !important;
-  bottom: 24px !important;
-  right: 24px !important;
-  width: 480px !important;
-  height: 280px !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  width: 410px !important;
+  height: 270px !important;
   pointer-events: none !important;
   background: transparent !important;
   z-index: 5 !important;
@@ -124,27 +124,40 @@ h1{font-size:64px;line-height:1.08;letter-spacing:-2px;color:var(--navy);max-wid
   padding-right: 0 !important;
   max-width: 100% !important;
 }
+/* Optimize vertical space: lift slide body up & keep bottom-right camera zone 100% clear */
+.slide {
+  padding-bottom: 265px !important;
+}
+.slide .content,
+.slide .grid,
+.slide .cards,
+.slide .layout,
+.slide .two-col,
+.slide .three-col,
+.slide .cover-layout {
+  max-height: 100% !important;
+  min-height: 0 !important;
+  margin-bottom: 0 !important;
+}
 /* Reserve bottom-right corner so camera does not overlap footer/notes */
 .slide .footer,
 .footer,
 .cover-bottom {
-  right: 520px !important;
+  right: 450px !important;
+  bottom: 24px !important;
 }
 .slide .bottom-note,
 .bottom-note,
 .definition-strip,
 .security-note {
-  max-width: calc(100% - 520px) !important;
-  margin-right: 520px !important;
+  max-width: calc(100% - 440px) !important;
+  margin-right: 440px !important;
 }
-/* Slightly tighten bottom padding & keep lower-right content clear */
-.slide .content,
-.slide .grid,
-.slide .cards {
-  padding-right: 0 !important;
-  padding-bottom: 12px !important;
+/* Keep cover slides balanced above the camera zone */
+.slide.cover {
+  padding-bottom: 265px !important;
 }
-/* === End SHC v2 Override === */
+/* === End SHC v2.1 Override === */
 </style></head>
 <body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage">
 <section class="slide active" aria-hidden="false">
