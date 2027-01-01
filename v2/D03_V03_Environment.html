@@ -629,6 +629,64 @@ body{width:100vw;height:100dvh}
  .slide.cover .content.cover-intro{flex-basis:390px;height:390px;margin-top:18px}
  .slide.cover .intro-mark b{font-size:34px}
 }
+
+/* Override legacy slide-specific offsets: consistent content starts directly after each subtitle */
+.slide[data-slide] .content{
+  position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+  flex:1 1 auto!important;min-height:0!important;width:auto!important;max-width:none!important;
+  margin:22px 0 0!important;padding:0 470px 0 24px!important;
+  display:flex!important;align-items:flex-start!important;justify-content:center!important;
+  box-sizing:border-box!important;overflow:visible!important;
+}
+.slide[data-slide] h1{
+  margin:10px 0 0!important;max-width:1450px!important;
+  color:var(--navy)!important;opacity:1!important;
+  font:900 68px/1.04 Manrope,sans-serif!important;letter-spacing:-.045em!important;
+}
+.slide[data-slide] .sub{
+  margin:10px 0 0!important;max-width:1350px!important;
+  color:var(--muted)!important;opacity:1!important;
+  font:500 24px/1.3 Inter,sans-serif!important;
+}
+.slide[data-slide] .content>div{width:100%;max-width:100%;min-width:0}
+.slide[data-slide] .story-layout,
+.slide[data-slide] .compare-layout,
+.slide[data-slide] .mithai-layout,
+.slide[data-slide] .science-layout,
+.slide[data-slide] .willpower-layout,
+.slide[data-slide] .people-layout,
+.slide[data-slide] .kitchen-layout,
+.slide[data-slide] .snack-layout,
+.slide[data-slide] .digital-layout,
+.slide[data-slide] .engineer-layout,
+.slide[data-slide] .challenge-layout,
+.slide[data-slide] .closing-layout{height:450px;max-height:100%;min-height:0}
+.slide.cover{background:var(--navy)!important;color:#fff!important}
+.slide.cover .brand-meta b{color:#fff!important}
+.slide.cover .brand-meta span{color:#D8E2E8!important}
+.slide.cover .tag{color:#A8CDAA!important}
+.slide.cover h1{font:900 84px/1.04 Manrope,sans-serif!important;color:#fff!important;max-width:1500px!important}
+.slide.cover .sub{font:500 27px/1.3 Inter,sans-serif!important;color:#D8E2E8!important}
+.slide.cover .content.cover-intro{
+  position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+  flex:0 0 440px!important;height:440px!important;max-height:440px!important;
+  margin:24px 0 0!important;padding:0 470px 0 24px!important;
+  display:grid!important;grid-template-columns:.92fr 1.08fr!important;gap:28px!important;
+  align-items:stretch!important;overflow:visible!important;
+}
+.slide.cover .intro-mark,.slide.cover .intro-photo{width:100%;height:100%;min-height:0;max-height:none;box-sizing:border-box}
+.slide.cover .intro-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.slide .footer{right:510px!important;bottom:24px!important;left:82px!important}
+.slide .webcam-safe{right:46px!important;bottom:76px!important;top:auto!important;width:430px!important;height:265px!important}
+.speaker-notes{display:none!important;visibility:hidden!important}
+@media(max-height:760px){
+ .slide[data-slide] .content{margin-top:16px!important}
+ .slide[data-slide] h1{font-size:56px!important}
+ .slide[data-slide] .sub{font-size:21px!important}
+ .slide.cover h1{font-size:70px!important}
+ .slide.cover .content.cover-intro{flex-basis:390px!important;height:390px!important}
+ .slide[data-slide] .story-layout,.slide[data-slide] .compare-layout,.slide[data-slide] .mithai-layout,.slide[data-slide] .science-layout,.slide[data-slide] .willpower-layout,.slide[data-slide] .people-layout,.slide[data-slide] .kitchen-layout,.slide[data-slide] .snack-layout,.slide[data-slide] .digital-layout,.slide[data-slide] .engineer-layout,.slide[data-slide] .challenge-layout,.slide[data-slide] .closing-layout{height:390px}
+}
 </style>
 <style id="shc-v2-clean-layout">
 /* SHC v2: Clean lower-right video safe zone (410x265) + consistent branding ONLY.
