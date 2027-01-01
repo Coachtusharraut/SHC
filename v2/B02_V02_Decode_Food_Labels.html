@@ -910,7 +910,7 @@ slides[0].classList.add('active');render();
     if (tryPrevious(e)) return;
     setTimeout(() => sync(true), 10);
   }, true);
-  let sx = 0, sy = 0, tracking = false;
+  let sx = 0, sy = 0, tracking = false, lastPointerHandledAt = 0;
   wrap.addEventListener('pointerdown', e => {
     if (e.target && e.target.closest && e.target.closest('button,a,input,textarea')) return;
     sx = e.clientX; sy = e.clientY; tracking = true;
@@ -920,6 +920,7 @@ slides[0].classList.add('active');render();
     tracking = false;
     const dx = e.clientX - sx, dy = e.clientY - sy;
     if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+      lastPointerHandledAt = Date.now();
       if (dx < 0) { if (!tryNext(e)) setTimeout(() => sync(false), 10); }
       else { if (!tryPrevious(e)) setTimeout(() => sync(true), 10); }
     }
@@ -931,6 +932,7 @@ slides[0].classList.add('active');render();
   }, {capture:true,passive:true});
   wrap.addEventListener('touchend', e => {
     if (!touchTracking || !e.changedTouches || e.changedTouches.length !== 1) { touchTracking = false; return; }
+    if (Date.now() - lastPointerHandledAt < 450) { touchTracking = false; e.stopImmediatePropagation(); return; }
     const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
     touchTracking = false;
     if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.15) {
