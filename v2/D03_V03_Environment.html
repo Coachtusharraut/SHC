@@ -295,8 +295,9 @@ html, body {
   margin-right: 440px !important;
 }
 /* === End SHC v2 DNA === */
-</style><style id="shc-v2-layout">
-/* === SHC v2 FINAL: True L-Shaped Layout (Full Upper-Right + Full Bottom-Left + Empty Bottom-Right Webcam) === */
+</style>
+<style id="shc-v2-layout">
+/* === SHC v2 FINAL: Zero-Overlap L-Shaped Layout === */
 html body .stage .slide:not(.cover) .lesson-tag,
 html body .stage .slide:not(.cover) .eyebrow,
 html body .stage .slide:not(.cover) .tag {
@@ -305,33 +306,46 @@ html body .stage .slide:not(.cover) .tag {
   width: auto !important;
   max-width: 1758px !important;
 }
-/* Expand titles and subtitles across FULL width (eliminates blank upper-right!) */
+/* Full-width titles & subtitles (no blank upper-right!) */
 html body .stage .slide:not(.cover) .slide-title,
 html body .stage .slide:not(.cover) h1,
 html body .stage .slide:not(.cover) h2.title {
-  width: 1758px !important;
+  width: auto !important;
   max-width: 1758px !important;
   padding-right: 0 !important;
-  right: auto !important;
+  right: 82px !important;
 }
 html body .stage .slide:not(.cover) .slide-subtitle,
 html body .stage .slide:not(.cover) .sub,
 html body .stage .slide:not(.cover) .subtitle,
 html body .stage .slide:not(.cover) .lead {
-  width: 1758px !important;
+  width: auto !important;
   max-width: 1758px !important;
   padding-right: 0 !important;
-  right: auto !important;
+  right: 82px !important;
 }
 html body .stage .slide.cover .hero-title,
 html body .stage .slide.cover .cover-left,
 html body .stage .slide.cover .hero-lead,
 html body .stage .slide.cover .hero-sub {
-  max-width: 1720px !important;
-  width: auto !important;
-  padding-right: 0 !important;
+  max-width: 1700px !important;
+  padding-right: 36px !important;
 }
-/* Upper-right safe corner is now completely FREE for titles/content */
+/* Generous pill / cover-card right padding */
+html body .stage .slide.cover .hero-sub {
+  padding: 22px 40px 22px 28px !important;
+}
+/* Logo box always displays crisp rounded-square logo */
+html body .stage .logo-box {
+  border-radius: 24px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 9px 24px rgba(11, 36, 56, 0.08) !important;
+  overflow: hidden !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 6px !important;
+}
+/* Bottom-right webcam safe zone ONLY (~410x265 on 1920x1080) */
 html body .stage .webcam-safe {
   top: auto !important;
   bottom: 18px !important;
@@ -342,7 +356,7 @@ html body .stage .webcam-safe {
   background: transparent !important;
   z-index: 20 !important;
 }
-/* L-shaped bottom zone: keep footer & bottom strips LEFT of webcam (bottom-left stays FULL!) */
+/* Footer & bottom notes stay cleanly LEFT of webcam */
 html body .stage .slide .footer,
 html body .stage .footer,
 html body .stage .slide .cover-bottom {
@@ -367,38 +381,40 @@ html body .stage .slide .response-strip {
   width: auto !important;
   margin-right: 375px !important;
 }
-/* Content sits slightly tighter beneath wide single-line titles & uses full upper width */
+/* Prevent fixed min-height cards from overflowing & colliding with footer/siblings */
 html body .stage .slide:not(.cover) .content {
+  top: 376px !important;
+  bottom: 100px !important;
   left: 80px !important;
   right: 82px !important;
-  top: 392px !important;
-  bottom: 108px !important;
   width: auto !important;
   max-width: 1758px !important;
-  padding-right: 0 !important;
+  overflow: hidden !important;
 }
-/* Multi-column right-edge clearance: keep lower-right column above webcam without emptying bottom-left */
-html body .stage .slide:not(.cover) .content > .cards-3,
-html body .stage .slide:not(.cover) .content > .cards,
-html body .stage .slide:not(.cover) .content > .grid,
-html body .stage .slide:not(.cover) .content > .choice-grid,
-html body .stage .slide:not(.cover) .content > .scene-grid,
-html body .stage .slide:not(.cover) .content > .compare-grid,
-html body .stage .slide:not(.cover) .content > .bedroom-panels,
-html body .stage .slide:not(.cover) .content > .care-grid,
-html body .stage .slide:not(.cover) .content > .support-grid,
-html body .stage .slide:not(.cover) .content > .movement-grid,
-html body .stage .slide:not(.cover) .content > .environment-grid,
-html body .stage .slide:not(.cover) .content > .recap-grid,
-html body .stage .slide:not(.cover) .content > .card-grid {
-  max-height: 410px !important;
-  align-items: stretch !important;
+html body .stage .slide:not(.cover) .content .card,
+html body .stage .slide:not(.cover) .content .panel-main,
+html body .stage .slide:not(.cover) .content .link-panel,
+html body .stage .slide:not(.cover) .content .gst-stamp,
+html body .stage .slide:not(.cover) .content .call-visual,
+html body .stage .slide:not(.cover) .content .community-card,
+html body .stage .slide:not(.cover) .content .recap-card,
+html body .stage .slide:not(.cover) .content .next-box,
+html body .stage .slide:not(.cover) .content .detail-card {
+  min-height: 0 !important;
+  box-sizing: border-box !important;
 }
-/* Keep cover bottom-right clear of webcam while keeping cover text wide & balanced */
-html body .stage .slide.cover .cover-art,
-html body .stage .slide.cover .hero-art {
-  top: 180px !important;
-  bottom: 300px !important;
+/* Fix D02_V04 Slide 5 SCN circle overlapping "BRAIN" text */
+html body .stage .brain-outline {
+  align-items: start !important;
+  padding-top: 26px !important;
+}
+html body .stage .scn-pin {
+  bottom: 84px !important;
+  left: 143px !important;
+}
+html body .stage .hypothalamus {
+  bottom: 28px !important;
+  left: 98px !important;
 }
 /* Bonus/roadmap lower rows stay strictly in the bottom-left 1360px band */
 html body .stage .slide .bonus-row,
@@ -413,7 +429,7 @@ html body .stage .slide .bonus-list {
 <body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage">
 <section class="slide active" aria-hidden="false">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">DAY 3 · VIDEO 3 · STEP 6 — ENVIRONMENT</div>
  <h1>Your environment shapes your daily choices.</h1><p class="sub">Step 6 is about making the supportive choice easier to notice and access.</p>
  <div class="content">
@@ -431,7 +447,7 @@ html body .stage .slide .bonus-list {
 
 <section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">THE RESULT</div>
  <h1>Leave with one visible Environment Reset Map.</h1><p class="sub">By the end of this lesson, you will have a specific change—not just another list of tips.</p>
  <div class="content">
@@ -447,7 +463,7 @@ html body .stage .slide .bonus-list {
 
 <section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">STEP 6 · THE APPROVED MODEL</div>
  <h1>Step 6 has three parts.</h1><p class="sub">These are the three environment areas already defined in your six-step model.</p>
  <div class="content">
@@ -463,7 +479,7 @@ html body .stage .slide .bonus-list {
 
 <section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">ENVIRONMENT AUDIT</div>
  <h1>Start with the places where your day happens.</h1><p class="sub">Think about a normal weekday—not an ideal day.</p>
  <div class="content">
@@ -478,7 +494,7 @@ html body .stage .slide .bonus-list {
 
 <section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">AREA 1 · PEOPLE</div>
  <h1>People around you can support the routine.</h1><p class="sub">Start with one small, specific request or shared action.</p>
  <div class="content">
@@ -493,7 +509,7 @@ html body .stage .slide .bonus-list {
 
 <section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">AREA 2 · PHYSICAL SPACES</div>
  <h1>Make your physical space more supportive.</h1><p class="sub">Use the physical space you already have; a costly makeover is not required.</p>
  <div class="content">
@@ -508,7 +524,7 @@ html body .stage .slide .bonus-list {
 
 <section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">AREA 2 · YOUR WORKSPACE</div>
  <h1>Your work area is part of your environment.</h1><p class="sub">An engineer's desk can either support the intended routine or make it easy to forget.</p>
  <div class="content">
@@ -523,7 +539,7 @@ html body .stage .slide .bonus-list {
 
 <section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">AREA 3 · DIGITAL SURROUNDINGS</div>
  <h1>Your digital surroundings matter too.</h1><p class="sub">The phone and laptop are part of the environment you interact with every day.</p>
  <div class="content">
@@ -538,7 +554,7 @@ html body .stage .slide .bonus-list {
 
 <section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">WORKED EXAMPLE · ILLUSTRATIVE</div>
  <h1>See the difference: before and after.</h1><p class="sub">One small environmental adjustment can make the intended action easier to carry out.</p>
  <div class="content">
@@ -553,7 +569,7 @@ html body .stage .slide .bonus-list {
 
 <section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">ENGINEER'S DAY · APPLY THE STEP</div>
  <h1>A familiar workday gives us a useful example.</h1><p class="sub">Imagine a project engineer who wants to keep one planned movement break.</p>
  <div class="content">
@@ -568,7 +584,7 @@ html body .stage .slide .bonus-list {
 
 <section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">PRACTICE · FIND THE FRICTION</div>
  <h1>Find the obstacle—not someone to blame.</h1><p class="sub">Use these three questions to understand one difficult moment in your routine.</p>
  <div class="content">
@@ -584,7 +600,7 @@ html body .stage .slide .bonus-list {
 
 <section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">MAKE ONE CHANGE</div>
  <h1>Choose one adjustment—not a full makeover.</h1><p class="sub">A small change you complete is more useful than a perfect redesign you never start.</p>
  <div class="content">
@@ -600,7 +616,7 @@ html body .stage .slide .bonus-list {
 
 <section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">CAPSTONE · YOUR RESULT</div>
  <h1>Build your Environment Reset Map.</h1><p class="sub">This is the visible result you will submit for Day 3 Video 3.</p>
  <div class="content">
@@ -618,7 +634,7 @@ html body .stage .slide .bonus-list {
 
 <section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">CAPSTONE · COMPLETED EXAMPLE</div>
  <h1>Here is what a completed map could look like.</h1><p class="sub">This example is illustrative; your answer should describe your own surroundings.</p>
  <div class="content">
@@ -636,7 +652,7 @@ html body .stage .slide .bonus-list {
 
 <section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">QUALITY CHECK</div>
  <h1>A good map is specific and realistic.</h1><p class="sub">Before you submit, check these four points.</p>
  <div class="content">
@@ -652,7 +668,7 @@ html body .stage .slide .bonus-list {
 
 <section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">YOUR ACTIONS NOW</div>
  <h1>Complete and submit your Step 6 capstone.</h1><p class="sub">Finish the Environment Reset Map before moving to the next video.</p>
  <div class="content">

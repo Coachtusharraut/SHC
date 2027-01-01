@@ -764,8 +764,9 @@ html, body {
   margin-right: 440px !important;
 }
 /* === End SHC v2 DNA === */
-</style><style id="shc-v2-layout">
-/* === SHC v2 FINAL: True L-Shaped Layout (Full Upper-Right + Full Bottom-Left + Empty Bottom-Right Webcam) === */
+</style>
+<style id="shc-v2-layout">
+/* === SHC v2 FINAL: Zero-Overlap L-Shaped Layout === */
 html body .stage .slide:not(.cover) .lesson-tag,
 html body .stage .slide:not(.cover) .eyebrow,
 html body .stage .slide:not(.cover) .tag {
@@ -774,33 +775,46 @@ html body .stage .slide:not(.cover) .tag {
   width: auto !important;
   max-width: 1758px !important;
 }
-/* Expand titles and subtitles across FULL width (eliminates blank upper-right!) */
+/* Full-width titles & subtitles (no blank upper-right!) */
 html body .stage .slide:not(.cover) .slide-title,
 html body .stage .slide:not(.cover) h1,
 html body .stage .slide:not(.cover) h2.title {
-  width: 1758px !important;
+  width: auto !important;
   max-width: 1758px !important;
   padding-right: 0 !important;
-  right: auto !important;
+  right: 82px !important;
 }
 html body .stage .slide:not(.cover) .slide-subtitle,
 html body .stage .slide:not(.cover) .sub,
 html body .stage .slide:not(.cover) .subtitle,
 html body .stage .slide:not(.cover) .lead {
-  width: 1758px !important;
+  width: auto !important;
   max-width: 1758px !important;
   padding-right: 0 !important;
-  right: auto !important;
+  right: 82px !important;
 }
 html body .stage .slide.cover .hero-title,
 html body .stage .slide.cover .cover-left,
 html body .stage .slide.cover .hero-lead,
 html body .stage .slide.cover .hero-sub {
-  max-width: 1720px !important;
-  width: auto !important;
-  padding-right: 0 !important;
+  max-width: 1700px !important;
+  padding-right: 36px !important;
 }
-/* Upper-right safe corner is now completely FREE for titles/content */
+/* Generous pill / cover-card right padding */
+html body .stage .slide.cover .hero-sub {
+  padding: 22px 40px 22px 28px !important;
+}
+/* Logo box always displays crisp rounded-square logo */
+html body .stage .logo-box {
+  border-radius: 24px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 9px 24px rgba(11, 36, 56, 0.08) !important;
+  overflow: hidden !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 6px !important;
+}
+/* Bottom-right webcam safe zone ONLY (~410x265 on 1920x1080) */
 html body .stage .webcam-safe {
   top: auto !important;
   bottom: 18px !important;
@@ -811,7 +825,7 @@ html body .stage .webcam-safe {
   background: transparent !important;
   z-index: 20 !important;
 }
-/* L-shaped bottom zone: keep footer & bottom strips LEFT of webcam (bottom-left stays FULL!) */
+/* Footer & bottom notes stay cleanly LEFT of webcam */
 html body .stage .slide .footer,
 html body .stage .footer,
 html body .stage .slide .cover-bottom {
@@ -836,38 +850,40 @@ html body .stage .slide .response-strip {
   width: auto !important;
   margin-right: 375px !important;
 }
-/* Content sits slightly tighter beneath wide single-line titles & uses full upper width */
+/* Prevent fixed min-height cards from overflowing & colliding with footer/siblings */
 html body .stage .slide:not(.cover) .content {
+  top: 446px !important;
+  bottom: 100px !important;
   left: 80px !important;
   right: 82px !important;
-  top: 392px !important;
-  bottom: 108px !important;
   width: auto !important;
   max-width: 1758px !important;
-  padding-right: 0 !important;
+  overflow: hidden !important;
 }
-/* Multi-column right-edge clearance: keep lower-right column above webcam without emptying bottom-left */
-html body .stage .slide:not(.cover) .content > .cards-3,
-html body .stage .slide:not(.cover) .content > .cards,
-html body .stage .slide:not(.cover) .content > .grid,
-html body .stage .slide:not(.cover) .content > .choice-grid,
-html body .stage .slide:not(.cover) .content > .scene-grid,
-html body .stage .slide:not(.cover) .content > .compare-grid,
-html body .stage .slide:not(.cover) .content > .bedroom-panels,
-html body .stage .slide:not(.cover) .content > .care-grid,
-html body .stage .slide:not(.cover) .content > .support-grid,
-html body .stage .slide:not(.cover) .content > .movement-grid,
-html body .stage .slide:not(.cover) .content > .environment-grid,
-html body .stage .slide:not(.cover) .content > .recap-grid,
-html body .stage .slide:not(.cover) .content > .card-grid {
-  max-height: 410px !important;
-  align-items: stretch !important;
+html body .stage .slide:not(.cover) .content .card,
+html body .stage .slide:not(.cover) .content .panel-main,
+html body .stage .slide:not(.cover) .content .link-panel,
+html body .stage .slide:not(.cover) .content .gst-stamp,
+html body .stage .slide:not(.cover) .content .call-visual,
+html body .stage .slide:not(.cover) .content .community-card,
+html body .stage .slide:not(.cover) .content .recap-card,
+html body .stage .slide:not(.cover) .content .next-box,
+html body .stage .slide:not(.cover) .content .detail-card {
+  min-height: 0 !important;
+  box-sizing: border-box !important;
 }
-/* Keep cover bottom-right clear of webcam while keeping cover text wide & balanced */
-html body .stage .slide.cover .cover-art,
-html body .stage .slide.cover .hero-art {
-  top: 180px !important;
-  bottom: 300px !important;
+/* Fix D02_V04 Slide 5 SCN circle overlapping "BRAIN" text */
+html body .stage .brain-outline {
+  align-items: start !important;
+  padding-top: 26px !important;
+}
+html body .stage .scn-pin {
+  bottom: 84px !important;
+  left: 143px !important;
+}
+html body .stage .hypothalamus {
+  bottom: 28px !important;
+  left: 98px !important;
 }
 /* Bonus/roadmap lower rows stay strictly in the bottom-left 1360px band */
 html body .stage .slide .bonus-row,
@@ -882,7 +898,7 @@ html body .stage .slide .bonus-list {
 <div class="app"><div class="stage-wrap" id="stageWrap">
 <main class="stage" id="stage" aria-label="Smart Health Club Bonus 3 Video 2: Build Your Movement Menu">
 <section class="slide cover active" data-index="0">
-<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="cover-left">
  <div class="cover-eyebrow">BONUS 03 <b>· VIDEO 02 · UNIQUE 6 pH SYSTEM · ACTIVITY / EXERCISE</b></div>
  <h1>Build your movement menu.<br><em>Choose what fits your day.</em></h1>
@@ -911,7 +927,7 @@ html body .stage .slide .bonus-list {
 <div class="notes-data" hidden>Welcome to Bonus 3, Video 2: Build Your Movement Menu. In Video 1, you noticed how sitting can accumulate across a workday. Now we will create a practical menu of choices for different moments: between focus blocks, around meetings, during your commute and at home. Your HCP framework includes stamina/cardio, strength and flexibility, and the principle of choosing movement you enjoy. You do not need to do every option. Select movements that are safe, comfortable and realistic for your body, workspace and schedule. By the end, you will have a personal menu with a backup option for busy days.</div>
 </section>
 <section class="slide" data-index="1">
-<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">THE MOVEMENT MENU</div>
 <h1 class="slide-title move-title">One menu. Different moments in your day.</h1>
 <p class="slide-subtitle">You don't need one perfect workout. You need options that fit real situations.</p>
@@ -925,7 +941,7 @@ html body .stage .slide .bonus-list {
 <div class="notes-data" hidden>Explain that this video moves from awareness into practical options. The learner does not need to do every activity. They will build a personal menu for different contexts. Avoid promising that a specific microbreak prevents disease or prescribing a fixed interval for everyone.</div>
 </section>
 <section class="slide" data-index="2">
-<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">THREE MOVEMENT DIMENSIONS</div>
 <h1 class="slide-title move-title">Build a balanced movement menu.</h1>
 <p class="slide-subtitle">Your HCP framework includes stamina, strength and flexibility.</p>
@@ -939,7 +955,7 @@ html body .stage .slide .bonus-list {
 <div class="notes-data" hidden>Reinforce the three aspects from the user's Canva HCP Exercise/Activity resource. Examples should be adapted to ability, experience and relevant health advice. Do not suggest that a few desk stretches meet all aerobic or strengthening recommendations.</div>
 </section>
 <section class="slide" data-index="3">
-<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">THE 60-SECOND RESET</div>
 <h1 class="slide-title move-title">A tiny reset between focus blocks.</h1>
 <p class="slide-subtitle">Use a short transition to change posture and move comfortably.</p>
@@ -954,7 +970,7 @@ html body .stage .slide .bonus-list {
 <div class="notes-data" hidden>This is an optional example. Choose movements that feel comfortable for you. Sit or stand as it suits you, and stop if you feel pain or dizzy.</div>
 </section>
 <section class="slide" data-index="4">
-<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">DESK-FRIENDLY OPTIONS</div>
 <h1 class="slide-title move-title">Choose a movement that fits your space.</h1>
 <p class="slide-subtitle">You can move without turning your workstation into a gym.</p>
@@ -968,7 +984,7 @@ html body .stage .slide .bonus-list {
 <div class="notes-data" hidden>Choose a comfortable option for your body. If you have an injury or movement restriction, ask your doctor what is suitable.</div>
 </section>
 <section class="slide" data-index="5">
-<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">MEETINGS AND CALLS</div>
 <h1 class="slide-title move-title">Turn transitions into movement opportunities.</h1>
 <p class="slide-subtitle">Keep movement professional, practical and respectful of the meeting.</p>
@@ -983,7 +999,7 @@ html body .stage .slide .bonus-list {
 <div class="notes-data" hidden>Offer meeting transitions as optional cues. Do not encourage walking during video calls if it distracts, creates a trip hazard or violates workplace expectations. Never use a phone while walking near traffic or stairs.</div>
 </section>
 <section class="slide" data-index="6">
-<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">COMMUTE AND HOME</div>
 <h1 class="slide-title move-title">Movement doesn't end when work ends.</h1>
 <p class="slide-subtitle">Choose realistic options across travel and everyday life.</p>
@@ -997,7 +1013,7 @@ html body .stage .slide .bonus-list {
 <div class="notes-data" hidden>You can add movement during travel, work, household tasks and leisure. Choose safe options that fit your surroundings and your preferences.</div>
 </section>
 <section class="slide" data-index="7">
-<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">MATCH THE MOMENT</div>
 <h1 class="slide-title move-title">Build options for your real workday.</h1>
 <p class="slide-subtitle">A good menu includes a plan A and a plan B.</p>
@@ -1010,7 +1026,7 @@ html body .stage .slide .bonus-list {
 <div class="notes-data" hidden>Help learners avoid all-or-nothing thinking. A short movement moment is not equivalent to a full exercise session, but it can be a practical alternative to uninterrupted sitting. Preserve the distinction.</div>
 </section>
 <section class="slide" data-index="8">
-<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">YOUR PERSONAL MENU</div>
 <h1 class="slide-title move-title">Write down your go-to movement options.</h1>
 <p class="slide-subtitle">Make the choice before your calendar fills up.</p>
@@ -1025,7 +1041,7 @@ html body .stage .slide .bonus-list {
 <div class="notes-data" hidden>Invite learners to write their own menu. Encourage a variety of options, but don't require all categories every day. A backup plan reduces the chance of abandoning movement when the schedule changes.</div>
 </section>
 <section class="slide" data-index="9">
-<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">THE 48-HOUR EXPERIMENT</div>
 <h1 class="slide-title move-title">Test two options over the next two days.</h1>
 <p class="slide-subtitle">Notice what fits. Keep what feels sustainable.</p>
@@ -1039,7 +1055,7 @@ html body .stage .slide .bonus-list {
 <div class="notes-data" hidden>Try two comfortable movement options over the next two days. Notice which one fits your workday and feels easiest to repeat.</div>
 </section>
 <section class="slide" data-index="10">
-<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">QUICK RECAP</div>
 <h1 class="slide-title move-title">Build your menu. Keep it flexible.</h1>
 <p class="slide-subtitle">Different moments call for different movement choices.</p>
@@ -1051,7 +1067,7 @@ html body .stage .slide .bonus-list {
 <div class="webcam-safe" aria-hidden="true"></div>
 <div class="notes-data" hidden>Close by summarizing the menu. Video 3 will turn these options into a practical schedule and routine. Remind learners that movement choices should be adapted to their health, ability, workplace and safety.</div>
 </section>
-<section class="slide" data-index="11"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">YOUR NEXT STEP</div><h1 class="slide-title move-title">Choose movements that fit your day.</h1><p class="slide-subtitle">Use a mix of movement that feels comfortable in your space and your schedule.</p><div class="content"><div class="move-grid"><div class="move-card pale reveal"><div class="move-kicker">WALK</div><h3>Move a little more</h3><p>Use short walks or movement breaks between work blocks.</p></div><div class="move-card gold reveal"><div class="move-kicker">STRENGTH</div><h3>Build strength</h3><p>Choose simple strength activities that suit your ability.</p></div><div class="move-card reveal"><div class="move-kicker">FLEXIBILITY</div><h3>Move comfortably</h3><p>Add gentle stretches or mobility moves that feel good.</p></div></div><div class="move-band reveal">Choose comfortable options. Stop if you feel pain or dizzy.</div></div><div class="footer"><span>SMART HEALTH CLUB · DESK JOB MOVEMENT BLUEPRINT</span><span><b>12</b> / 12</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Choose one or two movement options that fit your day. Keep them comfortable and practical. If something causes pain or dizziness, stop and choose another option. Build a routine you can return to during a normal workweek.</div></section>
+<section class="slide" data-index="11"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">YOUR NEXT STEP</div><h1 class="slide-title move-title">Choose movements that fit your day.</h1><p class="slide-subtitle">Use a mix of movement that feels comfortable in your space and your schedule.</p><div class="content"><div class="move-grid"><div class="move-card pale reveal"><div class="move-kicker">WALK</div><h3>Move a little more</h3><p>Use short walks or movement breaks between work blocks.</p></div><div class="move-card gold reveal"><div class="move-kicker">STRENGTH</div><h3>Build strength</h3><p>Choose simple strength activities that suit your ability.</p></div><div class="move-card reveal"><div class="move-kicker">FLEXIBILITY</div><h3>Move comfortably</h3><p>Add gentle stretches or mobility moves that feel good.</p></div></div><div class="move-band reveal">Choose comfortable options. Stop if you feel pain or dizzy.</div></div><div class="footer"><span>SMART HEALTH CLUB · DESK JOB MOVEMENT BLUEPRINT</span><span><b>12</b> / 12</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Choose one or two movement options that fit your day. Keep them comfortable and practical. If something causes pain or dizziness, stop and choose another option. Build a routine you can return to during a normal workweek.</div></section>
 </main></div>
 <div class="controls" aria-label="Presentation status">
 <div class="control-group"><span class="status" id="status">Slide 1 / 13</span><div class="progress"><span id="progressBar"></span></div></div>

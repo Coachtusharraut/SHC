@@ -489,8 +489,9 @@ html, body {
   margin-right: 440px !important;
 }
 /* === End SHC v2 DNA === */
-</style><style id="shc-v2-layout">
-/* === SHC v2 FINAL: True L-Shaped Layout (Full Upper-Right + Full Bottom-Left + Empty Bottom-Right Webcam) === */
+</style>
+<style id="shc-v2-layout">
+/* === SHC v2 FINAL: Zero-Overlap L-Shaped Layout === */
 html body .stage .slide:not(.cover) .lesson-tag,
 html body .stage .slide:not(.cover) .eyebrow,
 html body .stage .slide:not(.cover) .tag {
@@ -499,33 +500,46 @@ html body .stage .slide:not(.cover) .tag {
   width: auto !important;
   max-width: 1758px !important;
 }
-/* Expand titles and subtitles across FULL width (eliminates blank upper-right!) */
+/* Full-width titles & subtitles (no blank upper-right!) */
 html body .stage .slide:not(.cover) .slide-title,
 html body .stage .slide:not(.cover) h1,
 html body .stage .slide:not(.cover) h2.title {
-  width: 1758px !important;
+  width: auto !important;
   max-width: 1758px !important;
   padding-right: 0 !important;
-  right: auto !important;
+  right: 82px !important;
 }
 html body .stage .slide:not(.cover) .slide-subtitle,
 html body .stage .slide:not(.cover) .sub,
 html body .stage .slide:not(.cover) .subtitle,
 html body .stage .slide:not(.cover) .lead {
-  width: 1758px !important;
+  width: auto !important;
   max-width: 1758px !important;
   padding-right: 0 !important;
-  right: auto !important;
+  right: 82px !important;
 }
 html body .stage .slide.cover .hero-title,
 html body .stage .slide.cover .cover-left,
 html body .stage .slide.cover .hero-lead,
 html body .stage .slide.cover .hero-sub {
-  max-width: 1720px !important;
-  width: auto !important;
-  padding-right: 0 !important;
+  max-width: 1700px !important;
+  padding-right: 36px !important;
 }
-/* Upper-right safe corner is now completely FREE for titles/content */
+/* Generous pill / cover-card right padding */
+html body .stage .slide.cover .hero-sub {
+  padding: 22px 40px 22px 28px !important;
+}
+/* Logo box always displays crisp rounded-square logo */
+html body .stage .logo-box {
+  border-radius: 24px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 9px 24px rgba(11, 36, 56, 0.08) !important;
+  overflow: hidden !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 6px !important;
+}
+/* Bottom-right webcam safe zone ONLY (~410x265 on 1920x1080) */
 html body .stage .webcam-safe {
   top: auto !important;
   bottom: 18px !important;
@@ -536,7 +550,7 @@ html body .stage .webcam-safe {
   background: transparent !important;
   z-index: 20 !important;
 }
-/* L-shaped bottom zone: keep footer & bottom strips LEFT of webcam (bottom-left stays FULL!) */
+/* Footer & bottom notes stay cleanly LEFT of webcam */
 html body .stage .slide .footer,
 html body .stage .footer,
 html body .stage .slide .cover-bottom {
@@ -561,38 +575,40 @@ html body .stage .slide .response-strip {
   width: auto !important;
   margin-right: 375px !important;
 }
-/* Content sits slightly tighter beneath wide single-line titles & uses full upper width */
+/* Prevent fixed min-height cards from overflowing & colliding with footer/siblings */
 html body .stage .slide:not(.cover) .content {
+  top: 446px !important;
+  bottom: 100px !important;
   left: 80px !important;
   right: 82px !important;
-  top: 392px !important;
-  bottom: 108px !important;
   width: auto !important;
   max-width: 1758px !important;
-  padding-right: 0 !important;
+  overflow: hidden !important;
 }
-/* Multi-column right-edge clearance: keep lower-right column above webcam without emptying bottom-left */
-html body .stage .slide:not(.cover) .content > .cards-3,
-html body .stage .slide:not(.cover) .content > .cards,
-html body .stage .slide:not(.cover) .content > .grid,
-html body .stage .slide:not(.cover) .content > .choice-grid,
-html body .stage .slide:not(.cover) .content > .scene-grid,
-html body .stage .slide:not(.cover) .content > .compare-grid,
-html body .stage .slide:not(.cover) .content > .bedroom-panels,
-html body .stage .slide:not(.cover) .content > .care-grid,
-html body .stage .slide:not(.cover) .content > .support-grid,
-html body .stage .slide:not(.cover) .content > .movement-grid,
-html body .stage .slide:not(.cover) .content > .environment-grid,
-html body .stage .slide:not(.cover) .content > .recap-grid,
-html body .stage .slide:not(.cover) .content > .card-grid {
-  max-height: 410px !important;
-  align-items: stretch !important;
+html body .stage .slide:not(.cover) .content .card,
+html body .stage .slide:not(.cover) .content .panel-main,
+html body .stage .slide:not(.cover) .content .link-panel,
+html body .stage .slide:not(.cover) .content .gst-stamp,
+html body .stage .slide:not(.cover) .content .call-visual,
+html body .stage .slide:not(.cover) .content .community-card,
+html body .stage .slide:not(.cover) .content .recap-card,
+html body .stage .slide:not(.cover) .content .next-box,
+html body .stage .slide:not(.cover) .content .detail-card {
+  min-height: 0 !important;
+  box-sizing: border-box !important;
 }
-/* Keep cover bottom-right clear of webcam while keeping cover text wide & balanced */
-html body .stage .slide.cover .cover-art,
-html body .stage .slide.cover .hero-art {
-  top: 180px !important;
-  bottom: 300px !important;
+/* Fix D02_V04 Slide 5 SCN circle overlapping "BRAIN" text */
+html body .stage .brain-outline {
+  align-items: start !important;
+  padding-top: 26px !important;
+}
+html body .stage .scn-pin {
+  bottom: 84px !important;
+  left: 143px !important;
+}
+html body .stage .hypothalamus {
+  bottom: 28px !important;
+  left: 98px !important;
 }
 /* Bonus/roadmap lower rows stay strictly in the bottom-left 1360px band */
 html body .stage .slide .bonus-row,
@@ -604,7 +620,7 @@ html body .stage .slide .bonus-list {
 /* === End SHC v2 FINAL === */
 </style>
 </head><body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage" aria-label="Smart Health Club Day 2 Video 2 — What You Eat"><section class="slide cover" data-index="0" data-label="DAY 2 · VIDEO 2 · WHAT YOU EAT">
-<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="kicker-line">DAY 2 · VIDEO 2 · WHAT YOU EAT</div>
 <h1 class="hero-title">Are we getting enough<br><em>from our food?</em></h1>
 <p class="hero-lead">First, understand what may be missing. Then build a simple Indian plate.</p>
@@ -613,7 +629,7 @@ html body .stage .slide .bonus-list {
 <div class="notes-data" hidden>Today let's look at one simple question: are we getting enough from the food we eat? Many of us focus on whether we have eaten enough or whether we feel full. But food also needs to provide the nutrients our body uses every day. First I will show you why this matters, then we will use one simple plate guide with familiar Indian foods.</div>
 </section>
 <section class="slide" data-index="1" data-label="THE NUTRITION GAP">
-<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">THE PROBLEM</div>
 <h1 class="slide-title">Feeling full isn't enough.</h1>
 <p class="slide-subtitle">Nutrient gaps can still exist.</p>
@@ -631,7 +647,7 @@ html body .stage .slide .bonus-list {
 <div class="notes-data" hidden>The ICMR-NIN SAMPADA National Survey from 2023–25 reported vitamin B12 deficiency in 55.2% of non-pregnant, non-lactating women aged 20–59. Use this as a simple reminder that eating enough food and getting a good variety of nutrients are not always the same thing. Bring the conversation back to everyday food choices: protein-rich foods, fibre-rich foods and variety. Then introduce the Magic Plate as one simple way to build a more balanced Indian meal.</div>
 </section>
 <section class="slide" data-index="2" data-label="WHAT MAY BE MISSING">
-<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">WHAT MAY BE MISSING?</div>
 <h1 class="slide-title">Three things to notice in your meals.</h1>
 <p class="slide-subtitle">You don't need complicated nutrition words. Start with these basics.</p>
@@ -643,7 +659,7 @@ html body .stage .slide .bonus-list {
 <div class="notes-data" hidden>Now let's keep the explanation very practical. First, notice whether your meals include a protein-rich food. Second, notice fibre-rich foods such as vegetables, pulses and whole grains. Third, look for variety across the day, because different foods provide different vitamins and minerals. We are not saying one meal must contain everything, and we are not blaming any one food. We are learning to build a more varied pattern.</div>
 </section>
 <section class="slide" data-index="3" data-label="THE MAGIC PLATE">
-<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">THE MAGIC PLATE</div>
 <h1 class="slide-title">A simple guide to build your meal.</h1>
 <p class="slide-subtitle">Use familiar Indian foods. Adjust the amounts to suit you.</p>
@@ -666,7 +682,7 @@ html body .stage .slide .bonus-list {
 <div class="notes-data" hidden>Here is the Magic Plate. Half the plate is vegetables and greens. One quarter is a protein-rich food. The last quarter is a staple you enjoy, such as roti, rice or millets. Fruit is not shown on this plate; include it separately in your day's food choices if it suits your routine. Use oils, nuts and seeds in suitable amounts. This is a flexible visual guide, not a strict prescription and not the official ICMR-NIN plate. Personal needs and portions can differ.</div>
 </section>
 <section class="slide" data-index="4" data-label="FAMILIAR INDIAN MEALS">
-<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">FAMILIAR INDIAN MEALS</div>
 <h1 class="slide-title">It can be as simple as this.</h1>
 <p class="slide-subtitle">You don't need a fancy diet chart or expensive ingredients.</p>
@@ -678,7 +694,7 @@ html body .stage .slide .bonus-list {
 <div class="notes-data" hidden>Here are three familiar combinations. Roti with dal and sabzi. Rice with rajma and cooked vegetables. Idli or dosa with sambar and a suitable vegetable side. You can use your regional foods and your family meals. The purpose is not to follow a fixed menu. It is to notice the main parts and build a combination that suits your taste, budget and routine.</div>
 </section>
 <section class="slide" data-index="5" data-label="YOUR ACTIONS NOW">
-<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+<div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">YOUR ACTIONS NOW</div>
 <h1 class="slide-title">Build one better meal this week.</h1>
 <p class="slide-subtitle">Start with a meal you already eat. Keep the change realistic.</p>
