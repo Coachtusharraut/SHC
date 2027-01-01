@@ -73,3 +73,8 @@ Base URL: `https://coachtusharraut.github.io/SHC/v2/`
   - Content & footer aligned cleanly left of the video (`right: 452px; max-width: 1388px`).
   - Consistent branding: `.brand-row .logo-box` fixed at `56px × 56px` with `object-fit: contain`, filled all **323** empty logo boxes with `shc-logo.jpg`, and added `<div class="webcam-safe" aria-hidden="true"></div>` to `v2/D03_V05_Next_90_Days.html`.
   - Verified **24/24** `v2/` decks pass checks with zero other changes.
+- **Updated `v2/index.html`:** Added a **"Video Only · Presentation Not Required"** badge on the Day 03 (`D03`) section and subtly muted/dashed its 5 cards so it is clear no deck is needed (links remain intact).
+- **Checked cover slide backgrounds:**
+  - **Light / ivory covers:** `D01_V01–V03`, `D02_V01–V02`, `D02_V04–V05`, `D03_V04`, `B01_V01–V02`
+  - **Dark / navy (`#0B2438`) covers:** `D01_V04–V05`, `D02_V03`, `B01_V03`, `B02_V01–V03`, `B03_V01–V03`
+  - Left cover themes untouched to avoid contrast issues on nested white text/pills/SVGs inside the navy decks.
