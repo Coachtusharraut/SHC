@@ -790,7 +790,7 @@ undefined
 <script>
 (()=>{const wrap=document.getElementById('stageWrap'),stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')];let index=0,build=0,startX=0,startY=0;
 function size(){const w=wrap.clientWidth,h=wrap.clientHeight;const sx=w/1920,sy=h/1080;stage.style.transform='scale('+sx+','+sy+')'}
-function revealItems(){return [...slides[index].querySelectorAll('.reveal')].filter(el=>!el.matches('.tag,.sub')&&!el.closest('.speaker-notes')&&!el.querySelector('.reveal')&&!el.closest('.footer')&&!el.closest('.brand-row'))}
+function revealItems(){const els=[...slides[index].querySelectorAll('.reveal')].filter(el=>!el.matches('.tag,.sub')&&!el.closest('.speaker-notes')&&!el.closest('.footer')&&!el.closest('.brand-row'));els.sort((a,b)=>{const ai=a.matches('img')||a.querySelector('img')?0:1;const bi=b.matches('img')||b.querySelector('img')?0:1;return ai-bi});return els}
 function reveal(){const items=revealItems();items.forEach((el,i)=>el.classList.toggle('show',i<build));return items.length}
 function paint(){slides.forEach((s,i)=>s.classList.toggle('active',i===index));const items=revealItems();slides[index].querySelectorAll('.tag,.sub').forEach(el=>el.classList.add('show'));reveal()}
 function forward(){const items=revealItems();if(build<items.length){build++;paint();return}if(index<slides.length-1){index++;build=0;paint()}}
