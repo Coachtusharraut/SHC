@@ -158,14 +158,19 @@ html, body { background: #F6F8F5 !important; margin: 0 !important; padding: 0 !i
 .controls { display: none !important; }
 
 
-/* === Exact SHC D03 font alignment (Manrope / Inter / IBM Plex Mono) === */
+/* === Exact SHC D03 font alignment + refined premium card hierarchy === */
 html, body { font-family: Inter, Arial, sans-serif !important; }
-.brand-name { font-family: Manrope, Arial, sans-serif !important; font-size: 30px !important; font-weight: 900 !important; letter-spacing: .045em !important; }
-.brand-sub { font-family: "IBM Plex Mono", Consolas, monospace !important; font-weight: 700 !important; letter-spacing: .12em !important; }
-.lesson-tag { font-family: "IBM Plex Mono", Consolas, monospace !important; font-size: 20px !important; font-weight: 800 !important; letter-spacing: .12em !important; text-transform: uppercase !important; }
-.slide-title, h1, h2 { font-family: Manrope, Arial, sans-serif !important; font-weight: 900 !important; letter-spacing: -.04em !important; }
-.slide-title { font-size: 66px !important; line-height: 1.04 !important; }
-.slide-subtitle { font-family: Inter, Arial, sans-serif !important; font-size: 26px !important; line-height: 1.2 !important; font-weight: 500 !important; }
+.brand-name { font-family: Manrope, Arial, sans-serif !important; font-size: 30px !important; font-weight: 800 !important; letter-spacing: .04em !important; }
+.brand-sub { font-family: "IBM Plex Mono", Consolas, monospace !important; font-weight: 600 !important; letter-spacing: .12em !important; }
+.lesson-tag { font-family: "IBM Plex Mono", Consolas, monospace !important; font-size: 19px !important; font-weight: 700 !important; letter-spacing: .12em !important; text-transform: uppercase !important; }
+.slide-title { font-family: Manrope, Arial, sans-serif !important; font-size: 62px !important; line-height: 1.06 !important; font-weight: 800 !important; letter-spacing: -.035em !important; }
+.slide-subtitle { font-family: Inter, Arial, sans-serif !important; font-size: 25px !important; line-height: 1.28 !important; font-weight: 400 !important; }
+/* Cards: slightly smaller, cleaner spacing, bold headline only, light/normal body text */
+.card-grid { gap: 16px !important; }
+.card-grid > * { padding: 20px 24px !important; border-radius: 18px !important; }
+.card-grid h2, .card-grid h3 { font-family: Manrope, Arial, sans-serif !important; font-weight: 700 !important; font-size: 26px !important; line-height: 1.22 !important; letter-spacing: -.015em !important; }
+.card-grid p, .card-grid li, .card-grid span { font-family: Inter, Arial, sans-serif !important; font-weight: 400 !important; font-size: 20px !important; line-height: 1.42 !important; }
+.content p, .content li { font-family: Inter, Arial, sans-serif !important; font-weight: 400 !important; }
 
 </style>
 <style id="shc-v2-clean-layout">
