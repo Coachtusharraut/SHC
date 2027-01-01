@@ -98,6 +98,33 @@ h1{font-size:64px;line-height:1.08;letter-spacing:-2px;color:var(--navy);max-wid
 .closing-line{margin-top:28px;font-size:32px;text-align:center;font-weight:900;color:var(--green);letter-spacing:1px}
 @media(max-width:900px){.app{padding:6px}.stage-wrap{width:calc(100vw - 12px);border-radius:14px}.controls{width:calc(100vw - 16px)}.help{font-size:11px}.ctrl{padding:7px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* SHC V2 refinement: consistent progressive reveals and spacing */
+.content{overflow:hidden;top:400px;bottom:112px}
+.content .bottom-note{margin-top:16px;padding:18px 24px;border-left:6px solid var(--gold);border-radius:16px;line-height:1.3;max-width:100%}
+.content .hero-grid{gap:34px;align-items:center}
+.content .hero-main{padding:46px;min-height:350px}
+.content .six-grid{gap:14px}
+.content .mini-tip{min-height:96px;padding:20px}
+.content .choice-card{padding:36px 40px}
+.content .environment-grid{gap:18px}
+.content .env-card{min-height:235px;padding:26px}
+.content .cue-flow{gap:22px}
+.content .cue-step{padding:26px}
+.content .cue-examples{gap:18px;margin-top:22px}
+.content .support-layout{gap:42px}
+.content .support-orbit{height:300px}
+.content .review-q{padding:18px 8px}
+.content .scenario{padding:22px 30px}
+.content .scenario-path{gap:16px;padding:10px 0}
+.content .choice-grid{gap:14px}
+.content .choice-grid div{padding:18px;font-size:23px}
+.content .write-prompt{margin-top:18px;padding:20px 26px}
+.content .week-plan{gap:16px}
+.content .week-plan-step{padding:20px 24px}
+.reveal-item{opacity:0;transform:translateY(16px) scale(.985);filter:blur(2px);transition:opacity .28s ease,transform .28s ease,filter .28s ease}
+.reveal-item.revealed{opacity:1;transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){.reveal-item{transition:none}}
 </style>
 <style id="shc-v2-clean-layout">
 /* SHC v2: Clean lower-right video safe zone (410x265) + consistent branding ONLY.
@@ -239,9 +266,14 @@ html body .stage .slide .cover-bottom {
 const slides=[...document.querySelectorAll('.slide')],wrap=document.getElementById('stageWrap'),stage=document.getElementById('stage'),status=document.getElementById('status'),bar=document.getElementById('stageProgress'),full=document.getElementById('fullBtn');let current=0,notes=false;
 function scale(){const w=wrap.getBoundingClientRect().width;if(w>0)stage.style.transform='scale('+(w/1920)+')'}
 if('ResizeObserver'in window)new ResizeObserver(scale).observe(wrap);window.addEventListener('resize',scale,{passive:true});scale();
-function show(i){current=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>{s.classList.toggle('active',j===current);s.setAttribute('aria-hidden',j===current?'false':'true')});status.textContent='Slide '+(current+1)+' / '+slides.length;bar.style.width=((current+1)/slides.length*100)+'%'}
-function next(){if(current<slides.length-1)show(current+1)}function prev(){if(current>0)show(current-1)}
+const revealSelectors='.hero-main,.mini-tip,.choice-card,.bottom-note,.calendar-head,.calendar-row,.env-card,.equation,.cue-step,.cue-examples > div,.support-orbit,.support-list > div,.review-head,.review-q,.backup-header,.backup-row,.scenario-title,.scenario-path,.choice-grid > div,.write-prompt,.week-plan-step,.closing-line';
+const revealSets=slides.map(slide=>[...slide.querySelectorAll(revealSelectors)].filter(el=>el.closest('.content')));
+revealSets.forEach(items=>items.forEach(el=>{el.classList.add('reveal-item');el.classList.remove('revealed')}));
+function renderReveals(){revealSets[current].forEach(el=>el.classList.remove('revealed'))}
+function show(i){current=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>{s.classList.toggle('active',j===current);s.setAttribute('aria-hidden',j===current?'false':'true')});renderReveals();status.textContent='Slide '+(current+1)+' / '+slides.length;bar.style.width=((current+1)/slides.length*100)+'%'}
+function next(){const items=revealSets[current],nextItem=items.find(el=>!el.classList.contains('revealed'));if(nextItem){nextItem.classList.add('revealed');return}if(current<slides.length-1)show(current+1)}
+function prev(){const items=revealSets[current],shown=items.filter(el=>el.classList.contains('revealed'));if(shown.length){shown[shown.length-1].classList.remove('revealed');return}if(current>0){show(current-1);revealSets[current].forEach(el=>el.classList.add('revealed'))}}
 async function toggle(){try{if(!document.fullscreenElement)await wrap.requestFullscreen();else await document.exitFullscreen()}catch(e){status.textContent='Fullscreen unavailable'}}
 full.addEventListener('click',toggle);window.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}else if(e.key==='Home'){e.preventDefault();show(0)}else if(e.key==='End'){e.preventDefault();show(slides.length-1)}else if(e.key.toLowerCase()==='f')toggle();else if(e.key.toLowerCase()==='n'){notes=!notes;document.body.classList.toggle('notes-on',notes)}else if(e.key.toLowerCase()==='r')show(current)});
-let x=0,y=0,tracking=false;wrap.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;x=e.clientX;y=e.clientY;tracking=true});wrap.addEventListener('pointerup',e=>{if(!tracking)return;tracking=false;const dx=e.clientX-x,dy=e.clientY-y;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.15){dx<0?next():prev();return}if(Math.abs(dx)<12&&Math.abs(dy)<12){const b=wrap.getBoundingClientRect(),px=e.clientX-b.left;if(px>=b.width*.78)next();else if(px<=b.width*.15)prev()}});wrap.addEventListener('pointercancel',()=>tracking=false);show(0)})();
+let x=0,y=0,tracking=false;wrap.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;x=e.clientX;y=e.clientY;tracking=true});wrap.addEventListener('pointerup',e=>{if(!tracking)return;tracking=false;const dx=e.clientX-x,dy=e.clientY-y;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.15){dx<0?next():prev();return}if(Math.abs(dx)<12&&Math.abs(dy)<12){const b=wrap.getBoundingClientRect(),px=e.clientX-b.left;if(px>=b.width*.78)next();else if(px<=b.width*.15)prev()}});wrap.addEventListener('pointercancel',()=>tracking=false);show(0);revealSets[0].forEach(el=>el.classList.add('revealed'))})();
 </script></body></html>
