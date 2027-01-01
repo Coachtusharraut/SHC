@@ -61,6 +61,48 @@
 .turning-point{width:100%;max-width:1250px;display:flex;flex-direction:column;align-items:center;gap:14px}.turning-point-word{font:850 14px "IBM Plex Mono";letter-spacing:.15em;color:var(--muted)}.negative-pills,.positive-pills{display:flex;gap:13px;flex-wrap:wrap;justify-content:center}.negative-pills span,.positive-pills span{padding:16px 25px;border-radius:14px;font:850 19px Manrope}.negative-pills span{background:#F8EDE7;color:#985037}.positive-pills span{background:#EAF2E6;color:var(--green)}.turning-arrow{font:900 35px Manrope;color:var(--gold)}
 .next-video-note{margin-top:24px;font:800 13px "IBM Plex Mono";letter-spacing:.08em;color:var(--green)}
 @media(max-width:1100px){.holistic-v2{grid-template-columns:38% 62%}.body-parts-grid{grid-template-columns:repeat(2,1fr)}.disease-grid{grid-template-columns:repeat(2,1fr)}.emotion-question-layout{grid-template-columns:1.4fr 1fr}.question-card{padding:17px}.question-card>b{font-size:19px}}
+
+/* Readability and spacing pass based on presenter screenshots */
+.slide .content{margin-top:26px;padding-bottom:220px;align-items:center}
+.slide h1{margin-top:12px}
+.slide .sub{margin-top:14px}
+.holistic-v2{grid-template-columns:43% 57%;gap:54px;align-items:center}
+.holistic-figure{height:470px;padding:22px;background:#FBFAF6;box-shadow:0 10px 26px rgba(11,36,56,.055)}
+.holistic-figure svg{height:390px;max-width:100%}
+.holistic-caption{margin-top:12px;text-align:center;font-size:11px}
+.holistic-layer-list{gap:18px}
+.holistic-layer{min-height:168px;padding:23px 24px;gap:10px}
+.holistic-layer span{font-size:13px}
+.holistic-layer b{font-size:23px;line-height:1.15}
+.holistic-layer p{font-size:16px;line-height:1.4}
+.cell-thought-layout{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:58px;align-items:center}
+.neuron-art{height:370px;padding:24px}
+.cell-thought-copy{min-height:280px;padding:34px 36px;gap:20px}
+.cell-thought-copy b{font-size:29px;line-height:1.25}
+.cell-thought-copy small{font-size:15px;line-height:1.5}
+.body-parts-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px}
+.body-part{min-height:94px;padding:18px 22px;gap:10px}
+.body-part span{font-size:13px}
+.body-part b{font:800 22px/1.25 Manrope;color:var(--ink);text-transform:capitalize}
+.disease-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 18px}
+.disease-card{min-height:96px;padding:17px 19px;gap:14px;align-items:center}
+.disease-card>span{font-size:13px}
+.disease-card b{font-size:14px;line-height:1.25}
+.disease-card p{font-size:17px;line-height:1.35;text-transform:capitalize}
+.emotion-choice b{text-transform:capitalize}
+@media(max-width:1100px){
+ .holistic-v2{grid-template-columns:39% 61%;gap:26px}
+ .holistic-layer-list{gap:12px}
+ .holistic-layer{min-height:145px;padding:17px}
+ .holistic-layer b{font-size:19px}
+ .holistic-layer p{font-size:14px}
+ .body-part{min-height:86px;padding:14px}
+ .body-part b{font-size:19px}
+ .disease-card{min-height:86px;padding:13px}
+ .disease-card p{font-size:15px}
+ .cell-thought-layout{gap:30px}
+}
+
 </style></head><body><main class="app"><div class="stage-wrap" id="stageWrap"><div class="stage" id="stage"><section class="slide cover" data-slide="0"><div class="brand-row"><div class="logo-box"></div><div class="brand-meta"><b>SMART HEALTH CLUB</b><span>THINK SMART. LIVE HEALTHY.</span></div></div><div class="tag">DAY 3 · VIDEO 2 · EMOTIONS</div><h1>Healing Your Body<br>Through Emotions</h1><p class="sub">Explore how emotions influence stress, habits and wellbeing—and how to respond with awareness.</p><div class="content cover-intro"><div class="intro-mark"><span>EMOTIONS</span><b>Mind ↔ Body</b><small>NOTICE · UNDERSTAND · RESPOND</small></div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span>01 / 17</span></div><div class="webcam-safe" aria-hidden="true"></div></section>
 <section class="slide " data-slide="1">
 <div class="brand-row"><div class="logo-box"></div><div class="brand-meta"><b>SMART HEALTH CLUB</b><span>THINK SMART. LIVE HEALTHY.</span></div></div>
@@ -73,7 +115,7 @@
 <section class="slide" data-slide="3">
 <div class="brand-row"><div class="logo-box"></div><div class="brand-meta"><b>SMART HEALTH CLUB</b><span>THINK SMART. LIVE HEALTHY.</span></div></div>
 <div class="tag">03 · A HOLISTIC LENS</div><h1>Your mind, emotions, energy and physical body are connected.</h1><p class="sub">A traditional holistic model invites us to look at the whole person—not just one symptom.</p><div class="content"><div class="holistic-v2">
-<div class="holistic-figure"><svg viewBox="0 0 520 480" role="img" aria-label="Human silhouette with highlighted brain, heart and nervous system"><defs><linearGradient id="humanFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EAF2E6"/><stop offset="1" stop-color="#C8DDCA"/></linearGradient></defs><circle cx="260" cy="88" r="53" fill="url(#humanFill)" stroke="#2F6B3B" stroke-width="5"/><path d="M206 151 Q260 126 314 151 L340 285 L307 302 L300 226 L314 438 L274 438 L260 320 L246 438 L206 438 L220 226 L213 302 L180 285 Z" fill="url(#humanFill)" stroke="#2F6B3B" stroke-width="5"/><path d="M208 160 L128 303 M312 160 L392 303" stroke="#2F6B3B" stroke-width="25" stroke-linecap="round"/><path d="M260 48c-20 0-32 14-32 31 0 11 5 20 14 25 10 5 26 5 36-2 9-6 14-16 12-27-3-16-13-27-30-27z" fill="#D49A28" stroke="#B77B12" stroke-width="3"/><path d="M260 174 C230 158 212 195 260 229 C308 195 290 158 260 174Z" fill="#D49A28" stroke="#B77B12" stroke-width="3"/><path d="M260 106V171 M260 228V310" stroke="#2F6B3B" stroke-width="5" stroke-dasharray="8 8"/></svg><div class="holistic-caption">ONE PERSON · CONNECTED SYSTEMS</div></div>
+<div class="holistic-figure"><svg viewBox="0 0 560 500" role="img" aria-label="Illustrative human figure surrounded by four subtle concentric layers representing mental, emotional, etheric and physical bodies"><defs><linearGradient id="auraMental" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D9D1F0" stop-opacity=".45"/><stop offset="1" stop-color="#D9D1F0" stop-opacity=".08"/></linearGradient><linearGradient id="auraEmotional" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E9C5C9" stop-opacity=".48"/><stop offset="1" stop-color="#E9C5C9" stop-opacity=".1"/></linearGradient><linearGradient id="auraEtheric" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B8DDE0" stop-opacity=".65"/><stop offset="1" stop-color="#B8DDE0" stop-opacity=".12"/></linearGradient></defs><ellipse cx="280" cy="265" rx="218" ry="225" fill="url(#auraMental)" stroke="#A99BCB" stroke-width="2.5" stroke-dasharray="7 7"/><ellipse cx="280" cy="265" rx="180" ry="195" fill="url(#auraEmotional)" stroke="#C99BA4" stroke-width="2.5"/><ellipse cx="280" cy="265" rx="145" ry="166" fill="url(#auraEtheric)" stroke="#76AEB4" stroke-width="2.5"/><ellipse cx="280" cy="265" rx="105" ry="140" fill="#F5EAD5" fill-opacity=".65" stroke="#D2AE72" stroke-width="2.5"/><circle cx="280" cy="105" r="43" fill="#E9C7A6" stroke="#8C7A69" stroke-width="3"/><path d="M247 157 Q280 143 313 157 L330 260 L310 276 L306 230 L318 405 L286 405 L280 300 L274 405 L242 405 L254 230 L250 276 L230 260 Z" fill="#E9C7A6" stroke="#8C7A69" stroke-width="3"/><path d="M248 165L196 275 M312 165L364 275" stroke="#E9C7A6" stroke-width="17" stroke-linecap="round"/><path d="M280 158V287" stroke="#B77B12" stroke-width="2.5" stroke-dasharray="5 7"/><circle cx="280" cy="105" r="8" fill="#B77B12"/><path d="M270 198Q280 188 290 198Q298 211 280 223Q262 211 270 198Z" fill="#B77B12"/></svg><div class="holistic-caption">ILLUSTRATIVE HOLISTIC MODEL · FOUR CONNECTED LAYERS</div></div>
 <div class="holistic-layer-list"><article class="holistic-layer reveal"><span>01 · MENTAL</span><b>Thoughts & beliefs</b><p>Attention, interpretation and the stories we tell ourselves.</p></article><article class="holistic-layer reveal"><span>02 · ASTRAL / EMOTIONAL</span><b>Feelings & relationships</b><p>Emotional experiences, expression and connection.</p></article><article class="holistic-layer reveal"><span>03 · ETHERIC / ENERGY</span><b>Vitality & energy</b><p>A traditional concept of life energy and vitality.</p></article><article class="holistic-layer reveal"><span>04 · PHYSICAL</span><b>The body</b><p>Organs, systems, sensations and physical functions.</p></article></div></div></div>
 <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span>04 / 17</span></div><div class="webcam-safe" aria-hidden="true"></div></section>
 <section class="slide" data-slide="4">
