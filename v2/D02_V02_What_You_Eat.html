@@ -619,6 +619,14 @@ html body .stage .slide .bonus-list {
 }
 /* === End SHC v2 FINAL === */
 </style>
+<style id="shc-v2-presenter-safe-zone">
+/* V2 presentation layout: preserve the full 410x265 presenter-video area.
+   Reflow slide content to the left so text and cards remain visible. */
+html body .stage .webcam-safe { top:auto !important; right:18px !important; bottom:18px !important; width:410px !important; height:265px !important; pointer-events:none !important; background:transparent !important; z-index:30 !important; }
+html body .stage .slide:not(.cover) .content { left:80px !important; right:452px !important; width:auto !important; max-width:1388px !important; box-sizing:border-box !important; }
+html body .stage .slide .footer, html body .stage .slide .cover-bottom { left:80px !important; right:452px !important; width:auto !important; }
+html body .stage .slide .bottom-note, html body .stage .slide .definition-strip, html body .stage .slide .security-note, html body .stage .slide .evidence-note, html body .stage .slide .reference-note, html body .stage .slide .final-line, html body .stage .slide .closing-line, html body .stage .slide .next-lesson, html body .stage .slide .next-bridge, html body .stage .slide .support-footer, html body .stage .slide .equation-band, html body .stage .slide .response-strip, html body .stage .slide .bonus-row, html body .stage .slide .bonus-grid, html body .stage .slide .bonus-list { max-width:1360px !important; margin-right:0 !important; }
+</style>
 </head><body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage" aria-label="Smart Health Club Day 2 Video 2 — What You Eat"><section class="slide cover" data-index="0" data-label="DAY 2 · VIDEO 2 · WHAT YOU EAT">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="kicker-line">DAY 2 · VIDEO 2 · WHAT YOU EAT</div>
