@@ -36,14 +36,7 @@ html, body {
   user-select: none;
 }
 /* Rich Glassy Ambient Background */
-.bg-glow {
-  position: absolute; inset: 0; pointer-events: none; z-index: 0;
-  background:
-    radial-gradient(circle at 86% 14%, rgba(224,142,38,.14) 0%, transparent 38%),
-    radial-gradient(circle at 12% 84%, rgba(59,122,42,.12) 0%, transparent 42%),
-    radial-gradient(circle at 52% 48%, rgba(30,77,140,.06) 0%, transparent 55%),
-    linear-gradient(145deg, #FDFCF8 0%, #F4F0E6 100%);
-}
+.bg-glow { position: absolute; inset: 0; pointer-events: none; z-index: 0; background: linear-gradient(145deg, #FCFBF7 0%, #F5F2EA 100%); }
 /* Prominent Square-Rounded Brand Logo Card */
 .brand {
   position: absolute; top: 2.2%; left: 4.4%; z-index: 15;
@@ -123,7 +116,7 @@ h1 .g { color: var(--green); }
 }
 .cards-3, .recap-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.45cqw; margin-top: 1.8cqw; width: 76%; }
 .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.15cqw; margin-top: 1.8cqw; width: 76%; }
-.card, .recap-card { border-radius: 1.15cqw; padding: 1.5cqw 1.35cqw; border-top: .32cqw solid var(--orange); }
+.card, .recap-card { border-radius: 1.15cqw; padding: 1.85cqw 1.85cqw; border-top: .32cqw solid var(--orange); }
 .recap-card { border-top-color: var(--green); }
 .card h3, .recap-card h3 { font-size: 1.35cqw; color: var(--navy); margin-bottom: .4cqw; font-weight: 900; }
 .card p, .recap-card p { font-size: 1.06cqw; color: var(--muted); line-height: 1.38; }
@@ -149,7 +142,7 @@ h1 .g { color: var(--green); }
 .day-card {
   background: rgba(255,255,255,.84); backdrop-filter: blur(10px);
   border: 1px solid rgba(255,255,255,.95); border-radius: 1.15cqw;
-  padding: 1.35cqw 1.45cqw; box-shadow: 0 12px 28px rgba(8,24,48,.06);
+  padding: 1.7cqw 1.75cqw; box-shadow: 0 12px 28px rgba(8,24,48,.06);
 }
 .day-blue { border-top: .35cqw solid var(--blue); }
 .day-green { border-top: .35cqw solid var(--green); }
@@ -180,7 +173,7 @@ h1 .g { color: var(--green); }
 .loop-card h3 { font-size: 1.38cqw; color: var(--navy); font-weight: 900; margin-bottom: .35cqw; }
 .loop-card p { font-size: 1.04cqw; color: var(--muted); line-height: 1.32; }
 .sank-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3cqw; margin-top: 1.8cqw; width: 76%; }
-.sank-card { background: linear-gradient(155deg, var(--blue), var(--navy)); color: #fff; border-radius: 1.15cqw; padding: 1.7cqw 1.4cqw; box-shadow: 0 16px 36px rgba(8,24,48,.2); border-top: .32cqw solid var(--orange); }
+.sank-card { background: linear-gradient(155deg, var(--blue), var(--navy)); color: #fff; border-radius: 1.15cqw; padding: 1.9cqw 1.8cqw; box-shadow: 0 16px 36px rgba(8,24,48,.2); border-top: .32cqw solid var(--orange); }
 .sank-card p { font-size: 1.3cqw; font-weight: 700; line-height: 1.38; margin-top: .9cqw; }
 .finish-wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.8cqw; margin-top: 1.4cqw; width: 76%; align-items: start; }
 .check-item { display: flex; align-items: center; gap: .8cqw; border-radius: .75cqw; padding: .75cqw 1.1cqw; font-size: 1.12cqw; font-weight: 800; color: var(--navy); margin-bottom: .58cqw; border-left: .28cqw solid var(--green); }
