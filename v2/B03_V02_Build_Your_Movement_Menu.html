@@ -664,7 +664,87 @@
 .slide:not(.cover) .content{top:470px!important;bottom:92px!important}
 
 
-/* === SHC v2: Clean Bottom-Right Camera Safe Zone === */
+/* === SHC v2: Exact D01_V01 Brand DNA (Arches, Logo, Fonts) + Balanced Bottom-Right Camera === */
+:root {
+  --navy: #0B2438;
+  --green: #2F6B3B;
+  --gold: #D49A28;
+  --ivory: #F6F8F5;
+  --pale: #EAF2E6;
+  --ink: #17212B;
+  --slate: #64748B;
+}
+html, body {
+  font-family: Inter, Arial, sans-serif !important;
+  background: #e7ece8 !important;
+  color: var(--ink) !important;
+  touch-action: pan-y;
+}
+.stage, #deck {
+  background: var(--ivory) !important;
+}
+.slide {
+  background: var(--ivory) !important;
+  isolation: isolate;
+}
+.slide.dark {
+  background: var(--navy) !important;
+  color: #FFFFFF !important;
+}
+/* Exact D01_V01 Green & Gold Curved Arches */
+.slide:before {
+  content: "" !important;
+  position: absolute !important;
+  left: -240px !important;
+  bottom: -395px !important;
+  width: 930px !important;
+  height: 570px !important;
+  border: 34px solid rgba(47, 107, 59, 0.10) !important;
+  border-radius: 50% !important;
+  transform: rotate(-18deg) !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background: transparent !important;
+}
+.slide:after {
+  content: "" !important;
+  position: absolute !important;
+  left: -230px !important;
+  bottom: -432px !important;
+  width: 920px !important;
+  height: 535px !important;
+  border: 10px solid rgba(212, 154, 40, 0.20) !important;
+  border-radius: 50% !important;
+  transform: rotate(-18deg) !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background: transparent !important;
+}
+.slide.dark:before { border-color: rgba(47, 107, 59, 0.20) !important; }
+.slide.dark:after  { border-color: rgba(212, 154, 40, 0.22) !important; }
+/* Exact D01_V01 Logo Box & Typography */
+.logo-box {
+  border-radius: 26px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 9px 24px rgba(11, 36, 56, 0.08) !important;
+}
+.brand-name {
+  font-family: Manrope, Arial, sans-serif !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.045em !important;
+}
+.brand-sub, .lesson-tag, .footer {
+  font-family: "IBM Plex Mono", Consolas, monospace !important;
+}
+.slide-title, .hero-title {
+  font-family: Manrope, Arial, sans-serif !important;
+  padding-right: 0 !important;
+}
+.slide-subtitle {
+  font-family: Inter, Arial, sans-serif !important;
+  padding-right: 0 !important;
+}
+/* Optimal Space: upper-right & bottom-left stay FULL, only bottom-right corner cleared */
 .webcam-safe {
   top: auto !important;
   bottom: 20px !important;
@@ -675,45 +755,15 @@
   background: transparent !important;
   z-index: 5 !important;
 }
-/* Free up upper-right corner so titles/headers use full width cleanly */
-.slide .head,
-.slide .header,
-.slide header,
-.slide .title-wrap,
-.slide .top-bar,
-.slide h1,
-.slide h2,
-.slide .sub,
-.slide .subtitle,
-.slide .lead {
-  padding-right: 0 !important;
-  max-width: 100% !important;
-}
-/* Keep bottom-left balanced without wasting space */
-.slide,
-.slide.cover {
-  padding-bottom: 72px !important;
-}
-/* Keep footer & bottom notes out of the bottom-right camera box */
-.slide .footer,
-.footer,
-.cover-bottom {
+.slide .footer, .footer, .cover-bottom {
   right: 440px !important;
-  bottom: 22px !important;
+  bottom: 30px !important;
 }
-.slide .bottom-note,
-.bottom-note,
-.definition-strip,
-.security-note {
+.slide .bottom-note, .bottom-note, .definition-strip, .security-note {
   max-width: calc(100% - 440px) !important;
   margin-right: 440px !important;
 }
-/* Ensure main content row does not extend under the bottom-right camera box */
-.slide .content,
-.slide .cover-layout {
-  padding-right: 0 !important;
-}
-/* === End SHC v2 Override === */
+/* === End SHC v2 DNA === */
 </style></head><body>
 <div class="app"><div class="stage-wrap" id="stageWrap">
 <main class="stage" id="stage" aria-label="Smart Health Club Bonus 3 Video 2: Build Your Movement Menu">

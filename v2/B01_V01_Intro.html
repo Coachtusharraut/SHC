@@ -404,7 +404,87 @@
 .b01call{max-width:1680px;background:#FFF5DD;border-left:6px solid var(--gold);border-radius:11px;padding:12px 17px;color:#59471E;font:600 16px/1.27 Inter,Arial,sans-serif}
 @media(prefers-reduced-motion:reduce){.reveal{transition:none!important}}
 
-/* === SHC v2: Clean Bottom-Right Camera Safe Zone === */
+/* === SHC v2: Exact D01_V01 Brand DNA (Arches, Logo, Fonts) + Balanced Bottom-Right Camera === */
+:root {
+  --navy: #0B2438;
+  --green: #2F6B3B;
+  --gold: #D49A28;
+  --ivory: #F6F8F5;
+  --pale: #EAF2E6;
+  --ink: #17212B;
+  --slate: #64748B;
+}
+html, body {
+  font-family: Inter, Arial, sans-serif !important;
+  background: #e7ece8 !important;
+  color: var(--ink) !important;
+  touch-action: pan-y;
+}
+.stage, #deck {
+  background: var(--ivory) !important;
+}
+.slide {
+  background: var(--ivory) !important;
+  isolation: isolate;
+}
+.slide.dark {
+  background: var(--navy) !important;
+  color: #FFFFFF !important;
+}
+/* Exact D01_V01 Green & Gold Curved Arches */
+.slide:before {
+  content: "" !important;
+  position: absolute !important;
+  left: -240px !important;
+  bottom: -395px !important;
+  width: 930px !important;
+  height: 570px !important;
+  border: 34px solid rgba(47, 107, 59, 0.10) !important;
+  border-radius: 50% !important;
+  transform: rotate(-18deg) !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background: transparent !important;
+}
+.slide:after {
+  content: "" !important;
+  position: absolute !important;
+  left: -230px !important;
+  bottom: -432px !important;
+  width: 920px !important;
+  height: 535px !important;
+  border: 10px solid rgba(212, 154, 40, 0.20) !important;
+  border-radius: 50% !important;
+  transform: rotate(-18deg) !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background: transparent !important;
+}
+.slide.dark:before { border-color: rgba(47, 107, 59, 0.20) !important; }
+.slide.dark:after  { border-color: rgba(212, 154, 40, 0.22) !important; }
+/* Exact D01_V01 Logo Box & Typography */
+.logo-box {
+  border-radius: 26px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 9px 24px rgba(11, 36, 56, 0.08) !important;
+}
+.brand-name {
+  font-family: Manrope, Arial, sans-serif !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.045em !important;
+}
+.brand-sub, .lesson-tag, .footer {
+  font-family: "IBM Plex Mono", Consolas, monospace !important;
+}
+.slide-title, .hero-title {
+  font-family: Manrope, Arial, sans-serif !important;
+  padding-right: 0 !important;
+}
+.slide-subtitle {
+  font-family: Inter, Arial, sans-serif !important;
+  padding-right: 0 !important;
+}
+/* Optimal Space: upper-right & bottom-left stay FULL, only bottom-right corner cleared */
 .webcam-safe {
   top: auto !important;
   bottom: 20px !important;
@@ -415,45 +495,15 @@
   background: transparent !important;
   z-index: 5 !important;
 }
-/* Free up upper-right corner so titles/headers use full width cleanly */
-.slide .head,
-.slide .header,
-.slide header,
-.slide .title-wrap,
-.slide .top-bar,
-.slide h1,
-.slide h2,
-.slide .sub,
-.slide .subtitle,
-.slide .lead {
-  padding-right: 0 !important;
-  max-width: 100% !important;
-}
-/* Keep bottom-left balanced without wasting space */
-.slide,
-.slide.cover {
-  padding-bottom: 72px !important;
-}
-/* Keep footer & bottom notes out of the bottom-right camera box */
-.slide .footer,
-.footer,
-.cover-bottom {
+.slide .footer, .footer, .cover-bottom {
   right: 440px !important;
-  bottom: 22px !important;
+  bottom: 30px !important;
 }
-.slide .bottom-note,
-.bottom-note,
-.definition-strip,
-.security-note {
+.slide .bottom-note, .bottom-note, .definition-strip, .security-note {
   max-width: calc(100% - 440px) !important;
   margin-right: 440px !important;
 }
-/* Ensure main content row does not extend under the bottom-right camera box */
-.slide .content,
-.slide .cover-layout {
-  padding-right: 0 !important;
-}
-/* === End SHC v2 Override === */
+/* === End SHC v2 DNA === */
 </style></head><body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage" aria-label="Smart Health Club Bonus 1 Video 1"><section class="slide cover active" data-index="0"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="kicker-line">BONUS 01 · INDIAN FOOD BLUEPRINT</div><h1 class="hero-title">Indian Food<br><em>Blueprint</em></h1><p class="hero-lead">A practical course to improve the meals you already eat.</p><div class="content"><div class="cover-pill"><strong>Keep your familiar food. Make thoughtful upgrades.</strong><small>START WITH YOUR REAL ROUTINE</small></div><div style="position:absolute;right:80px;top:485px;width:570px;height:350px;display:grid;place-items:center"><svg viewBox="0 0 570 350" role="img" aria-label="Simple illustration of Indian home food"><ellipse cx="285" cy="173" rx="185" ry="137" fill="#EAF2E6"/><ellipse cx="285" cy="173" rx="150" ry="107" fill="#fff" stroke="#D9E5D9" stroke-width="10"/><path d="M285 66a107 107 0 0 1 107 107H285Z" fill="#E8C66E"/><path d="M285 173h107a107 107 0 0 1-164 94Z" fill="#A7C99D"/><path d="M285 173 228 267a107 107 0 0 1-50-94Z" fill="#DDE8D5"/><path d="M285 173H178A107 107 0 0 1 285 66Z" fill="#E9D9B4"/><g fill="#B97843"><circle cx="340" cy="126" r="12"/><circle cx="362" cy="153" r="10"/></g><g fill="#2F6B3B"><ellipse cx="260" cy="221" rx="20" ry="8"/><ellipse cx="288" cy="242" rx="17" ry="7"/></g><circle cx="285" cy="173" r="20" fill="#fff" stroke="#2F6B3B" stroke-width="3"/><path d="M275 173h20M285 163v20" stroke="#2F6B3B" stroke-width="3"/><text x="285" y="324" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" letter-spacing="2" fill="#0B2438">FAMILIAR FOOD · REAL LIFE</text></svg></div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>01</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Welcome to Indian Food Blueprint. This bonus is about a simple but useful skill: improving the meals you already eat. We are not asking you to throw away your family food, buy expensive ingredients or start a completely new diet. We will learn to look at familiar breakfasts, lunches, snacks and dinners with a little more clarity. By the end, you should be able to spot one practical improvement that suits your food preferences and your daily routine. In this first video, I will explain what the bonus is for, what we will cover and how to prepare for the detailed lesson.</div></section>
 <section class="slide" data-index="1"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">THE RESULT</div><h1 class="slide-title">Know how to spot one useful meal upgrade.</h1><p class="slide-subtitle">You will learn to look at a regular meal and identify a practical next step.</p><div class="content"><div class="b01g2"><div class="b01card navy reveal"><span class="b01tag">THE SKILL</span><div class="b01big">NOTICE</div><h3>See the meal you actually eat.</h3><p>Look at its ingredients, accompaniments and your real-life context.</p></div><div class="b01card pale reveal"><span class="b01tag">THE RESULT</span><div class="b01big">CHOOSE</div><h3>Find one change worth trying.</h3><p>Make it practical, affordable and suitable for you.</p></div></div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>02</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>The goal of this bonus is not to give you another strict diet chart. The goal is to help you notice what is already part of your meals, understand what might be missing from the overall combination, and choose one practical upgrade. The improvement could be an addition, a swap or simply a better plan for a busy day. What matters is that it suits your preferences, budget, health needs and routine.</div></section>
 <section class="slide" data-index="2"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">WHY THIS MATTERS</div><h1 class="slide-title">Good intentions often lose to a busy calendar.</h1><p class="slide-subtitle">When work gets demanding, familiar convenience becomes the default.</p><div class="content"><div class="b01row"><div class="b01meal reveal"><span>MORNING</span><h3>Rushed start</h3><p>Breakfast is quick or decided at the last minute.</p></div><div class="b01meal reveal"><span>MIDDAY</span><h3>Meeting lunch</h3><p>The easiest canteen or delivery option wins.</p></div><div class="b01meal reveal"><span>EVENING</span><h3>Tea-time habit</h3><p>The same snack and drink appear automatically.</p></div><div class="b01meal reveal"><span>NIGHT</span><h3>Low-energy choice</h3><p>Dinner is whatever takes the least effort.</p></div></div><div class="b01call reveal">This is a routine-design problem—not a reason to feel guilty about food.</div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>03</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Think about a normal workday. You may leave home quickly, eat lunch between meetings, have tea with the same snack every evening and choose dinner when you are already tired. It is understandable that the easiest option often wins. We are not here to judge that. We are here to make the useful option easier to choose. Instead of changing everything, we will work with the foods and constraints you already have. [PAUSE] Ask learners to picture an ordinary weekday, not their ideal day.</div></section>
