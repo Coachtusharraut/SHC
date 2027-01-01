@@ -103,7 +103,50 @@
  .cell-thought-layout{gap:30px}
 }
 
-</style></head><body><main class="app"><div class="stage-wrap" id="stageWrap"><div class="stage" id="stage"><section class="slide cover" data-slide="0"><div class="brand-row"><div class="logo-box"></div><div class="brand-meta"><b>SMART HEALTH CLUB</b><span>THINK SMART. LIVE HEALTHY.</span></div></div><div class="tag">DAY 3 · VIDEO 2 · EMOTIONS</div><h1>Healing Your Body<br>Through Emotions</h1><p class="sub">Explore how emotions influence stress, habits and wellbeing—and how to respond with awareness.</p><div class="content cover-intro"><div class="intro-mark"><span>EMOTIONS</span><b>Mind ↔ Body</b><small>NOTICE · UNDERSTAND · RESPOND</small></div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span>01 / 17</span></div><div class="webcam-safe" aria-hidden="true"></div></section>
+
+/* Final visual balance pass: intro, holistic layers and presenter-safe grids */
+.cover-intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(380px,1.1fr);align-items:center;gap:48px;padding-bottom:220px}
+.intro-photo{width:100%;max-width:650px;height:285px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.intro-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.holistic-v2{grid-template-columns:minmax(500px,1.1fr) minmax(0,1fr);gap:46px;align-items:center}
+.holistic-figure{height:430px;padding:12px 8px;background:#fff;border:1px solid var(--line);border-radius:22px}
+.holistic-figure svg{height:365px;width:100%;overflow:visible}
+.holistic-caption{font-size:11px;margin-top:5px;text-align:center}
+.holistic-layer-list{gap:14px}
+.holistic-layer{min-height:145px;padding:18px 20px}
+.neuron-art{height:355px;padding:0;background:#071B30;overflow:hidden}
+.neuron-art img{width:100%;height:100%;object-fit:cover;display:block}
+.cell-thought-layout{grid-template-columns:minmax(0,1fr) minmax(0,.88fr);gap:48px}
+.cell-thought-copy{padding:30px;min-height:260px}
+.cell-thought-copy b{font-size:27px;line-height:1.22}
+.slide[data-slide="5"] .content,.slide[data-slide="6"] .content,.slide[data-slide="7"] .content{margin-top:30px;padding-bottom:220px;justify-content:center;align-items:center}
+.slide[data-slide="5"] .body-parts-grid{width:min(100%,1320px);grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 16px}
+.slide[data-slide="5"] .body-part{min-height:76px;padding:12px 18px;gap:6px}
+.slide[data-slide="5"] .body-part span{font-size:12px}
+.slide[data-slide="5"] .body-part b{font-size:20px;line-height:1.2}
+.slide[data-slide="6"] .disease-grid{width:min(100%,1320px);grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}
+.slide[data-slide="6"] .disease-card{min-height:82px;padding:13px 16px;gap:12px}
+.slide[data-slide="6"] .disease-card b{font-size:13px}
+.slide[data-slide="6"] .disease-card p{font-size:15px;line-height:1.28}
+.slide[data-slide="7"] .stress-sequence{width:min(100%,1220px);gap:4px;margin:0 auto}
+.slide[data-slide="7"] .stress-step{max-width:none;min-height:58px;padding:8px 20px}
+.slide[data-slide="7"] .stress-step b{font-size:17px}
+.slide[data-slide="7"] .stress-step small{font-size:13px}
+.slide[data-slide="7"] .stress-arrow{font-size:16px}
+@media(max-width:1100px){
+ .cover-intro{grid-template-columns:1fr 1fr;gap:24px}
+ .intro-photo{height:235px}
+ .holistic-v2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+ .holistic-figure{height:380px}
+ .holistic-figure svg{height:320px}
+ .holistic-layer{min-height:125px;padding:14px}
+ .holistic-layer b{font-size:18px}
+ .holistic-layer p{font-size:13px}
+ .slide[data-slide="5"] .body-part b{font-size:18px}
+ .slide[data-slide="6"] .disease-card p{font-size:14px}
+}
+
+</style></head><body><main class="app"><div class="stage-wrap" id="stageWrap"><div class="stage" id="stage"><section class="slide cover" data-slide="0"><div class="brand-row"><div class="logo-box"></div><div class="brand-meta"><b>SMART HEALTH CLUB</b><span>THINK SMART. LIVE HEALTHY.</span></div></div><div class="tag">DAY 3 · VIDEO 2 · EMOTIONS</div><h1>Healing Your Body<br>Through Emotions</h1><p class="sub">Explore how emotions influence stress, habits and wellbeing—and how to respond with awareness.</p><div class="content cover-intro"><div class="intro-mark"><span>EMOTIONS</span><b>Mind ↔ Body</b><small>NOTICE · UNDERSTAND · RESPOND</small></div><div class="intro-photo"><img src="https://cdn.outrank.so/3a499167-6802-425d-9d23-9accdb51c922/a2e26187-b6ea-432e-9817-7e44f3078ae3/connection-of-mind-and-body-mind-body-connection.jpg" alt="Person reflecting calmly with illuminated brain and heart connection"></div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span>01 / 17</span></div><div class="webcam-safe" aria-hidden="true"></div></section>
 <section class="slide " data-slide="1">
 <div class="brand-row"><div class="logo-box"></div><div class="brand-meta"><b>SMART HEALTH CLUB</b><span>THINK SMART. LIVE HEALTHY.</span></div></div>
 <div class="tag">01 · START WITH A QUESTION</div><h1>How much of your health is mind—and how much is body?</h1><p class="sub">Take a moment. What percentage would you give each?</p><div class="content"><div class="question-stage"><div class="question-bubble reveal">?</div><div class="question-invite reveal">THINK ABOUT IT BEFORE WE REVEAL</div></div></div>
@@ -115,12 +158,16 @@
 <section class="slide" data-slide="3">
 <div class="brand-row"><div class="logo-box"></div><div class="brand-meta"><b>SMART HEALTH CLUB</b><span>THINK SMART. LIVE HEALTHY.</span></div></div>
 <div class="tag">03 · A HOLISTIC LENS</div><h1>Your mind, emotions, energy and physical body are connected.</h1><p class="sub">A traditional holistic model invites us to look at the whole person—not just one symptom.</p><div class="content"><div class="holistic-v2">
-<div class="holistic-figure"><svg viewBox="0 0 560 500" role="img" aria-label="Illustrative human figure surrounded by four subtle concentric layers representing mental, emotional, etheric and physical bodies"><defs><linearGradient id="auraMental" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D9D1F0" stop-opacity=".45"/><stop offset="1" stop-color="#D9D1F0" stop-opacity=".08"/></linearGradient><linearGradient id="auraEmotional" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E9C5C9" stop-opacity=".48"/><stop offset="1" stop-color="#E9C5C9" stop-opacity=".1"/></linearGradient><linearGradient id="auraEtheric" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B8DDE0" stop-opacity=".65"/><stop offset="1" stop-color="#B8DDE0" stop-opacity=".12"/></linearGradient></defs><ellipse cx="280" cy="265" rx="218" ry="225" fill="url(#auraMental)" stroke="#A99BCB" stroke-width="2.5" stroke-dasharray="7 7"/><ellipse cx="280" cy="265" rx="180" ry="195" fill="url(#auraEmotional)" stroke="#C99BA4" stroke-width="2.5"/><ellipse cx="280" cy="265" rx="145" ry="166" fill="url(#auraEtheric)" stroke="#76AEB4" stroke-width="2.5"/><ellipse cx="280" cy="265" rx="105" ry="140" fill="#F5EAD5" fill-opacity=".65" stroke="#D2AE72" stroke-width="2.5"/><circle cx="280" cy="105" r="43" fill="#E9C7A6" stroke="#8C7A69" stroke-width="3"/><path d="M247 157 Q280 143 313 157 L330 260 L310 276 L306 230 L318 405 L286 405 L280 300 L274 405 L242 405 L254 230 L250 276 L230 260 Z" fill="#E9C7A6" stroke="#8C7A69" stroke-width="3"/><path d="M248 165L196 275 M312 165L364 275" stroke="#E9C7A6" stroke-width="17" stroke-linecap="round"/><path d="M280 158V287" stroke="#B77B12" stroke-width="2.5" stroke-dasharray="5 7"/><circle cx="280" cy="105" r="8" fill="#B77B12"/><path d="M270 198Q280 188 290 198Q298 211 280 223Q262 211 270 198Z" fill="#B77B12"/></svg><div class="holistic-caption">ILLUSTRATIVE HOLISTIC MODEL · FOUR CONNECTED LAYERS</div></div>
+<div class="holistic-figure"><svg viewBox="0 0 560 500" role="img" aria-label="Simple human figure with four labeled concentric layers: physical, etheric or vital energy, emotional or astral, and mental"><defs><linearGradient id="bodyFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D9BD"/><stop offset="1" stop-color="#D7B899"/></linearGradient></defs>
+<ellipse cx="245" cy="255" rx="210" ry="225" fill="#D9D1F0" fill-opacity=".22" stroke="#9D91BD" stroke-width="3" stroke-dasharray="8 7"/><ellipse cx="245" cy="255" rx="174" ry="190" fill="#E9C5C9" fill-opacity=".24" stroke="#C58F99" stroke-width="3"/><ellipse cx="245" cy="255" rx="137" ry="155" fill="#B8DDE0" fill-opacity=".28" stroke="#75AEB4" stroke-width="3"/><ellipse cx="245" cy="255" rx="98" ry="120" fill="#F5EAD5" fill-opacity=".65" stroke="#C9A66D" stroke-width="3"/>
+<circle cx="245" cy="104" r="39" fill="url(#bodyFill)" stroke="#8D7B69" stroke-width="3"/><path d="M208 153 Q245 136 282 153 L300 258 L278 273 L272 226 L285 408 L252 408 L245 300 L238 408 L205 408 L218 226 L212 273 L190 258 Z" fill="url(#bodyFill)" stroke="#8D7B69" stroke-width="3"/>
+<path d="M210 162L165 266 M280 162L325 266" stroke="#D7B899" stroke-width="16" stroke-linecap="round"/>
+<g stroke="#71808B" stroke-width="2" fill="none"><path d="M347 91L425 55H550"/><path d="M385 175L445 145H550"/><path d="M415 265L460 245H550"/><path d="M450 356L480 355H550"/></g><g font-family="Inter,Arial,sans-serif" font-size="17" font-weight="800" fill="#233447"><text x="425" y="43">MENTAL</text><text x="445" y="132">ASTRAL / EMOTIONAL</text><text x="460" y="232">ETHERIC / VITAL ENERGY</text><text x="480" y="342">PHYSICAL</text></g></svg><div class="holistic-caption">FOUR LAYERS · ONE CONNECTED PERSON</div></div>
 <div class="holistic-layer-list"><article class="holistic-layer reveal"><span>01 · MENTAL</span><b>Thoughts & beliefs</b><p>Attention, interpretation and the stories we tell ourselves.</p></article><article class="holistic-layer reveal"><span>02 · ASTRAL / EMOTIONAL</span><b>Feelings & relationships</b><p>Emotional experiences, expression and connection.</p></article><article class="holistic-layer reveal"><span>03 · ETHERIC / ENERGY</span><b>Vitality & energy</b><p>A traditional concept of life energy and vitality.</p></article><article class="holistic-layer reveal"><span>04 · PHYSICAL</span><b>The body</b><p>Organs, systems, sensations and physical functions.</p></article></div></div></div>
 <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span>04 / 17</span></div><div class="webcam-safe" aria-hidden="true"></div></section>
 <section class="slide" data-slide="4">
 <div class="brand-row"><div class="logo-box"></div><div class="brand-meta"><b>SMART HEALTH CLUB</b><span>THINK SMART. LIVE HEALTHY.</span></div></div>
-<div class="tag">04 · THE MIND–BODY CONNECTION</div><h1>Every single cell responds to the thoughts we keep thinking.</h1><p class="sub">A coaching reminder: thoughts can influence emotions, stress responses, habits and the signals our body receives.</p><div class="content"><div class="cell-thought-layout"><div class="neuron-art"><svg viewBox="0 0 760 430" role="img" aria-label="Illustration of interconnected nerve cells"><g fill="none" stroke="#75B8D1" stroke-width="5" stroke-linecap="round"><path d="M370 215L260 130 180 58M260 130L120 155 50 110M260 130L225 250 110 330M370 215L480 110 590 55M480 110L640 150 710 110M480 110L520 270 680 350M370 215L370 350 310 405M370 215L450 330 420 405M180 58L110 20M120 155L45 205M225 250L165 390M590 55L650 15M640 150L730 205M520 270L560 390"/></g><g fill="#8FD2E4" stroke="#D8F3F8" stroke-width="4"><circle cx="370" cy="215" r="43"/><circle cx="260" cy="130" r="28"/><circle cx="480" cy="110" r="30"/><circle cx="225" cy="250" r="23"/><circle cx="520" cy="270" r="25"/><circle cx="120" cy="155" r="18"/><circle cx="640" cy="150" r="20"/></g><g fill="#D49A28"><circle cx="370" cy="215" r="10"/><circle cx="260" cy="130" r="7"/><circle cx="480" cy="110" r="7"/></g></svg></div><div class="cell-thought-copy"><span>THOUGHT → EMOTION → BODY RESPONSE</span><b>What we repeatedly think can shape how we feel and how we respond.</b><small>Not a claim that one thought directly controls every cell or causes a particular disease.</small></div></div></div>
+<div class="tag">04 · THE MIND–BODY CONNECTION</div><h1>Every single cell responds to the thoughts we keep thinking.</h1><p class="sub">A coaching reminder: thoughts can influence emotions, stress responses, habits and the signals our body receives.</p><div class="content"><div class="cell-thought-layout"><div class="neuron-art"><img src="https://www.parkinsons.org.uk/sites/default/files/styles/image_3by2_large/public/2017-07/iStock_Synapse%20%28Webstory%20010916%29.jpg.webp?itok=vhV3Klz3" alt="Scientific illustration of neural communication across a synapse"></div><div class="cell-thought-copy"><span>THOUGHT → EMOTION → BODY RESPONSE</span><b>What we repeatedly think can shape how we feel and how we respond.</b><small>Not a claim that one thought directly controls every cell or causes a particular disease.</small></div></div></div>
 <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span>05 / 17</span></div><div class="webcam-safe" aria-hidden="true"></div></section>
 <section class="slide" data-slide="5">
 <div class="brand-row"><div class="logo-box"></div><div class="brand-meta"><b>SMART HEALTH CLUB</b><span>THINK SMART. LIVE HEALTHY.</span></div></div>
