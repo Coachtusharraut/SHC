@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nourish, Movement &amp; Body Clock Tracker | Smart Health Club</title>
+<style>
+:root { --navy:#081830; --blue:#1E4D8C; --green:#3B7A2A; --orange:#E08E26; --ivory:#F5F2EA; --ink:#102038; --muted:#4E5E70; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  font-family:"Inter","Lato","Noto Sans Devanagari",system-ui,-apple-system,sans-serif;
+  background:linear-gradient(145deg,#FDFCF8 0%,#F4F0E6 100%);
+  color:var(--ink); line-height:1.55; padding:32px 18px 64px;
+}
+.wrap { max-width:920px; margin:0 auto; }
+.topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:24px; }
+.brand { font-weight:900; color:var(--navy); letter-spacing:.08em; font-size:15px; }
+.brand span { color:var(--green); display:block; font-size:11px; letter-spacing:.14em; }
+.btn-print {
+  background:var(--navy); color:#fff; border:none; border-radius:999px;
+  padding:9px 18px; font-weight:800; font-size:13px; cursor:pointer;
+}
+.hero {
+  background:rgba(255,255,255,.86); border:1px solid rgba(200,144,48,.35);
+  border-top:5px solid var(--orange); border-radius:16px; padding:26px 28px;
+  box-shadow:0 14px 34px rgba(8,24,48,.07); margin-bottom:22px;
+}
+.kicker { font-size:11px; font-weight:900; letter-spacing:.16em; color:var(--orange); text-transform:uppercase; margin-bottom:6px; }
+h1 { font-size:28px; color:var(--navy); font-weight:900; line-height:1.15; }
+.sub { color:var(--muted); margin-top:6px; font-size:15px; }
+.card {
+  background:#fff; border:1px solid #DFE4DA; border-radius:14px;
+  padding:20px 22px; margin-bottom:16px; box-shadow:0 10px 24px rgba(8,24,48,.05);
+}
+.card h2 { font-size:18px; color:var(--navy); margin-bottom:10px; font-weight:900; }
+.card p, .card li { font-size:14px; color:var(--ink); }
+ul, ol { padding-left:20px; }
+li { margin-bottom:7px; }
+.chk-list { list-style:none; padding-left:0; }
+.chk-list li { display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px dashed #E6EAE2; }
+.chk-list li:last-child { border-bottom:none; }
+input[type=checkbox] { width:18px; height:18px; accent-color:var(--green); margin-top:2px; flex-shrink:0; }
+input[type=text], textarea, select {
+  width:100%; padding:9px 12px; border:1px solid #CBD3C7; border-radius:8px;
+  font-family:inherit; font-size:14px; margin-top:4px; margin-bottom:10px;
+}
+.grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+.pill { display:inline-block; background:#EEF4EB; color:var(--green); font-weight:800; font-size:12px; padding:4px 10px; border-radius:999px; margin-bottom:8px; }
+.hub-link {
+  display:block; text-decoration:none; background:#fff; border:1px solid #DFE4DA;
+  border-left:4px solid var(--green); border-radius:12px; padding:14px 16px;
+  color:var(--navy); font-weight:800; transition:transform .15s;
+}
+.hub-link:hover { transform:translateY(-2px); border-left-color:var(--orange); }
+.hub-link small { display:block; color:var(--muted); font-weight:500; margin-top:3px; font-size:13px; }
+@media print { .btn-print { display:none; } body { background:#fff; padding:0; } }
+</style></head>
+<body><div class="wrap">
+  <div class="topbar">
+    <div class="brand">SMART HEALTH CLUB<span>THINK SMART. LIVE HEALTHY.</span></div>
+    <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+  </div>
+  <div class="hero"><p class="kicker">DAY 2 · VIDEOS 2–5 · TRACKER</p><h1>Nourish, Movement &amp; Body Clock Tracker</h1><p class="sub">Simple daily checkboxes for your Day 2 foundational habits.</p></div>
+  
+    <div class="card"><h2>Today's Core Checkboxes</h2><ul class="chk-list">
+      <li><input type="checkbox"><span><strong>Nourish:</strong> Balanced whole-food meal with protein &amp; fiber.</span></li>
+      <li><input type="checkbox"><span><strong>Break Sitting:</strong> Stood up &amp; moved for 2–3 mins every 45–60 mins.</span></li>
+      <li><input type="checkbox"><span><strong>Body Clock:</strong> Morning sunlight + consistent meal &amp; sleep window.</span></li>
+      <li><input type="checkbox"><span><strong>Acceleration Habit:</strong> Practiced 1 chosen 6-accelerator habit today.</span></li>
+    </ul></div>
+</div></body></html>
