@@ -382,21 +382,33 @@ html body .stage .slide .bonus-list {
 </style>
 
 <style id="shc-v2-d01v02-video-safe-zone">
-/* D01_V02 only: compact 16:9 recording window in the lower-right corner.
-   All existing slide content, wording, colours and artwork remain unchanged. */
+/* D01_V02 only: keep the video area at full 410x265 in the lower-right corner.
+   Align slide content and footer cleanly left of the video so nothing overlaps. */
 html body .stage .webcam-safe {
   top: auto !important;
-  right: 24px !important;
-  bottom: 24px !important;
-  width: 360px !important;
-  height: 203px !important;
+  right: 18px !important;
+  bottom: 18px !important;
+  width: 410px !important;
+  height: 265px !important;
   pointer-events: none !important;
   background: transparent !important;
   z-index: 30 !important;
 }
+html body .stage .slide:not(.cover) .content {
+  left: 80px !important;
+  right: 452px !important;
+  max-width: 1388px !important;
+  width: auto !important;
+  bottom: 100px !important;
+}
+html body .stage .slide.cover .three-steps,
+html body .stage .slide.cover .hero-foot,
+html body .stage .slide.cover .hero-sub {
+  max-width: 1388px !important;
+}
 html body .stage .slide .footer {
   left: 80px !important;
-  right: 408px !important;
+  right: 452px !important;
   bottom: 30px !important;
   width: auto !important;
 }
