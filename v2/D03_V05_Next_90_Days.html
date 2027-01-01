@@ -149,6 +149,14 @@
 .choice .panel.gold-choice:first-child h2{color:#09243a!important}
 .choice .panel.gold-choice:first-child p{color:#3e3527!important}
 .choice .panel.gold-choice:first-child strong{color:#6c450c!important}
+
+/* Full-screen Chrome override — centered at top-left origin with no top gap */
+html, body { background: #F6F8F5 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; width: 100% !important; height: 100% !important; }
+.app { padding: 0 !important; gap: 0 !important; width: 100vw !important; height: 100vh !important; display: block !important; background: #F6F8F5 !important; }
+.stage-wrap { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; max-width: none !important; max-height: none !important; aspect-ratio: auto !important; filter: none !important; overflow: hidden !important; }
+.stage { position: absolute !important; border-radius: 0 !important; left: 0 !important; top: 0 !important; transform-origin: top left !important; }
+.controls { display: none !important; }
+
 </style>
 <style id="shc-v2-clean-layout">
 /* SHC v2: Clean lower-right video safe zone (410x265) + consistent branding ONLY.
@@ -286,7 +294,7 @@ html body .stage .slide .cover-bottom {
 <script>
 const slideEls=Array.from(document.querySelectorAll(".slide")),buildEls=slideEls.map(s=>Array.from(s.querySelectorAll(".reveal")));
 let current=0;const stageWrap=document.getElementById("stageWrap"),stage=document.getElementById("stage"),status=document.getElementById("status"),progressBar=document.getElementById("progressBar"),notesPanel=document.getElementById("notesPanel"),notesBody=document.getElementById("notesBody"),notesTitle=document.getElementById("notesTitle");
-function updateScale(){const r=stageWrap.getBoundingClientRect();stage.style.transform="scale("+r.width/1920+")";}window.addEventListener("resize",updateScale);updateScale();
+function updateScale(){const w=window.innerWidth,h=window.innerHeight,s=Math.min(w/1920,h/1080),tx=(w-1920*s)/2,ty=(h-1080*s)/2;stage.style.transform=`translate(${tx}px,${ty}px) scale(${s})`; }window.addEventListener("resize",updateScale);updateScale();
 function hideNotes(){notesPanel.classList.remove("open");}
 function render(){const total=buildEls[current].length,shown=buildEls[current].filter(x=>x.classList.contains("shown")).length;status.textContent="Slide "+(current+1)+" / "+slideEls.length+" · "+shown+"/"+total+" reveals";progressBar.style.width=((current+(total?shown/total:1))/slideEls.length*100)+"%";document.getElementById("prevBtn").disabled=current===0&&shown===0;document.getElementById("nextBtn").textContent=(current===slideEls.length-1&&shown===total)?"Finished":"Next →";}
 function setSlide(index,allVisible=false){current=Math.max(0,Math.min(slideEls.length-1,index));slideEls.forEach((s,i)=>s.classList.toggle("active",i===current));buildEls[current].forEach(x=>x.classList.toggle("shown",allVisible||slideEls[current].classList.contains("cover")||slideEls[current].classList.contains("close")));hideNotes();render();}
