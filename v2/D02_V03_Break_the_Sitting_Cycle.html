@@ -52,15 +52,15 @@ html,body{width:100%;height:100%;overflow:hidden;background:#071724;font-family:
 .dark .mini-badge{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#E2EBF0}
 .mini-badge .dot{width:10px;height:10px;border-radius:50%;background:var(--gold)}
 
-.tag{margin-top:26px;color:var(--green);font:700 18px "IBM Plex Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;position:relative;z-index:3}
+.tag{margin-top:32px;color:var(--green);font:700 18px "IBM Plex Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;position:relative;z-index:3}
 .dark .tag{color:var(--gold)}
-h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope,Arial,sans-serif;letter-spacing:-.035em;position:relative;z-index:2}
+h1{max-width:1420px;margin:12px 0 0;color:var(--navy);font:850 68px/1.05 Manrope,Arial,sans-serif;letter-spacing:-.035em;position:relative;z-index:2}
 .dark h1{color:#fff}
 .sub{max-width:1320px;margin-top:10px;font:500 26px/1.3 Inter,Arial,sans-serif;color:var(--muted);position:relative;z-index:2}
 .dark .sub{color:#CBD8E0}
 
 /* Keep content clear of bottom-right webcam safe zone */
-.content{margin-top:28px;flex:1;min-height:0;display:flex;align-items:center;gap:36px;position:relative;z-index:1;padding-right:0}
+.content{margin-top:34px;flex:1;min-height:0;display:flex;align-items:center;gap:36px;position:relative;z-index:1;padding-right:0}
 .content.safe-br{padding-right:0;padding-bottom:64px}
 
 .footer{position:absolute;bottom:24px;left:82px;right:456px;display:flex;justify-content:space-between;align-items:center;color:#64748B;font:700 15px "IBM Plex Mono",Consolas,monospace;letter-spacing:.08em;z-index:3}
@@ -145,8 +145,8 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
 .eq-bar .res{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45);border-radius:18px;padding:14px 28px;font:900 38px Manrope,Arial,sans-serif;color:#fff}
 
 /* Recap cards */
-.recap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;width:100%;padding-bottom:140px}
-.recap-card{background:#fff;border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:22px;padding:30px 26px;box-shadow:0 10px 28px rgba(11,36,56,.06)}
+.recap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;width:100%;height:100%;max-height:480px;align-items:stretch;padding-bottom:36px}
+.recap-card{background:#fff;border:1px solid var(--line);border-top:8px solid var(--gold);border-radius:26px;padding:36px 32px;box-shadow:0 12px 30px rgba(11,36,56,.07);display:flex;flex-direction:column;justify-content:center;gap:12px}
 .recap-card.g{border-top-color:#5bb86d}
 .recap-card.c{border-top-color:#e86b61}
 .recap-card .step-tag{font:700 15px "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
@@ -169,38 +169,38 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
 .sym-card.coral h3{color:var(--coral)}
 .sym-card p{font:600 21px/1.35 Inter,Arial,sans-serif;color:var(--ink);margin-top:8px}
 
-.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:100%;padding-bottom:145px}
-.action-card{background:#fff;border:1px solid var(--line);border-top:7px solid var(--green);border-radius:24px;padding:26px 26px;box-shadow:0 10px 28px rgba(11,36,56,.06);display:flex;flex-direction:column;gap:12px}
+.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;width:100%;height:100%;max-height:520px;align-items:stretch;padding-bottom:36px}
+.action-card{background:#fff;border:1px solid var(--line);border-top:8px solid var(--green);border-radius:26px;padding:34px 32px;box-shadow:0 12px 30px rgba(11,36,56,.07);display:flex;flex-direction:column;justify-content:center;gap:14px}
 .action-card.gold{border-top-color:var(--gold)}
 .action-card.navy{border-top-color:var(--navy)}
 .action-card .ac-tag{font:700 14px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
 .action-card.gold .ac-tag{color:#a87410}
 .action-card.navy .ac-tag{color:var(--navy)}
-.action-card h3{font:850 30px/1.15 Manrope,Arial,sans-serif;color:var(--navy)}
+.action-card h3{font:850 36px/1.15 Manrope,Arial,sans-serif;color:var(--navy)}
 .action-card ul{list-style:none;display:flex;flex-direction:column;gap:10px;padding:0;margin:4px 0 0}
-.action-card li{font:600 19px/1.35 Inter,Arial,sans-serif;color:var(--ink);padding-left:22px;position:relative}
+.action-card li{font:600 22px/1.4 Inter,Arial,sans-serif;color:var(--ink);padding-left:26px;position:relative}
 .action-card li:before{content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:900}
 .action-card.gold li:before{color:var(--gold)}
 .action-card.navy li:before{color:var(--navy)}
 
-.worksheet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:100%;padding-bottom:145px}
-.ws-card{background:#fff;border:2px dashed rgba(11,36,56,.22);border-radius:24px;padding:26px 26px;box-shadow:0 8px 24px rgba(11,36,56,.05);display:flex;flex-direction:column;gap:10px}
+.worksheet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;width:100%;height:100%;max-height:500px;align-items:stretch;padding-bottom:36px}
+.ws-card{background:#fff;border:2px dashed rgba(11,36,56,.26);border-radius:26px;padding:34px 32px;box-shadow:0 12px 30px rgba(11,36,56,.06);display:flex;flex-direction:column;justify-content:center;gap:14px}
 .ws-card .ws-num{display:inline-block;align-self:flex-start;background:var(--navy);color:var(--gold);padding:6px 14px;border-radius:999px;font:800 14px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
-.ws-card h3{font:850 32px/1.1 Manrope,Arial,sans-serif;color:var(--navy);margin-top:4px}
-.ws-card p{font:600 19px/1.35 Inter,Arial,sans-serif;color:var(--muted)}
-.ws-line{margin-top:8px;padding:12px 14px;border-radius:12px;background:var(--ivory);border-bottom:2px solid var(--green);font:600 17px/1.35 "IBM Plex Mono",monospace;color:#334155}
+.ws-card h3{font:850 36px/1.1 Manrope,Arial,sans-serif;color:var(--navy);margin-top:4px}
+.ws-card p{font:600 22px/1.38 Inter,Arial,sans-serif;color:var(--muted)}
+.ws-line{margin-top:10px;padding:16px 18px;border-radius:14px;background:var(--ivory);border-bottom:3px solid var(--green);font:600 19px/1.4 "IBM Plex Mono",monospace;color:#334155}
 
 .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;max-width:1280px}
 .stat-pill{background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;border-left:5px solid var(--gold);display:flex;flex-direction:column;gap:2px}
 .stat-pill strong{font:900 22px Manrope,Arial,sans-serif;color:var(--gold)}
 .stat-pill span{font:500 15px/1.25 Inter,Arial,sans-serif;color:#D8E4EC}
 
-.myth-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 26px;width:100%;max-width:1280px;padding-bottom:68px}
-.myth-card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--green);border-radius:20px;padding:22px 26px;box-shadow:0 8px 24px rgba(11,36,56,.06);display:flex;flex-direction:column;gap:8px}
+.myth-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px;width:100%;max-width:1320px;height:100%;max-height:560px;align-content:stretch;padding-bottom:18px}
+.myth-card{background:#fff;border:1px solid var(--line);border-left:8px solid var(--green);border-radius:24px;padding:34px 36px;box-shadow:0 12px 30px rgba(11,36,56,.07);display:flex;flex-direction:column;justify-content:center;gap:12px}
 .myth-card.gold{border-left-color:var(--gold)}
-.myth-card .m-q{font:700 15px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
-.myth-card h3{font:850 25px/1.15 Manrope,Arial,sans-serif;color:var(--navy)}
-.myth-card p{font:500 19px/1.38 Inter,Arial,sans-serif;color:var(--ink)}
+.myth-card .m-q{font:700 17px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+.myth-card h3{font:850 32px/1.15 Manrope,Arial,sans-serif;color:var(--navy)}
+.myth-card p{font:500 23px/1.42 Inter,Arial,sans-serif;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -331,7 +331,7 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
           </div>
           <div class="stat-row">
             <div class="stat-pill"><strong>3–8% Lost / Decade</strong><span>After age 30, adults naturally lose muscle every decade if inactive.</span></div>
-            <div class="stat-pill"><strong>1–2% Lost / Year</strong><span>After age 50–60, muscle loss accelerates sharply — raising fall &amp; fracture risk.</span></div>
+            <div class="stat-pill"><strong>10–20% Lost / Decade</strong><span>After age 50–60, muscle loss accelerates sharply — raising fall &amp; fracture risk.</span></div>
             <div class="stat-pill"><strong>Real Impact</strong><span>Slower metabolism, blood sugar spikes, joint pain, osteoporosis &amp; low energy.</span></div>
           </div>
         </div>
