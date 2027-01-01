@@ -69,8 +69,8 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
 .dark .counter{color:#fff;background:rgba(255,255,255,.1)}
 
 /* Dedicated bottom-right webcam safe zone */
-.webcam-safe{position:absolute;right:24px;bottom:20px;width:410px;height:265px;border-radius:20px;border:2px dashed rgba(11,36,56,.14);background:rgba(11,36,56,.02);pointer-events:none;z-index:4;display:flex;align-items:flex-end;justify-content:flex-end;padding:10px 14px;font:700 11px "IBM Plex Mono",Consolas,monospace;letter-spacing:.12em;color:rgba(11,36,56,.26);text-transform:uppercase}
-.dark .webcam-safe{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.02);color:rgba(255,255,255,.28)}
+.webcam-safe{position:absolute;right:24px;bottom:20px;width:410px;height:265px;pointer-events:none;z-index:4}
+
 
 /* Navigation controls */
 .nav-bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;z-index:20;opacity:.22;transition:opacity .25s ease}
@@ -160,10 +160,10 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
 .exercise-photo{width:100%;height:480px;object-fit:cover;object-position:center 12%;border-radius:26px;border:3px solid var(--gold);box-shadow:0 20px 52px rgba(0,0,0,.4)}
 
 .sym-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;width:100%;max-width:1280px;align-items:stretch}
-.sym-card{background:#fff;border-radius:26px;padding:24px 28px;border:2px solid var(--line);box-shadow:0 12px 32px rgba(11,36,56,.07);display:flex;flex-direction:column;align-items:center;text-align:center}
+.sym-card{background:#fff;border-radius:26px;padding:18px 24px;border:2px solid var(--line);box-shadow:0 12px 32px rgba(11,36,56,.07);display:flex;flex-direction:column;align-items:center;text-align:center}
 .sym-card.green{border-color:rgba(47,107,59,.4);background:linear-gradient(180deg,#fff 0%,var(--green-soft) 100%)}
 .sym-card.coral{border-color:rgba(192,72,63,.4);background:linear-gradient(180deg,#fff 0%,var(--coral-soft) 100%)}
-.sym-card img{width:100%;height:340px;object-fit:contain;object-position:center;border-radius:18px;margin-bottom:14px}
+.sym-card img{width:100%;height:300px;object-fit:contain;object-position:center;border-radius:18px;margin-bottom:14px}
 .sym-card h3{font:900 40px/1.05 Manrope,Arial,sans-serif;margin:0}
 .sym-card.green h3{color:var(--green)}
 .sym-card.coral h3{color:var(--coral)}
@@ -189,6 +189,18 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
 .ws-card h3{font:850 32px/1.1 Manrope,Arial,sans-serif;color:var(--navy);margin-top:4px}
 .ws-card p{font:600 19px/1.35 Inter,Arial,sans-serif;color:var(--muted)}
 .ws-line{margin-top:8px;padding:12px 14px;border-radius:12px;background:var(--ivory);border-bottom:2px solid var(--green);font:600 17px/1.35 "IBM Plex Mono",monospace;color:#334155}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;max-width:1280px}
+.stat-pill{background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;border-left:5px solid var(--gold);display:flex;flex-direction:column;gap:2px}
+.stat-pill strong{font:900 22px Manrope,Arial,sans-serif;color:var(--gold)}
+.stat-pill span{font:500 15px/1.25 Inter,Arial,sans-serif;color:#D8E4EC}
+
+.myth-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 26px;width:100%;max-width:1280px;padding-bottom:68px}
+.myth-card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--green);border-radius:20px;padding:22px 26px;box-shadow:0 8px 24px rgba(11,36,56,.06);display:flex;flex-direction:column;gap:8px}
+.myth-card.gold{border-left-color:var(--gold)}
+.myth-card .m-q{font:700 15px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+.myth-card h3{font:850 25px/1.15 Manrope,Arial,sans-serif;color:var(--navy)}
+.myth-card p{font:500 19px/1.38 Inter,Arial,sans-serif;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -221,9 +233,9 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">01 / 13</span>
+        <span class="counter">01 / 14</span>
       </div>
-      <div class="webcam-safe">Presenter Video</div>
+      <div class="webcam-safe"></div>
     </section>
 
     <!-- SLIDE 2: SITTING IS KILLING US (Photo 1) -->
@@ -261,9 +273,9 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">02 / 13</span>
+        <span class="counter">02 / 14</span>
       </div>
-      <div class="webcam-safe">Presenter Video</div>
+      <div class="webcam-safe"></div>
     </section>
 
     <!-- SLIDE 3: WHY DO WE NEED TO EXERCISE? (Photo 2) -->
@@ -286,9 +298,9 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">03 / 13</span>
+        <span class="counter">03 / 14</span>
       </div>
-      <div class="webcam-safe">Presenter Video</div>
+      <div class="webcam-safe"></div>
     </section>
 
     <!-- SLIDE 4: USE IT OR LOSE IT (Photo 3) -->
@@ -317,14 +329,18 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
               <p>Stop using your muscles and your body gradually weakens, stiffens, and slows down.</p>
             </div>
           </div>
-          <div class="takeaway-strip" style="margin-top:18px;padding:14px 24px;font-size:21px">Your body adapts to the signal you send it every day — movement builds strength; sitting speeds up decline.</div>
+          <div class="stat-row">
+            <div class="stat-pill"><strong>3–8% Lost / Decade</strong><span>After age 30, adults naturally lose muscle every decade if inactive.</span></div>
+            <div class="stat-pill"><strong>1–2% Lost / Year</strong><span>After age 50–60, muscle loss accelerates sharply — raising fall &amp; fracture risk.</span></div>
+            <div class="stat-pill"><strong>Real Impact</strong><span>Slower metabolism, blood sugar spikes, joint pain, osteoporosis &amp; low energy.</span></div>
+          </div>
         </div>
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">04 / 13</span>
+        <span class="counter">04 / 14</span>
       </div>
-      <div class="webcam-safe">Presenter Video</div>
+      <div class="webcam-safe"></div>
     </section>
 
     <!-- SLIDE 5: ANABOLISM = BUILDING UP (Photo 4) -->
@@ -357,9 +373,9 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">05 / 13</span>
+        <span class="counter">05 / 14</span>
       </div>
-      <div class="webcam-safe">Presenter Video</div>
+      <div class="webcam-safe"></div>
     </section>
 
     <!-- SLIDE 6: CATABOLISM = BREAKING DOWN (Photo 5) -->
@@ -392,9 +408,9 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">06 / 13</span>
+        <span class="counter">06 / 14</span>
       </div>
-      <div class="webcam-safe">Presenter Video</div>
+      <div class="webcam-safe"></div>
     </section>
 
     <!-- SLIDE 7: METABOLISM = BREAK DOWN + BUILD UP (Photo 6) -->
@@ -434,9 +450,9 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">07 / 13</span>
+        <span class="counter">07 / 14</span>
       </div>
-      <div class="webcam-safe">Presenter Video</div>
+      <div class="webcam-safe"></div>
     </section>
 
     <!-- SLIDE 8: CATABOLISM IS ACCELERATED BY (Photo 7) -->
@@ -464,9 +480,9 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">08 / 13</span>
+        <span class="counter">08 / 14</span>
       </div>
-      <div class="webcam-safe">Presenter Video</div>
+      <div class="webcam-safe"></div>
     </section>
 
     <!-- SLIDE 9: THE ONLY WAY TO SPEED UP ANABOLISM IS TO... EXERCISE (Photos 8 & 9) -->
@@ -492,9 +508,52 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">09 / 13</span>
+        <span class="counter">09 / 14</span>
       </div>
-      <div class="webcam-safe">Presenter Video</div>
+      <div class="webcam-safe"></div>
+    </section>
+
+    <!-- SLIDE 10: BREAKING THE EXERCISE MYTHS (WOMEN & BEGINNERS) -->
+    <section class="slide">
+      <div class="brand-row">
+        <div class="logo-box"></div>
+        <div class="brand-meta">
+          <div class="brand-name">Smart Health Club</div>
+          <div class="brand-sub">Think Smart, Live Healthy</div>
+        </div>
+      </div>
+      <div class="mini-badge"><span class="dot"></span>D02 · V03</div>
+      <div class="tag">Clearing Common Doubts</div>
+      <h1>Yes, This Is For You Too</h1>
+      <div class="content">
+        <div class="myth-grid">
+          <div class="myth-card">
+            <div class="m-q">Myth: “I&apos;m a woman — I&apos;ll get bulky”</div>
+            <h3>Strength Makes You Toned, Not Bulky</h3>
+            <p>Women have much lower testosterone than men. Lifting builds lean, firm muscle — not bodybuilder size.</p>
+          </div>
+          <div class="myth-card gold">
+            <div class="m-q">Why Women Need It Even More</div>
+            <h3>Women Lose Muscle &amp; Bone Faster</h3>
+            <p>After 35–40 and menopause, lower estrogen speeds up muscle and bone loss. Strength training protects against osteoporosis.</p>
+          </div>
+          <div class="myth-card gold">
+            <div class="m-q">Myth: “I have never exercised before”</div>
+            <h3>You Can Start at Any Age</h3>
+            <p>Even in your 50s, 60s, or 70s, muscles respond to simple bodyweight moves — no heavy gym required.</p>
+          </div>
+          <div class="myth-card">
+            <div class="m-q">Myth: “I don&apos;t have time or energy”</div>
+            <h3>15 Minutes Gives You Energy Back</h3>
+            <p>Building muscle boosts metabolism, steadies blood sugar, sharpens mood, and helps you feel younger every day.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
+        <span class="counter">10 / 14</span>
+      </div>
+      <div class="webcam-safe"></div>
     </section>
 
     <!-- SLIDE 10: ANABOLISM > CATABOLISM vs CATABOLISM > ANABOLISM (Photo 10) -->
@@ -524,9 +583,9 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">10 / 13</span>
+        <span class="counter">11 / 14</span>
       </div>
-      <div class="webcam-safe">Presenter Video</div>
+      <div class="webcam-safe"></div>
     </section>
 
     <!-- SLIDE 11: YOUR DAILY MOVEMENT MENU -->
@@ -577,9 +636,9 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">11 / 13</span>
+        <span class="counter">12 / 14</span>
       </div>
-      <div class="webcam-safe">Presenter Video</div>
+      <div class="webcam-safe"></div>
     </section>
 
     <!-- SLIDE 12: SPOT YOUR TRIGGERS & WRITE YOUR PLAN -->
@@ -618,9 +677,9 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">12 / 13</span>
+        <span class="counter">13 / 14</span>
       </div>
-      <div class="webcam-safe">Presenter Video</div>
+      <div class="webcam-safe"></div>
     </section>
 
     <!-- SLIDE 11: RECAP / CLOSE -->
@@ -656,9 +715,9 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">13 / 13</span>
+        <span class="counter">14 / 14</span>
       </div>
-      <div class="webcam-safe">Presenter Video</div>
+      <div class="webcam-safe"></div>
     </section>
 
     <div class="progress" id="progressBar"></div>
@@ -689,7 +748,7 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
 
   // Collect 1-by-1 reveal elements per slide
   const selector = [
-    ".pill-item", ".illu-card", ".sym-card", ".duo-card", ".eq-card", ".action-card", ".ws-card",
+    ".pill-item", ".illu-card", ".sym-card", ".duo-card", ".eq-card", ".action-card", ".ws-card", ".stat-pill", ".myth-card",
     ".accel-card", ".eq-bar", ".recap-card", ".takeaway-strip",
     ".shc-step"
   ].join(",");
