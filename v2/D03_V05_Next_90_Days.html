@@ -157,6 +157,16 @@ html, body { background: #F6F8F5 !important; margin: 0 !important; padding: 0 !i
 .stage { position: absolute !important; border-radius: 0 !important; left: 0 !important; top: 0 !important; transform-origin: top left !important; }
 .controls { display: none !important; }
 
+
+/* === Exact SHC D03 font alignment (Manrope / Inter / IBM Plex Mono) === */
+html, body { font-family: Inter, Arial, sans-serif !important; }
+.brand-name { font-family: Manrope, Arial, sans-serif !important; font-size: 30px !important; font-weight: 900 !important; letter-spacing: .045em !important; }
+.brand-sub { font-family: "IBM Plex Mono", Consolas, monospace !important; font-weight: 700 !important; letter-spacing: .12em !important; }
+.lesson-tag { font-family: "IBM Plex Mono", Consolas, monospace !important; font-size: 20px !important; font-weight: 800 !important; letter-spacing: .12em !important; text-transform: uppercase !important; }
+.slide-title, h1, h2 { font-family: Manrope, Arial, sans-serif !important; font-weight: 900 !important; letter-spacing: -.04em !important; }
+.slide-title { font-size: 66px !important; line-height: 1.04 !important; }
+.slide-subtitle { font-family: Inter, Arial, sans-serif !important; font-size: 26px !important; line-height: 1.2 !important; font-weight: 500 !important; }
+
 </style>
 <style id="shc-v2-clean-layout">
 /* SHC v2: Clean lower-right video safe zone (410x265) + consistent branding ONLY.
@@ -192,7 +202,7 @@ html body .stage .slide .cover-bottom {
   width: auto !important;
 }
 </style>
-</head><body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage"><div class="webcam-safe" aria-hidden="true"></div><section class="slide cover dark" data-index="0" data-label="DAY 3 · VIDEO 5">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800;900&display=swap" rel="stylesheet"></head><body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage"><div class="webcam-safe" aria-hidden="true"></div><section class="slide cover dark" data-index="0" data-label="DAY 3 · VIDEO 5">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">DAY 3 · VIDEO 5</div><h1 class="slide-title">Your Next 90 Days</h1><p class="slide-subtitle">Connect the dots. Choose your next step. Keep moving forward.</p>
 <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>01</b> / 19</span></div>
@@ -294,7 +304,7 @@ html body .stage .slide .cover-bottom {
 <script>
 const slideEls=Array.from(document.querySelectorAll(".slide")),buildEls=slideEls.map(s=>Array.from(s.querySelectorAll(".reveal")));
 let current=0;const stageWrap=document.getElementById("stageWrap"),stage=document.getElementById("stage"),status=document.getElementById("status"),progressBar=document.getElementById("progressBar"),notesPanel=document.getElementById("notesPanel"),notesBody=document.getElementById("notesBody"),notesTitle=document.getElementById("notesTitle");
-function updateScale(){const w=window.innerWidth,h=window.innerHeight,s=Math.min(w/1920,h/1080),tx=(w-1920*s)/2,ty=(h-1080*s)/2;stage.style.transform=`translate(${tx}px,${ty}px) scale(${s})`; }window.addEventListener("orientationchange",()=>setTimeout(updateScale,120));window.addEventListener("resize",updateScale);updateScale();
+function updateScale(){const w=window.innerWidth,h=window.innerHeight,sx=w/1920,sy=h/1080;stage.style.transform=`translate(0px,0px) scale(${sx},${sy})`; }window.addEventListener("orientationchange",()=>setTimeout(updateScale,120));window.addEventListener("resize",updateScale);updateScale();
 function hideNotes(){notesPanel.classList.remove("open");}
 function render(){const total=buildEls[current].length,shown=buildEls[current].filter(x=>x.classList.contains("shown")).length;status.textContent="Slide "+(current+1)+" / "+slideEls.length+" · "+shown+"/"+total+" reveals";progressBar.style.width=((current+(total?shown/total:1))/slideEls.length*100)+"%";document.getElementById("prevBtn").disabled=current===0&&shown===0;document.getElementById("nextBtn").textContent=(current===slideEls.length-1&&shown===total)?"Finished":"Next →";}
 function setSlide(index,allVisible=false){current=Math.max(0,Math.min(slideEls.length-1,index));slideEls.forEach((s,i)=>s.classList.toggle("active",i===current));buildEls[current].forEach(x=>x.classList.toggle("shown",allVisible||slideEls[current].classList.contains("cover")||slideEls[current].classList.contains("close")));hideNotes();render();}
