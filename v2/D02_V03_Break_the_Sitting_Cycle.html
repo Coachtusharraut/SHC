@@ -158,6 +158,37 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
 .split-banner{width:100%;height:420px;object-fit:contain;object-position:center;background:#F6F8F5;border-radius:24px;border:2px solid var(--line);box-shadow:0 12px 32px rgba(11,36,56,.07);margin-bottom:20px;display:block}
 .exercise-split{display:grid;grid-template-columns:1.1fr .9fr;gap:38px;width:100%;align-items:center;padding-bottom:36px}
 .exercise-photo{width:100%;height:480px;object-fit:cover;object-position:center 12%;border-radius:26px;border:3px solid var(--gold);box-shadow:0 20px 52px rgba(0,0,0,.4)}
+
+.sym-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;width:100%;max-width:1280px;align-items:stretch}
+.sym-card{background:#fff;border-radius:26px;padding:24px 28px;border:2px solid var(--line);box-shadow:0 12px 32px rgba(11,36,56,.07);display:flex;flex-direction:column;align-items:center;text-align:center}
+.sym-card.green{border-color:rgba(47,107,59,.4);background:linear-gradient(180deg,#fff 0%,var(--green-soft) 100%)}
+.sym-card.coral{border-color:rgba(192,72,63,.4);background:linear-gradient(180deg,#fff 0%,var(--coral-soft) 100%)}
+.sym-card img{width:100%;height:340px;object-fit:contain;object-position:center;border-radius:18px;margin-bottom:14px}
+.sym-card h3{font:900 40px/1.05 Manrope,Arial,sans-serif;margin:0}
+.sym-card.green h3{color:var(--green)}
+.sym-card.coral h3{color:var(--coral)}
+.sym-card p{font:600 21px/1.35 Inter,Arial,sans-serif;color:var(--ink);margin-top:8px}
+
+.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:100%;padding-bottom:145px}
+.action-card{background:#fff;border:1px solid var(--line);border-top:7px solid var(--green);border-radius:24px;padding:26px 26px;box-shadow:0 10px 28px rgba(11,36,56,.06);display:flex;flex-direction:column;gap:12px}
+.action-card.gold{border-top-color:var(--gold)}
+.action-card.navy{border-top-color:var(--navy)}
+.action-card .ac-tag{font:700 14px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.action-card.gold .ac-tag{color:#a87410}
+.action-card.navy .ac-tag{color:var(--navy)}
+.action-card h3{font:850 30px/1.15 Manrope,Arial,sans-serif;color:var(--navy)}
+.action-card ul{list-style:none;display:flex;flex-direction:column;gap:10px;padding:0;margin:4px 0 0}
+.action-card li{font:600 19px/1.35 Inter,Arial,sans-serif;color:var(--ink);padding-left:22px;position:relative}
+.action-card li:before{content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:900}
+.action-card.gold li:before{color:var(--gold)}
+.action-card.navy li:before{color:var(--navy)}
+
+.worksheet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:100%;padding-bottom:145px}
+.ws-card{background:#fff;border:2px dashed rgba(11,36,56,.22);border-radius:24px;padding:26px 26px;box-shadow:0 8px 24px rgba(11,36,56,.05);display:flex;flex-direction:column;gap:10px}
+.ws-card .ws-num{display:inline-block;align-self:flex-start;background:var(--navy);color:var(--gold);padding:6px 14px;border-radius:999px;font:800 14px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.ws-card h3{font:850 32px/1.1 Manrope,Arial,sans-serif;color:var(--navy);margin-top:4px}
+.ws-card p{font:600 19px/1.35 Inter,Arial,sans-serif;color:var(--muted)}
+.ws-line{margin-top:8px;padding:12px 14px;border-radius:12px;background:var(--ivory);border-bottom:2px solid var(--green);font:600 17px/1.35 "IBM Plex Mono",monospace;color:#334155}
 </style>
 </head>
 <body>
@@ -190,7 +221,7 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">01 / 11</span>
+        <span class="counter">01 / 13</span>
       </div>
       <div class="webcam-safe">Presenter Video</div>
     </section>
@@ -230,7 +261,7 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">02 / 11</span>
+        <span class="counter">02 / 13</span>
       </div>
       <div class="webcam-safe">Presenter Video</div>
     </section>
@@ -255,7 +286,7 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">03 / 11</span>
+        <span class="counter">03 / 13</span>
       </div>
       <div class="webcam-safe">Presenter Video</div>
     </section>
@@ -273,24 +304,25 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       <div class="tag">The Biological Law</div>
       <h1>Use It or Lose It</h1>
       <div class="content">
-        <div style="width:100%;padding-bottom:12px">
-          <img class="split-banner shc-step" style="height:400px;margin-bottom:16px" src="assets/d02v03/use_or_lose.jpg" alt="Active strong adult lifting dumbbells versus frail elderly person with cane">
-          <div class="duo-grid" style="max-width:1280px;gap:22px">
-            <div class="duo-card green" style="padding:20px 26px">
-              <h3 style="margin-top:0;font-size:38px">USE IT</h3>
-              <p style="margin-top:6px;font-size:20px">Challenge your muscles and your body grows stronger, denser, and more energetic.</p>
+        <div style="width:100%;max-width:1280px;padding-bottom:18px">
+          <div class="sym-grid">
+            <div class="sym-card green">
+              <img src="assets/d02v03/use_it.jpg" alt="Active strong adult lifting dumbbells">
+              <h3>USE IT</h3>
+              <p>Challenge your muscles and your body grows stronger, denser, and more energetic.</p>
             </div>
-            <div class="duo-card coral" style="padding:20px 26px">
-              <h3 style="margin-top:0;font-size:38px">LOSE IT</h3>
-              <p style="margin-top:6px;font-size:20px">Stop using your muscles and your body gradually weakens, stiffens, and slows down.</p>
+            <div class="sym-card coral">
+              <img src="assets/d02v03/lose_it.jpg" alt="Frail elderly person leaning on a cane">
+              <h3>LOSE IT</h3>
+              <p>Stop using your muscles and your body gradually weakens, stiffens, and slows down.</p>
             </div>
           </div>
-          <div class="takeaway-strip" style="margin-top:14px;padding:14px 24px;font-size:22px">Your body constantly adapts to the signal you send it every day — movement tells it to stay strong; sitting tells it to shut down.</div>
+          <div class="takeaway-strip" style="margin-top:18px;padding:14px 24px;font-size:21px">Your body adapts to the signal you send it every day — movement builds strength; sitting speeds up decline.</div>
         </div>
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">04 / 11</span>
+        <span class="counter">04 / 13</span>
       </div>
       <div class="webcam-safe">Presenter Video</div>
     </section>
@@ -325,7 +357,7 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">05 / 11</span>
+        <span class="counter">05 / 13</span>
       </div>
       <div class="webcam-safe">Presenter Video</div>
     </section>
@@ -360,7 +392,7 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">06 / 11</span>
+        <span class="counter">06 / 13</span>
       </div>
       <div class="webcam-safe">Presenter Video</div>
     </section>
@@ -402,7 +434,7 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">07 / 11</span>
+        <span class="counter">07 / 13</span>
       </div>
       <div class="webcam-safe">Presenter Video</div>
     </section>
@@ -432,7 +464,7 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">08 / 11</span>
+        <span class="counter">08 / 13</span>
       </div>
       <div class="webcam-safe">Presenter Video</div>
     </section>
@@ -460,7 +492,7 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">09 / 11</span>
+        <span class="counter">09 / 13</span>
       </div>
       <div class="webcam-safe">Presenter Video</div>
     </section>
@@ -492,7 +524,101 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">10 / 11</span>
+        <span class="counter">10 / 13</span>
+      </div>
+      <div class="webcam-safe">Presenter Video</div>
+    </section>
+
+    <!-- SLIDE 11: YOUR DAILY MOVEMENT MENU -->
+    <section class="slide">
+      <div class="brand-row">
+        <div class="logo-box"></div>
+        <div class="brand-meta">
+          <div class="brand-name">Smart Health Club</div>
+          <div class="brand-sub">Think Smart, Live Healthy</div>
+        </div>
+      </div>
+      <div class="mini-badge"><span class="dot"></span>D02 · V03</div>
+      <div class="tag">Turn Knowledge Into Action</div>
+      <h1>Your Daily Movement Menu</h1>
+      <div class="content">
+        <div class="action-grid">
+          <div class="action-card">
+            <div class="ac-tag">Option 1 · Easy Start</div>
+            <h3>Walking</h3>
+            <ul>
+              <li>10-minute walk right after lunch or dinner</li>
+              <li>Pace around while taking phone calls</li>
+              <li>Take the stairs or park a little farther</li>
+              <li>Aim for +1,500–2,000 extra steps today</li>
+            </ul>
+          </div>
+          <div class="action-card gold">
+            <div class="ac-tag">Option 2 · Break Sitting</div>
+            <h3>Interrupt the Chair</h3>
+            <ul>
+              <li>Stand up every 45–60 minutes of work</li>
+              <li>2-min stretch: neck, shoulders &amp; hips</li>
+              <li>Keep your water bottle out of arm&apos;s reach</li>
+              <li>Set a gentle hourly phone/watch reminder</li>
+            </ul>
+          </div>
+          <div class="action-card navy">
+            <div class="ac-tag">Option 3 · Build Anabolism</div>
+            <h3>Strength Training</h3>
+            <ul>
+              <li>Start with bodyweight: squats &amp; wall push-ups</li>
+              <li>Just 15–20 min, 2–3 days a week</li>
+              <li>Focus on slow, controlled repetitions</li>
+              <li>Progress gradually to bands or dumbbells</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
+        <span class="counter">11 / 13</span>
+      </div>
+      <div class="webcam-safe">Presenter Video</div>
+    </section>
+
+    <!-- SLIDE 12: SPOT YOUR TRIGGERS & WRITE YOUR PLAN -->
+    <section class="slide">
+      <div class="brand-row">
+        <div class="logo-box"></div>
+        <div class="brand-meta">
+          <div class="brand-name">Smart Health Club</div>
+          <div class="brand-sub">Think Smart, Live Healthy</div>
+        </div>
+      </div>
+      <div class="mini-badge"><span class="dot"></span>D02 · V03</div>
+      <div class="tag">Do This Right Now · Write It Down</div>
+      <h1>Your 3-Step Action Card</h1>
+      <div class="content">
+        <div class="worksheet-grid">
+          <div class="ws-card">
+            <span class="ws-num">Step 01 · Notice</span>
+            <h3>Spot Your Trigger</h3>
+            <p>Where do you sit the longest each day?</p>
+            <div class="ws-line">e.g. Morning meetings, afternoon laptop, evening TV…</div>
+          </div>
+          <div class="ws-card">
+            <span class="ws-num">Step 02 · Interrupt</span>
+            <h3>Pick 1 Break Rule</h3>
+            <p>What simple cue will remind you to move?</p>
+            <div class="ws-line">“After I __________, I will stand &amp; move for ___ min.”</div>
+          </div>
+          <div class="ws-card">
+            <span class="ws-num">Step 03 · Commit</span>
+            <h3>Lock Your Week</h3>
+            <p>Choose 1 walking habit + 1 strength habit:</p>
+            <div class="ws-line">Walk: ______ min daily<br>Strength: ___ &amp; ___</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
+        <span class="counter">12 / 13</span>
       </div>
       <div class="webcam-safe">Presenter Video</div>
     </section>
@@ -530,7 +656,7 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
       </div>
       <div class="footer">
         <span>SMART HEALTH CLUB · THINK SMART, LIVE HEALTHY</span>
-        <span class="counter">11 / 11</span>
+        <span class="counter">13 / 13</span>
       </div>
       <div class="webcam-safe">Presenter Video</div>
     </section>
@@ -563,7 +689,7 @@ h1{max-width:1420px;margin:10px 0 0;color:var(--navy);font:850 68px/1.05 Manrope
 
   // Collect 1-by-1 reveal elements per slide
   const selector = [
-    ".pill-item", ".illu-card", ".duo-card", ".eq-card",
+    ".pill-item", ".illu-card", ".sym-card", ".duo-card", ".eq-card", ".action-card", ".ws-card",
     ".accel-card", ".eq-bar", ".recap-card", ".takeaway-strip",
     ".shc-step"
   ].join(",");
