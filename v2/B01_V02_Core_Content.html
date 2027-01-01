@@ -776,6 +776,7 @@ slides[0].classList.add('active');render();
     return clean(items);
   }
   const slideItems = slides.map(candidates);
+  slideItems.forEach(list => list.forEach(el => el.classList.add('shc-rev')));
   const style = document.createElement('style');
   style.id = 'shc-v2-one-at-a-time-style';
   style.textContent = [
