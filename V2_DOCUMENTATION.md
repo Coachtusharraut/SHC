@@ -78,3 +78,4 @@ Base URL: `https://coachtusharraut.github.io/SHC/v2/`
   - **Light / ivory covers:** `D01_V01–V03`, `D02_V01–V02`, `D02_V04–V05`, `D03_V04`, `B01_V01–V02`
   - **Dark / navy (`#0B2438`) covers:** `D01_V04–V05`, `D02_V03`, `B01_V03`, `B02_V01–V03`, `B03_V01–V03`
   - Left cover themes untouched to avoid contrast issues on nested white text/pills/SVGs inside the navy decks.
+- **Restored original `v1` logo sizing across all 24 `v2/` decks:** Removed the **323** injected `<img src="shc-logo.jpg">` tags and removed the `56px × 56px` `.logo-box` CSS override inside `#shc-v2-clean-layout`. Every deck now uses its original top-left logo size (`142px–154px`). Lower-right video safe zone (`410px × 265px`) and `right: 452px` content/footer alignment remain intact.
