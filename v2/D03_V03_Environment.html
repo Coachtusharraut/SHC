@@ -295,7 +295,121 @@ html, body {
   margin-right: 440px !important;
 }
 /* === End SHC v2 DNA === */
-</style></head>
+</style><style id="shc-v2-layout">
+/* === SHC v2 FINAL: True L-Shaped Layout (Full Upper-Right + Full Bottom-Left + Empty Bottom-Right Webcam) === */
+html body .stage .slide:not(.cover) .lesson-tag,
+html body .stage .slide:not(.cover) .eyebrow,
+html body .stage .slide:not(.cover) .tag {
+  left: 80px !important;
+  right: 82px !important;
+  width: auto !important;
+  max-width: 1758px !important;
+}
+/* Expand titles and subtitles across FULL width (eliminates blank upper-right!) */
+html body .stage .slide:not(.cover) .slide-title,
+html body .stage .slide:not(.cover) h1,
+html body .stage .slide:not(.cover) h2.title {
+  width: 1758px !important;
+  max-width: 1758px !important;
+  padding-right: 0 !important;
+  right: auto !important;
+}
+html body .stage .slide:not(.cover) .slide-subtitle,
+html body .stage .slide:not(.cover) .sub,
+html body .stage .slide:not(.cover) .subtitle,
+html body .stage .slide:not(.cover) .lead {
+  width: 1758px !important;
+  max-width: 1758px !important;
+  padding-right: 0 !important;
+  right: auto !important;
+}
+html body .stage .slide.cover .hero-title,
+html body .stage .slide.cover .cover-left,
+html body .stage .slide.cover .hero-lead,
+html body .stage .slide.cover .hero-sub {
+  max-width: 1720px !important;
+  width: auto !important;
+  padding-right: 0 !important;
+}
+/* Upper-right safe corner is now completely FREE for titles/content */
+html body .stage .webcam-safe {
+  top: auto !important;
+  bottom: 18px !important;
+  right: 18px !important;
+  width: 410px !important;
+  height: 265px !important;
+  pointer-events: none !important;
+  background: transparent !important;
+  z-index: 20 !important;
+}
+/* L-shaped bottom zone: keep footer & bottom strips LEFT of webcam (bottom-left stays FULL!) */
+html body .stage .slide .footer,
+html body .stage .footer,
+html body .stage .slide .cover-bottom {
+  left: 80px !important;
+  right: 452px !important;
+  bottom: 30px !important;
+  width: auto !important;
+}
+html body .stage .slide .bottom-note,
+html body .stage .slide .definition-strip,
+html body .stage .slide .security-note,
+html body .stage .slide .evidence-note,
+html body .stage .slide .reference-note,
+html body .stage .slide .final-line,
+html body .stage .slide .closing-line,
+html body .stage .slide .next-lesson,
+html body .stage .slide .next-bridge,
+html body .stage .slide .support-footer,
+html body .stage .slide .equation-band,
+html body .stage .slide .response-strip {
+  max-width: 1360px !important;
+  width: auto !important;
+  margin-right: 375px !important;
+}
+/* Content sits slightly tighter beneath wide single-line titles & uses full upper width */
+html body .stage .slide:not(.cover) .content {
+  left: 80px !important;
+  right: 82px !important;
+  top: 392px !important;
+  bottom: 108px !important;
+  width: auto !important;
+  max-width: 1758px !important;
+  padding-right: 0 !important;
+}
+/* Multi-column right-edge clearance: keep lower-right column above webcam without emptying bottom-left */
+html body .stage .slide:not(.cover) .content > .cards-3,
+html body .stage .slide:not(.cover) .content > .cards,
+html body .stage .slide:not(.cover) .content > .grid,
+html body .stage .slide:not(.cover) .content > .choice-grid,
+html body .stage .slide:not(.cover) .content > .scene-grid,
+html body .stage .slide:not(.cover) .content > .compare-grid,
+html body .stage .slide:not(.cover) .content > .bedroom-panels,
+html body .stage .slide:not(.cover) .content > .care-grid,
+html body .stage .slide:not(.cover) .content > .support-grid,
+html body .stage .slide:not(.cover) .content > .movement-grid,
+html body .stage .slide:not(.cover) .content > .environment-grid,
+html body .stage .slide:not(.cover) .content > .recap-grid,
+html body .stage .slide:not(.cover) .content > .card-grid {
+  max-height: 410px !important;
+  align-items: stretch !important;
+}
+/* Keep cover bottom-right clear of webcam while keeping cover text wide & balanced */
+html body .stage .slide.cover .cover-art,
+html body .stage .slide.cover .hero-art {
+  top: 180px !important;
+  bottom: 300px !important;
+}
+/* Bonus/roadmap lower rows stay strictly in the bottom-left 1360px band */
+html body .stage .slide .bonus-row,
+html body .stage .slide .bonus-grid,
+html body .stage .slide .bonus-list {
+  max-width: 1360px !important;
+  margin-right: 375px !important;
+}
+/* === End SHC v2 FINAL === */
+</style>
+</head>
 <body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage">
 <section class="slide active" aria-hidden="false">
  <div class="webcam-safe"></div>

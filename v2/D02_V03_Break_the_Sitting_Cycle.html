@@ -250,7 +250,121 @@ html, body {
   .shc-rev { transition: none !important; }
 }
 /* === End SHC v2 Reveal === */
-</style></head><body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage" aria-label="Smart Health Club Day 2 Break the Sitting Cycle presentation"><section class="slide dark"><div class="webcam-safe" aria-hidden="true"></div><div class="brand-row"><div class="logo-box" role="img" aria-label="Official Smart Health Club logo"></div><div class="brand-meta"><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="tag">DAY 2 · VIDEO 3</div><h1>Break the<br/>sitting cycle.</h1><p class="sub">Your body needs movement between workouts—not only during workouts.</p><div class="content">
+</style><style id="shc-v2-layout">
+/* === SHC v2 FINAL: True L-Shaped Layout (Full Upper-Right + Full Bottom-Left + Empty Bottom-Right Webcam) === */
+html body .stage .slide:not(.cover) .lesson-tag,
+html body .stage .slide:not(.cover) .eyebrow,
+html body .stage .slide:not(.cover) .tag {
+  left: 80px !important;
+  right: 82px !important;
+  width: auto !important;
+  max-width: 1758px !important;
+}
+/* Expand titles and subtitles across FULL width (eliminates blank upper-right!) */
+html body .stage .slide:not(.cover) .slide-title,
+html body .stage .slide:not(.cover) h1,
+html body .stage .slide:not(.cover) h2.title {
+  width: 1758px !important;
+  max-width: 1758px !important;
+  padding-right: 0 !important;
+  right: auto !important;
+}
+html body .stage .slide:not(.cover) .slide-subtitle,
+html body .stage .slide:not(.cover) .sub,
+html body .stage .slide:not(.cover) .subtitle,
+html body .stage .slide:not(.cover) .lead {
+  width: 1758px !important;
+  max-width: 1758px !important;
+  padding-right: 0 !important;
+  right: auto !important;
+}
+html body .stage .slide.cover .hero-title,
+html body .stage .slide.cover .cover-left,
+html body .stage .slide.cover .hero-lead,
+html body .stage .slide.cover .hero-sub {
+  max-width: 1720px !important;
+  width: auto !important;
+  padding-right: 0 !important;
+}
+/* Upper-right safe corner is now completely FREE for titles/content */
+html body .stage .webcam-safe {
+  top: auto !important;
+  bottom: 18px !important;
+  right: 18px !important;
+  width: 410px !important;
+  height: 265px !important;
+  pointer-events: none !important;
+  background: transparent !important;
+  z-index: 20 !important;
+}
+/* L-shaped bottom zone: keep footer & bottom strips LEFT of webcam (bottom-left stays FULL!) */
+html body .stage .slide .footer,
+html body .stage .footer,
+html body .stage .slide .cover-bottom {
+  left: 80px !important;
+  right: 452px !important;
+  bottom: 30px !important;
+  width: auto !important;
+}
+html body .stage .slide .bottom-note,
+html body .stage .slide .definition-strip,
+html body .stage .slide .security-note,
+html body .stage .slide .evidence-note,
+html body .stage .slide .reference-note,
+html body .stage .slide .final-line,
+html body .stage .slide .closing-line,
+html body .stage .slide .next-lesson,
+html body .stage .slide .next-bridge,
+html body .stage .slide .support-footer,
+html body .stage .slide .equation-band,
+html body .stage .slide .response-strip {
+  max-width: 1360px !important;
+  width: auto !important;
+  margin-right: 375px !important;
+}
+/* Content sits slightly tighter beneath wide single-line titles & uses full upper width */
+html body .stage .slide:not(.cover) .content {
+  left: 80px !important;
+  right: 82px !important;
+  top: 392px !important;
+  bottom: 108px !important;
+  width: auto !important;
+  max-width: 1758px !important;
+  padding-right: 0 !important;
+}
+/* Multi-column right-edge clearance: keep lower-right column above webcam without emptying bottom-left */
+html body .stage .slide:not(.cover) .content > .cards-3,
+html body .stage .slide:not(.cover) .content > .cards,
+html body .stage .slide:not(.cover) .content > .grid,
+html body .stage .slide:not(.cover) .content > .choice-grid,
+html body .stage .slide:not(.cover) .content > .scene-grid,
+html body .stage .slide:not(.cover) .content > .compare-grid,
+html body .stage .slide:not(.cover) .content > .bedroom-panels,
+html body .stage .slide:not(.cover) .content > .care-grid,
+html body .stage .slide:not(.cover) .content > .support-grid,
+html body .stage .slide:not(.cover) .content > .movement-grid,
+html body .stage .slide:not(.cover) .content > .environment-grid,
+html body .stage .slide:not(.cover) .content > .recap-grid,
+html body .stage .slide:not(.cover) .content > .card-grid {
+  max-height: 410px !important;
+  align-items: stretch !important;
+}
+/* Keep cover bottom-right clear of webcam while keeping cover text wide & balanced */
+html body .stage .slide.cover .cover-art,
+html body .stage .slide.cover .hero-art {
+  top: 180px !important;
+  bottom: 300px !important;
+}
+/* Bonus/roadmap lower rows stay strictly in the bottom-left 1360px band */
+html body .stage .slide .bonus-row,
+html body .stage .slide .bonus-grid,
+html body .stage .slide .bonus-list {
+  max-width: 1360px !important;
+  margin-right: 375px !important;
+}
+/* === End SHC v2 FINAL === */
+</style>
+</head><body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage" aria-label="Smart Health Club Day 2 Break the Sitting Cycle presentation"><section class="slide dark"><div class="webcam-safe" aria-hidden="true"></div><div class="brand-row"><div class="logo-box" role="img" aria-label="Official Smart Health Club logo"></div><div class="brand-meta"><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="tag">DAY 2 · VIDEO 3</div><h1>Break the<br/>sitting cycle.</h1><p class="sub">Your body needs movement between workouts—not only during workouts.</p><div class="content">
 <div class="cover-layout"><div class="cover-callout"><span class="eyebrow">THE EVERYDAY MOVEMENT PRINCIPLE</span><strong>Interrupt long<br/>sitting blocks.</strong><p>Small movement breaks can fit into a real workday.</p><div class="cover-chips"><span>STAND</span><span>WALK</span><span>MOVE</span></div></div><div class="cover-art"><svg viewBox="0 0 520 520" role="img" aria-label="Illustration of a desk changing into walking movement"><circle cx="260" cy="260" r="218" fill="#EAF2E6"/><circle cx="260" cy="260" r="174" fill="#fff"/><path d="M95 310h142M114 310v-105h105v105M139 205v-46h55v46" stroke="#0B2438" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="158" cy="123" r="18" fill="#D49A28"/><path d="M158 145l25 25-18 34M179 168l39-4M165 203l-22 42M160 200l32 42" stroke="#2F6B3B" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M269 264c35-55 89-83 146-86" stroke="#D49A28" stroke-width="10" stroke-dasharray="9 18" fill="none" stroke-linecap="round"/><path d="M395 160l26 18-28 13" fill="none" stroke="#D49A28" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="335" cy="329" r="25" fill="#2F6B3B"/><path d="M329 353l-27 47 37 16 26-38 36 26 19-15-46-56-37-2z" fill="#2F6B3B"/><path d="M341 404l-9 53M399 406l25 42" stroke="#0B2438" stroke-width="16" stroke-linecap="round"/><path d="M274 246l20-15 18 20" stroke="#D49A28" stroke-width="8" fill="none" stroke-linecap="round"/></svg><div class="art-label">FROM STILLNESS<br/>TO SMALL MOVES</div></div></div></div><div class="footer"><span>DAY 2 · MOVE</span><span class="counter">01 / 17</span></div><aside class="speaker-notes" hidden>Introduce the idea: exercise sessions matter, but the hours between them matter too. Today is about interrupting long sitting blocks—not adding a complicated workout plan.</aside></section><section class="slide"><div class="webcam-safe" aria-hidden="true"></div><div class="brand-row"><div class="logo-box" role="img" aria-label="Official Smart Health Club logo"></div><div class="brand-meta"><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="tag">THE ENGINEER’S WORKDAY</div><h1>Your calendar moves.<br/>Your body may not.</h1><p class="sub">One meeting becomes another. One coding block becomes three. Hours can pass before you stand.</p><div class="content">
 <div class="timeline-board"><div class="time-head"><span>9:00 AM</span><span>12:00 PM</span><span>3:00 PM</span><span>6:00 PM</span></div><div class="timeline-track"><div class="time-block sitting"><b>FOCUS WORK</b><small>Long sitting</small></div><div class="time-block sitting"><b>MEETINGS</b><small>Still seated</small></div><div class="time-block sitting"><b>DEADLINES</b><small>Still seated</small></div><div class="time-block sitting"><b>SCREEN TIME</b><small>Still seated</small></div></div><div class="timeline-punctuations"><span>?</span><span>?</span><span>?</span><span>?</span></div><div class="timeline-caption"><strong>Notice the pattern:</strong> the work changes, but the posture may stay the same.</div></div>
 <div class="side-note"><span class="big-number">HOURS</span><b>Can pass quietly.</b><p>Not because you are lazy. Because focused work makes us forget to move.</p></div></div><div class="footer"><span>DAY 2 · MOVE</span><span class="counter">02 / 17</span></div><aside class="speaker-notes" hidden>Relate to long uninterrupted coding, debugging, Zoom calls, client meetings and commute. The target is not to shame sitting; it is to notice long uninterrupted periods.</aside></section><section class="slide"><div class="webcam-safe" aria-hidden="true"></div><div class="brand-row"><div class="logo-box" role="img" aria-label="Official Smart Health Club logo"></div><div class="brand-meta"><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="tag">WHAT COUNTS AS SEDENTARY?</div><h1>It is not just your office chair.</h1><p class="sub">Sedentary behaviour means being awake while sitting or reclining with very low energy use.</p><div class="content">
