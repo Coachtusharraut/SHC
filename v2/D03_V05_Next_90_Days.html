@@ -364,4 +364,26 @@ async function toggleFull(){try{if(!document.fullscreenElement)await document.do
 document.getElementById("nextBtn").addEventListener("click",()=>{hideNotes();next();});document.getElementById("prevBtn").addEventListener("click",()=>{hideNotes();prev();});document.getElementById("notesBtn").addEventListener("click",toggleNotes);document.getElementById("notesClose").addEventListener("click",hideNotes);document.getElementById("fullBtn").addEventListener("click",toggleFull);
 window.addEventListener("keydown",e=>{if(["INPUT","TEXTAREA"].includes(document.activeElement.tagName))return;if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();hideNotes();next();}else if(e.key==="ArrowLeft"){e.preventDefault();hideNotes();prev();}else if(e.key.toLowerCase()==="r"){replay();}else if(e.key.toLowerCase()==="f"){toggleFull();}else if(e.key.toLowerCase()==="n"){toggleNotes();}else if(e.key==="Home"){e.preventDefault();setSlide(0,true);}else if(e.key==="End"){e.preventDefault();setSlide(slideEls.length-1,true);}});
 setSlide(0,true);
+</script><script>
+/* === SHC v2: Add swipe navigation === */
+(function(){
+  var sx=0, sy=0;
+  var area = document.getElementById('stageWrap') || document;
+  area.addEventListener('pointerdown', function(e){
+    if(e.button !== undefined && e.button !== 0) return;
+    sx = e.clientX; sy = e.clientY;
+  });
+  area.addEventListener('pointerup', function(e){
+    if(e.target && e.target.closest && e.target.closest('button,a,input,textarea')) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)*1.1){
+      var key = dx < 0 ? 'ArrowRight' : 'ArrowLeft';
+      window.dispatchEvent(new KeyboardEvent('keydown', {key: key, bubbles: true}));
+    } else if(Math.abs(dx) < 12 && Math.abs(dy) < 12 && area.getBoundingClientRect){
+      var b = area.getBoundingClientRect(), px = e.clientX - b.left;
+      if(px >= b.width * 0.78) window.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowRight', bubbles: true}));
+      else if(px <= b.width * 0.15) window.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowLeft', bubbles: true}));
+    }
+  });
+})();
 </script></body></html>
