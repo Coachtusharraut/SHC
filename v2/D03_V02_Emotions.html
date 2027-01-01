@@ -175,7 +175,7 @@ h1{max-width:1200px}
 .feedback-return span{font-size:34px;color:var(--gold)}
 @media(max-width:1100px){.pause-arrow{font-size:25px;flex-basis:18px}.week-practice.feedback-cycle{gap:7px}.week-practice.feedback-cycle .loop-arrow{flex-basis:18px;font-size:27px}}
 
-/* === SHC v2.2: L-Shaped Bottom-Right Camera Safe Zone === */
+/* === SHC v2: Clean Bottom-Right Camera Safe Zone === */
 .webcam-safe {
   top: auto !important;
   bottom: 20px !important;
@@ -186,7 +186,7 @@ h1{max-width:1200px}
   background: transparent !important;
   z-index: 5 !important;
 }
-/* Free up upper-right corner for titles/headers */
+/* Free up upper-right corner so titles/headers use full width cleanly */
 .slide .head,
 .slide .header,
 .slide header,
@@ -200,17 +200,17 @@ h1{max-width:1200px}
   padding-right: 0 !important;
   max-width: 100% !important;
 }
-/* Keep bottom-left FULL and balanced (no blanket 265px empty strip!) */
+/* Keep bottom-left balanced without wasting space */
 .slide,
 .slide.cover {
-  padding-bottom: 78px !important;
+  padding-bottom: 72px !important;
 }
-/* Reserve only the bottom-right corner for footer/bottom notes */
+/* Keep footer & bottom notes out of the bottom-right camera box */
 .slide .footer,
 .footer,
 .cover-bottom {
-  right: 450px !important;
-  bottom: 24px !important;
+  right: 440px !important;
+  bottom: 22px !important;
 }
 .slide .bottom-note,
 .bottom-note,
@@ -219,16 +219,12 @@ h1{max-width:1200px}
   max-width: calc(100% - 440px) !important;
   margin-right: 440px !important;
 }
-/* Keep rightmost column/card slightly lifted above bottom-right camera */
-.slide .grid > :last-child,
-.slide .cards > :last-child,
-.slide .two-col > :last-child,
-.slide .three-col > :last-child,
-.slide .cover-layout > :last-child {
-  align-self: start !important;
-  margin-bottom: 165px !important;
+/* Ensure main content row does not extend under the bottom-right camera box */
+.slide .content,
+.slide .cover-layout {
+  padding-right: 0 !important;
 }
-/* === End SHC v2.2 Override === */
+/* === End SHC v2 Override === */
 </style></head>
 <body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage">
 <section class="slide active" aria-hidden="false">

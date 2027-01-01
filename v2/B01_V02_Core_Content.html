@@ -409,7 +409,7 @@
 .magic-note strong{font:900 18px Manrope,Arial,sans-serif;color:var(--navy)}
 .magic-note p{font:500 15px/1.28 Inter,Arial,sans-serif;color:#59471E;margin:6px 0 0}
 
-/* === SHC v2.2: L-Shaped Bottom-Right Camera Safe Zone === */
+/* === SHC v2: Clean Bottom-Right Camera Safe Zone === */
 .webcam-safe {
   top: auto !important;
   bottom: 20px !important;
@@ -420,7 +420,7 @@
   background: transparent !important;
   z-index: 5 !important;
 }
-/* Free up upper-right corner for titles/headers */
+/* Free up upper-right corner so titles/headers use full width cleanly */
 .slide .head,
 .slide .header,
 .slide header,
@@ -434,17 +434,17 @@
   padding-right: 0 !important;
   max-width: 100% !important;
 }
-/* Keep bottom-left FULL and balanced (no blanket 265px empty strip!) */
+/* Keep bottom-left balanced without wasting space */
 .slide,
 .slide.cover {
-  padding-bottom: 78px !important;
+  padding-bottom: 72px !important;
 }
-/* Reserve only the bottom-right corner for footer/bottom notes */
+/* Keep footer & bottom notes out of the bottom-right camera box */
 .slide .footer,
 .footer,
 .cover-bottom {
-  right: 450px !important;
-  bottom: 24px !important;
+  right: 440px !important;
+  bottom: 22px !important;
 }
 .slide .bottom-note,
 .bottom-note,
@@ -453,16 +453,12 @@
   max-width: calc(100% - 440px) !important;
   margin-right: 440px !important;
 }
-/* Keep rightmost column/card slightly lifted above bottom-right camera */
-.slide .grid > :last-child,
-.slide .cards > :last-child,
-.slide .two-col > :last-child,
-.slide .three-col > :last-child,
-.slide .cover-layout > :last-child {
-  align-self: start !important;
-  margin-bottom: 165px !important;
+/* Ensure main content row does not extend under the bottom-right camera box */
+.slide .content,
+.slide .cover-layout {
+  padding-right: 0 !important;
 }
-/* === End SHC v2.2 Override === */
+/* === End SHC v2 Override === */
 </style></head><body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage" aria-label="Smart Health Club Bonus 1 Video 2: The Indian Meal Upgrade Masterclass"><section data-label="BONUS 01 · SLIDE 1" class="slide cover active"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="kicker-line">BONUS 01 · CORE CONTENT</div><h1 class="hero-title">The Indian Meal<br><em>Upgrade Masterclass</em></h1><p class="hero-lead">Practical ways to make familiar Indian meals more nutritious—without changing your whole food routine.</p><div class="content"><div class="cover-method"><b>FOOD-BY-FOOD DEMONSTRATIONS</b><br><span>BREAKFAST · LUNCH · SNACKS · DINNER</span></div><div style="position:absolute;right:100px;top:500px;width:530px;height:350px;display:grid;place-items:center"><svg viewBox="0 0 500 420" role="img" aria-label="Main meal: staple, pulses and vegetables">
 <ellipse cx="250" cy="214" rx="205" ry="170" fill="#fff" stroke="#D8E4D8" stroke-width="17"/><ellipse cx="250" cy="214" rx="175" ry="143" fill="#F7F8F5" stroke="#E3EAE1" stroke-width="3"/><path d="M250 214L250 71A143 143 0 0 1 383 266Z" fill="#E7C46B"/><path d="M250 214L383 266A143 143 0 0 1 160 339Z" fill="#9FC395"/><path d="M250 214L160 339A143 143 0 0 1 108 161Z" fill="#D9E7D2"/><path d="M250 214L108 161A143 143 0 0 1 250 71Z" fill="#F2DCA5"/><g fill="#B56D37"><circle cx="330" cy="165" r="17"/><circle cx="354" cy="202" r="14"/><circle cx="317" cy="220" r="12"/></g><g fill="#2F6B3B"><ellipse cx="205" cy="285" rx="22" ry="10"/><ellipse cx="237" cy="311" rx="18" ry="9"/><ellipse cx="178" cy="316" rx="18" ry="8"/></g><circle cx="250" cy="214" r="28" fill="#fff" stroke="#2F6B3B" stroke-width="4"/><path d="M236 214h28M250 200v28" stroke="#2F6B3B" stroke-width="4"/><g fill="#0B2438" font-family="Arial" font-size="13" font-weight="700" text-anchor="middle"><text x="323" y="104">STAPLE</text><text x="317" y="343">VEG</text><text x="142" y="114">PULSES</text></g></svg></div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>01</b> / 19</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Welcome to the Indian Meal Upgrade Masterclass. In Video 1, we agreed that we don't need to throw away our normal Indian food routine. In this lesson, we will work with it. We will look at common breakfasts, home lunches, office meals, evening chai and snacks, and simple dinners. For each one, we will ask four questions: what do I normally eat, what is already good about it, what might be missing, and what one change would improve the combination? I will also explain the reasoning behind the changes. These are practical examples, not personal prescriptions. Your needs, portions, allergies, medical conditions and preferences matter.</div></section><section class="slide" data-index="1" data-label="THE MAGIC PLATE">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
