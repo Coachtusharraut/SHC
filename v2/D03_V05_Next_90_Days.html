@@ -151,7 +151,7 @@
 .choice .panel.gold-choice:first-child strong{color:#6c450c!important}
 
 /* Full-screen Chrome override — centered at top-left origin with no top gap */
-html, body { background: #F6F8F5 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; width: 100% !important; height: 100% !important; }
+html, body { background: #F6F8F5 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; width: 100% !important; height: 100% !important; touch-action: none !important; }
 .app { padding: 0 !important; gap: 0 !important; width: 100vw !important; height: 100vh !important; display: block !important; background: #F6F8F5 !important; }
 .stage-wrap { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; max-width: none !important; max-height: none !important; aspect-ratio: auto !important; filter: none !important; overflow: hidden !important; }
 .stage { position: absolute !important; border-radius: 0 !important; left: 0 !important; top: 0 !important; transform-origin: top left !important; }
@@ -294,7 +294,7 @@ html body .stage .slide .cover-bottom {
 <script>
 const slideEls=Array.from(document.querySelectorAll(".slide")),buildEls=slideEls.map(s=>Array.from(s.querySelectorAll(".reveal")));
 let current=0;const stageWrap=document.getElementById("stageWrap"),stage=document.getElementById("stage"),status=document.getElementById("status"),progressBar=document.getElementById("progressBar"),notesPanel=document.getElementById("notesPanel"),notesBody=document.getElementById("notesBody"),notesTitle=document.getElementById("notesTitle");
-function updateScale(){const w=window.innerWidth,h=window.innerHeight,s=Math.min(w/1920,h/1080),tx=(w-1920*s)/2,ty=(h-1080*s)/2;stage.style.transform=`translate(${tx}px,${ty}px) scale(${s})`; }window.addEventListener("resize",updateScale);updateScale();
+function updateScale(){const w=window.innerWidth,h=window.innerHeight,sx=w/1920,sy=h/1080;stage.style.transform=`translate(0px,0px) scale(${sx},${sy})`; }window.addEventListener("orientationchange",()=>setTimeout(updateScale,120));window.addEventListener("resize",updateScale);updateScale();
 function hideNotes(){notesPanel.classList.remove("open");}
 function render(){const total=buildEls[current].length,shown=buildEls[current].filter(x=>x.classList.contains("shown")).length;status.textContent="Slide "+(current+1)+" / "+slideEls.length+" · "+shown+"/"+total+" reveals";progressBar.style.width=((current+(total?shown/total:1))/slideEls.length*100)+"%";document.getElementById("prevBtn").disabled=current===0&&shown===0;document.getElementById("nextBtn").textContent=(current===slideEls.length-1&&shown===total)?"Finished":"Next →";}
 function setSlide(index,allVisible=false){current=Math.max(0,Math.min(slideEls.length-1,index));slideEls.forEach((s,i)=>s.classList.toggle("active",i===current));buildEls[current].forEach(x=>x.classList.toggle("shown",allVisible||slideEls[current].classList.contains("cover")||slideEls[current].classList.contains("close")));hideNotes();render();}
@@ -306,4 +306,34 @@ async function toggleFull(){try{if(!document.fullscreenElement)await document.do
 document.getElementById("nextBtn").addEventListener("click",()=>{hideNotes();next();});document.getElementById("prevBtn").addEventListener("click",()=>{hideNotes();prev();});document.getElementById("notesBtn").addEventListener("click",toggleNotes);document.getElementById("notesClose").addEventListener("click",hideNotes);document.getElementById("fullBtn").addEventListener("click",toggleFull);
 window.addEventListener("keydown",e=>{if(["INPUT","TEXTAREA"].includes(document.activeElement.tagName))return;if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();hideNotes();next();}else if(e.key==="ArrowLeft"){e.preventDefault();hideNotes();prev();}else if(e.key.toLowerCase()==="r"){replay();}else if(e.key.toLowerCase()==="f"){toggleFull();}else if(e.key.toLowerCase()==="n"){toggleNotes();}else if(e.key==="Home"){e.preventDefault();setSlide(0,true);}else if(e.key==="End"){e.preventDefault();setSlide(slideEls.length-1,true);}});
 setSlide(0,true);
-</script></body></html>
+</script>
+<script>
+(() => {
+  let sx = null, sy = null, st = 0;
+  const MIN_DX = 40;
+  function sendKey(key) {
+    document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+  }
+  window.addEventListener('touchstart', (e) => {
+    if (!e.touches || e.touches.length !== 1) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    st = Date.now();
+  }, { passive: true, capture: true });
+
+  window.addEventListener('touchend', (e) => {
+    if (sx === null || sy === null || !e.changedTouches || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    const dt = Date.now() - st;
+    sx = null; sy = null;
+    if (dt < 800 && Math.abs(dx) >= MIN_DX && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      sendKey(dx < 0 ? 'ArrowRight' : 'ArrowLeft');
+    }
+  }, { passive: true, capture: true });
+
+  window.addEventListener('touchcancel', () => { sx = null; sy = null; }, { passive: true });
+})();
+</script>
+
+</body></html>
