@@ -125,6 +125,39 @@ h1{font-size:64px;line-height:1.08;letter-spacing:-2px;color:var(--navy);max-wid
 .reveal-item{opacity:0;transform:translateY(16px) scale(.985);filter:blur(2px);transition:opacity .28s ease,transform .28s ease,filter .28s ease}
 .reveal-item.revealed{opacity:1;transform:none;filter:none}
 @media(prefers-reduced-motion:reduce){.reveal-item{transition:none}}
+
+/* Full-screen presentation canvas; hide the separate control strip */
+html,body{width:100%;height:100%;overflow:hidden}
+.app{width:100vw;height:100dvh;min-height:100dvh;padding:0;gap:0;justify-content:center}
+.stage-wrap{width:100vw;height:100dvh;min-height:100dvh;aspect-ratio:auto;max-width:none;border-radius:0;box-shadow:none}
+.stage{left:50%;top:50%;transform-origin:center center}
+.controls{display:none!important}
+.slide .content{top:440px;bottom:112px}
+.slide.cue-slide .content{top:468px}
+.intro-layout{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.intro-panel{background:var(--navy);color:#fff;border-radius:28px;padding:48px 52px;min-height:360px;display:flex;flex-direction:column;justify-content:center}
+.intro-panel h2{font-size:54px;line-height:1.12;margin:24px 0 14px;color:#fff}
+.intro-panel p{font-size:26px;line-height:1.4;color:#e7ece8;margin:0}
+.intro-visual{min-height:350px;border:2px solid var(--line);background:#fff;border-radius:28px;padding:42px;display:flex;flex-direction:column;justify-content:center;gap:48px}
+.orbit-ring{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--green);font-size:22px;font-weight:900;letter-spacing:1px}
+.orbit-ring b{color:var(--gold);font-size:36px}
+.intro-caption{font-size:28px;line-height:1.35;font-weight:800;color:var(--navy);border-top:2px solid var(--line);padding-top:28px}
+.closing-grid{height:100%;display:grid;grid-template-columns:1.12fr .88fr;gap:28px}
+.closing-panel,.closing-side{border-radius:26px;padding:30px 34px;background:#fff;border:2px solid var(--line)}
+.closing-panel h2{font-size:34px;line-height:1.15;margin:18px 0 24px}
+.next-topic{display:flex;gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.next-topic>b{font-size:28px;color:var(--gold)}
+.next-topic strong{font-size:25px;display:block}
+.next-topic small{font-size:18px;color:var(--muted);display:block;margin-top:4px}
+.closing-side{background:#eff5ed;border-color:#d4e2d2;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.congrats-mark{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-size:40px;font-weight:900}
+.closing-side h2{font-size:34px;margin:15px 0 5px}
+.closing-side>p{font-size:20px;color:var(--muted);margin:0 0 18px}
+.review-box{text-align:left;background:#fff;border:2px solid var(--line);border-radius:18px;padding:20px 22px;width:100%}
+.review-box>b{display:block;font-size:23px;margin:10px 0}
+.review-box p{font-size:18px;line-height:1.35;color:var(--muted);margin:0 0 10px}
+.review-box strong{font-size:17px;color:var(--green)}
+@media(prefers-reduced-motion:reduce){.reveal-item{transition:none}}
 </style>
 <style id="shc-v2-clean-layout">
 /* SHC v2: Clean lower-right video safe zone (410x265) + consistent branding ONLY.
@@ -162,6 +195,19 @@ html body .stage .slide .cover-bottom {
 </style>
 </head>
 <body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage">
+<section class="slide intro-slide" aria-hidden="true">
+ <div class="webcam-safe"></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="tag">DAY 2 · VIDEO 5 · YOUR IMPLEMENTATION TOOLKIT</div>
+ <h1>Turn health knowledge into everyday action.</h1>
+ <p class="sub">You have learned what to do. Now let’s make it easier to do consistently.</p>
+ <div class="content"><div class="intro-layout">
+  <div class="intro-panel"><span class="eyebrow">TODAY'S FOCUS</span><h2>6 acceleration principles</h2><p>Simple ways to reduce friction, stay consistent and make progress in real life.</p></div>
+  <div class="intro-visual"><div class="orbit-ring"><span>KNOW</span><b>→</b><span>APPLY</span><b>→</b><span>REPEAT</span></div><div class="intro-caption">Progress comes from what you practise — not just what you know.</div></div>
+ </div></div>
+ <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">01 / 13</span></div>
+ <aside class="speaker-notes">Welcome learners back. Connect this session to the previous videos: the goal is not to collect more information but to turn what they have learned into actions they can repeat. Today we will use six practical principles.</aside>
+</section>
 <section class="slide active" aria-hidden="false">
  <div class="webcam-safe"></div>
  <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
@@ -259,21 +305,38 @@ html body .stage .slide .cover-bottom {
  <div class="content"><div class="week-plan"><div class="week-plan-step"><span>01</span><div><b>Choose one tip</b><small>The tool that addresses your biggest obstacle</small></div></div><div class="week-plan-step"><span>02</span><div><b>Name the situation</b><small>When will you need this tool?</small></div></div><div class="week-plan-step"><span>03</span><div><b>Write a backup</b><small>What is the smaller version if plans change?</small></div></div><div class="week-plan-step"><span>04</span><div><b>Review in seven days</b><small>Keep, change or simplify the plan</small></div></div></div><div class="closing-line">Small actions. Real-life plans. Consistent progress.</div></div>
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">11 / 11</span></div>
  <aside class="speaker-notes">Completion proof: one selected acceleration habit, the situation or cue that will prompt it, a backup version, and a review date seven days later. Close by explaining that Day 3 begins the remaining three pH areas in the learning sequence.</aside>
-</section><div class="progress"><span id="stageProgress"></span></div></main></div>
+</section><section class="slide closing-slide" aria-hidden="true">
+ <div class="webcam-safe"></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="tag">DAY 2 COMPLETE · KEEP MOVING FORWARD</div>
+ <h1>Congratulations. You are building momentum.</h1>
+ <p class="sub">Six principles. One practical action at a time. Keep applying what you learn.</p>
+ <div class="content"><div class="closing-grid">
+  <div class="closing-panel"><span class="eyebrow">WHAT'S NEXT · DAY 3</span><h2>Three more pillars of your health</h2>
+   <div class="next-topic"><b>01</b><span><strong>Sleep</strong><small>Understand the power of quality rest.</small></span></div>
+   <div class="next-topic"><b>02</b><span><strong>Emotions</strong><small>Learn how your emotional world shapes health.</small></span></div>
+   <div class="next-topic"><b>03</b><span><strong>Environment</strong><small>Make your surroundings support your wellbeing.</small></span></div>
+  </div>
+  <div class="closing-side"><div class="congrats-mark">✓</div><h2>Well done, learners!</h2><p>Celebrate your progress and keep showing up.</p><div class="review-box"><span class="eyebrow">HELP US IMPROVE</span><b>Enjoying your learning experience?</b><p>We’d be grateful if you could share an honest review using the link shared below this video.</p><strong>Your feedback helps more learners discover this journey.</strong></div></div>
+ </div></div>
+ <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">13 / 13</span></div>
+ <aside class="speaker-notes">Congratulate learners for completing Day 2. Invite them to share an honest review through the link you will provide below the video. Do not name the review platform in the presentation. Preview Day 3: Sleep, Emotions and Environment. Encourage them to return and continue the journey.</aside>
+</section>
+<div class="progress"><span id="stageProgress"></span></div></main></div>
 <div class="controls"><span id="status" aria-live="polite">Slide 1 / 11</span><span class="help">Swipe / tap slide edges · ← / → · N notes · R replay · F fullscreen</span><button class="ctrl" id="fullBtn" type="button">Fullscreen</button></div></div>
 <script>
 (()=>{'use strict';
 const slides=[...document.querySelectorAll('.slide')],wrap=document.getElementById('stageWrap'),stage=document.getElementById('stage'),status=document.getElementById('status'),bar=document.getElementById('stageProgress'),full=document.getElementById('fullBtn');let current=0,notes=false;
-function scale(){const w=wrap.getBoundingClientRect().width;if(w>0)stage.style.transform='scale('+(w/1920)+')'}
+function scale(){const r=wrap.getBoundingClientRect(),v=Math.min(r.width/1920,r.height/1080);if(v>0)stage.style.transform='translate(-50%,-50%) scale('+v+')'}
 if('ResizeObserver'in window)new ResizeObserver(scale).observe(wrap);window.addEventListener('resize',scale,{passive:true});scale();
-const revealSelectors='.hero-main,.mini-tip,.choice-card,.bottom-note,.calendar-head,.calendar-row,.env-card,.equation,.cue-step,.cue-examples > div,.support-orbit,.support-list > div,.review-head,.review-q,.backup-header,.backup-row,.scenario-title,.scenario-path,.choice-grid > div,.write-prompt,.week-plan-step,.closing-line';
+const revealSelectors='.intro-panel,.intro-visual,.hero-main,.mini-tip,.choice-card,.bottom-note,.calendar-head,.calendar-row,.env-card,.equation,.cue-step,.cue-examples > div,.support-orbit,.support-list > div,.review-head,.review-q,.backup-header,.backup-row,.scenario-title,.scenario-path,.choice-grid > div,.write-prompt,.week-plan-step,.closing-line,.closing-panel,.next-topic,.closing-side,.review-box';
 const revealSets=slides.map(slide=>[...slide.querySelectorAll(revealSelectors)].filter(el=>el.closest('.content')));
 revealSets.forEach(items=>items.forEach(el=>{el.classList.add('reveal-item');el.classList.remove('revealed')}));
 function renderReveals(){revealSets[current].forEach(el=>el.classList.remove('revealed'))}
-function show(i){current=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>{s.classList.toggle('active',j===current);s.setAttribute('aria-hidden',j===current?'false':'true')});renderReveals();status.textContent='Slide '+(current+1)+' / '+slides.length;bar.style.width=((current+1)/slides.length*100)+'%'}
+function show(i){current=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>{s.classList.toggle('active',j===current);s.setAttribute('aria-hidden',j===current?'false':'true')});renderReveals();if(status)status.textContent='Slide '+(current+1)+' / '+slides.length;if(bar)bar.style.width=((current+1)/slides.length*100)+'%'}
 function next(){const items=revealSets[current],nextItem=items.find(el=>!el.classList.contains('revealed'));if(nextItem){nextItem.classList.add('revealed');return}if(current<slides.length-1)show(current+1)}
 function prev(){const items=revealSets[current],shown=items.filter(el=>el.classList.contains('revealed'));if(shown.length){shown[shown.length-1].classList.remove('revealed');return}if(current>0){show(current-1);revealSets[current].forEach(el=>el.classList.add('revealed'))}}
 async function toggle(){try{if(!document.fullscreenElement)await wrap.requestFullscreen();else await document.exitFullscreen()}catch(e){status.textContent='Fullscreen unavailable'}}
-full.addEventListener('click',toggle);window.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}else if(e.key==='Home'){e.preventDefault();show(0)}else if(e.key==='End'){e.preventDefault();show(slides.length-1)}else if(e.key.toLowerCase()==='f')toggle();else if(e.key.toLowerCase()==='n'){notes=!notes;document.body.classList.toggle('notes-on',notes)}else if(e.key.toLowerCase()==='r')show(current)});
+if(full)full.addEventListener('click',toggle);window.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}else if(e.key==='Home'){e.preventDefault();show(0)}else if(e.key==='End'){e.preventDefault();show(slides.length-1)}else if(e.key.toLowerCase()==='f')toggle();else if(e.key.toLowerCase()==='n'){notes=!notes;document.body.classList.toggle('notes-on',notes)}else if(e.key.toLowerCase()==='r')show(current)});
 let x=0,y=0,tracking=false;wrap.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;x=e.clientX;y=e.clientY;tracking=true});wrap.addEventListener('pointerup',e=>{if(!tracking)return;tracking=false;const dx=e.clientX-x,dy=e.clientY-y;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.15){dx<0?next():prev();return}if(Math.abs(dx)<12&&Math.abs(dy)<12){const b=wrap.getBoundingClientRect(),px=e.clientX-b.left;if(px>=b.width*.78)next();else if(px<=b.width*.15)prev()}});wrap.addEventListener('pointercancel',()=>tracking=false);show(0);revealSets[0].forEach(el=>el.classList.add('revealed'))})();
 </script></body></html>
