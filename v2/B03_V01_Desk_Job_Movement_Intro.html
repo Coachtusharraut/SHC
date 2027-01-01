@@ -1185,7 +1185,7 @@ slides[0].classList.add('active');render();
     }
     return clean(items);
   }
-  const slideItems=slides.map(candidates);
+  const slideItems=slides.map(candidates);slideItems.forEach(list=>list.forEach(el=>el.classList.add('shc-rev')));
   const style=document.createElement('style'); style.id='shc-v2-one-at-a-time-style';
   style.textContent='.shc-rev:not(.shc-shown){visibility:hidden!important;opacity:0!important;transform:translateY(10px)!important;pointer-events:none!important;transition:opacity .22s ease,transform .22s ease,visibility .22s ease!important}.shc-rev.shc-shown{visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important;transition:opacity .22s ease,transform .22s ease,visibility .22s ease!important}@media(prefers-reduced-motion:reduce){.shc-rev{transition:none!important;transform:none!important}}';
   document.head.appendChild(style);
