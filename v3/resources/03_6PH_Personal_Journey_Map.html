@@ -87,4 +87,46 @@ input[type=text], textarea, select {
       <div><label><b>5. Emotions</b><input type="text" placeholder="Stress triggers, calm habits..."></label></div>
       <div><label><b>6. Environment</b><input type="text" placeholder="Home, desk, kitchen setup..."></label></div>
     </div></div>
+
+<div class="card" style="border-top-color:var(--orange);">
+  <h2>Submit to Coach Tushar</h2>
+  <p style="color:var(--muted);margin-bottom:12px;">Enter your name and email below, then click Submit. Your responses will be sent directly to Coach Tushar.</p>
+  <form id="shcSubmitForm" action="https://formsubmit.co/tusharraut2001@gmail.com" method="POST">
+    <input type="hidden" name="_subject" id="shcSubject" value="SHC Submission">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="Resource" id="shcResource" value="">
+    <input type="hidden" name="Completed_Responses" id="shcSummary" value="">
+    <div class="grid-2">
+      <div><label><b>Your Full Name *</b><input type="text" name="Student_Name" required placeholder="Enter your name"></label></div>
+      <div><label><b>Your Email *</b><input type="text" name="Student_Email" required placeholder="you@example.com"></label></div>
+    </div>
+    <button type="submit" class="btn-print" style="margin-top:6px;">Submit &amp; Notify Coach Tushar</button>
+  </form>
+</div>
+<script>
+(function(){
+  var form = document.getElementById("shcSubmitForm");
+  if(!form) return;
+  var title = document.querySelector("h1") ? document.querySelector("h1").innerText.trim() : document.title;
+  document.getElementById("shcSubject").value = "SHC New Submission: " + title;
+  document.getElementById("shcResource").value = title;
+  form.addEventListener("submit", function(){
+    var lines = [];
+    document.querySelectorAll(".card").forEach(function(card){
+      if(card.contains(form)) return;
+      card.querySelectorAll("input[type=text], textarea, select").forEach(function(el){
+        var lbl = el.closest("label") ? el.closest("label").innerText.split("\n")[0].trim() : "Field";
+        if(el.value && el.value.trim()) lines.push(lbl + ": " + el.value.trim());
+      });
+      card.querySelectorAll("input[type=checkbox]").forEach(function(cb){
+        var txt = cb.parentElement ? cb.parentElement.innerText.trim() : "Item";
+        lines.push((cb.checked ? "[DONE] " : "[ ] ") + txt);
+      });
+    });
+    document.getElementById("shcSummary").value = lines.length ? lines.join(" | ") : "Submitted";
+  });
+})();
+</script>
+
 </div></body></html>
