@@ -780,6 +780,28 @@ body{width:100vw;height:100dvh}
  .slide.cover .content.cover-intro{height:390px!important;flex-basis:390px!important}
  .slide.cover .intro-mark,.slide.cover .intro-photo{height:390px!important;max-height:390px!important}
 }
+
+/* Apply the same normal-flow positioning to every remaining content block */
+.slide .content>*{
+  position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  transform:none!important;float:none!important;max-width:100%;box-sizing:border-box!important;
+}
+.slide .content>.rule-grid{
+  width:100%!important;height:450px!important;min-height:0!important;
+  display:grid!important;grid-template-columns:1fr 1fr!important;gap:24px!important;margin:0!important;
+}
+.slide .content>.audit-grid{height:400px!important}
+.slide .content>.reset-flow{height:430px!important}
+.slide .content>.books-grid{height:390px!important}
+.slide .content>.bottom-insight,.slide .content>.audit-question,.slide .content>.book-note{
+  margin:14px 0 0!important;display:block!important;
+}
+.slide .content>.story-layout,.slide .content>.compare-layout,.slide .content>.mithai-layout,
+.slide .content>.science-layout,.slide .content>.willpower-layout,.slide .content>.people-layout,
+.slide .content>.kitchen-layout,.slide .content>.snack-layout,.slide .content>.digital-layout,
+.slide .content>.engineer-layout,.slide .content>.challenge-layout,.slide .content>.closing-layout{
+  margin-bottom:0!important;
+}
 </style>
 <style id="shc-v2-clean-layout">
 /* SHC v2: Clean lower-right video safe zone (410x265) + consistent branding ONLY.
