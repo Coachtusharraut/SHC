@@ -67,3 +67,4 @@ Base URL: `https://coachtusharraut.github.io/SHC/v2/`
 - **Noted existing gaps:** No root `index.html`, no `README.md`, `D03_V05_Next_90_Days.html` lacks `.webcam-safe`, speaker notes missing in 9 of 15 `D01–D03` decks, `D01_V01` & `D01_V02` ~720 KB each due to 12 embedded `data:image/` URIs.
 - **Created `V2_DOCUMENTATION.md`:** Documented all 24 live `v2/` GitHub Pages links and initialized this work log.
 - **Originals untouched:** Zero modifications made to any root HTML presentation files.
+- **Updated `v2/D01_V02_Six_Step_Health_Model.html`:** Added `#shc-v2-d01v02-video-safe-zone` CSS override matching `D01_V01` (`360px × 203px` 16:9 recording window at `bottom: 24px; right: 24px`, footer constrained to `right: 408px`). All content, wording, colours, artwork, originals, and `v2/D01_V01_Orientation.html` left untouched.
