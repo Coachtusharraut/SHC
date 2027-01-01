@@ -243,158 +243,10 @@ h1{font-size:56px;line-height:1.08;max-width:1240px}
 .sleep-art-caption{position:absolute;bottom:34px;color:#fff;text-align:center;font-weight:900;letter-spacing:4px;font-size:18px}
 .sleep-art-caption small{display:block;margin-top:8px;font-size:13px;letter-spacing:3px;color:#E8C36B}
 
-
-/* === SHC v2: Exact D01_V01 Brand DNA (Arches, Logo, Fonts) + Balanced Bottom-Right Camera === */
-:root {
-  --navy: #0B2438;
-  --green: #2F6B3B;
-  --gold: #D49A28;
-  --ivory: #F6F8F5;
-  --pale: #EAF2E6;
-  --ink: #17212B;
-  --slate: #64748B;
-}
-html, body {
-  font-family: Inter, Arial, sans-serif !important;
-  background: #e7ece8 !important;
-  color: var(--ink) !important;
-  touch-action: pan-y;
-}
-.stage, #deck {
-  background: var(--ivory) !important;
-}
-.slide {
-  background: var(--ivory) !important;
-  isolation: isolate;
-}
-.slide.dark {
-  background: var(--navy) !important;
-  color: #FFFFFF !important;
-}
-/* Exact D01_V01 Green & Gold Curved Arches */
-.slide:before {
-  content: "" !important;
-  position: absolute !important;
-  left: -240px !important;
-  bottom: -395px !important;
-  width: 930px !important;
-  height: 570px !important;
-  border: 34px solid rgba(47, 107, 59, 0.10) !important;
-  border-radius: 50% !important;
-  transform: rotate(-18deg) !important;
-  z-index: -1 !important;
-  pointer-events: none !important;
-  background: transparent !important;
-}
-.slide:after {
-  content: "" !important;
-  position: absolute !important;
-  left: -230px !important;
-  bottom: -432px !important;
-  width: 920px !important;
-  height: 535px !important;
-  border: 10px solid rgba(212, 154, 40, 0.20) !important;
-  border-radius: 50% !important;
-  transform: rotate(-18deg) !important;
-  z-index: -1 !important;
-  pointer-events: none !important;
-  background: transparent !important;
-}
-.slide.dark:before { border-color: rgba(47, 107, 59, 0.20) !important; }
-.slide.dark:after  { border-color: rgba(212, 154, 40, 0.22) !important; }
-/* Exact D01_V01 Logo Box & Typography */
-.logo-box {
-  border-radius: 26px !important;
-  background: #FFFFFF !important;
-  box-shadow: 0 9px 24px rgba(11, 36, 56, 0.08) !important;
-}
-.brand-name {
-  font-family: Manrope, Arial, sans-serif !important;
-  font-weight: 900 !important;
-  letter-spacing: 0.045em !important;
-}
-.brand-sub, .lesson-tag, .footer {
-  font-family: "IBM Plex Mono", Consolas, monospace !important;
-}
-.slide-title, .hero-title {
-  font-family: Manrope, Arial, sans-serif !important;
-  padding-right: 0 !important;
-}
-.slide-subtitle {
-  font-family: Inter, Arial, sans-serif !important;
-  padding-right: 0 !important;
-}
-/* Optimal Space: upper-right & bottom-left stay FULL, only bottom-right corner cleared */
-.webcam-safe {
-  top: auto !important;
-  bottom: 20px !important;
-  right: 20px !important;
-  width: 410px !important;
-  height: 265px !important;
-  pointer-events: none !important;
-  background: transparent !important;
-  z-index: 5 !important;
-}
-.slide .footer, .footer, .cover-bottom {
-  right: 440px !important;
-  bottom: 30px !important;
-}
-.slide .bottom-note, .bottom-note, .definition-strip, .security-note {
-  max-width: calc(100% - 440px) !important;
-  margin-right: 440px !important;
-}
-/* === End SHC v2 DNA === */
 </style>
-<style id="shc-v2-layout">
-/* === SHC v2 FINAL: Zero-Overlap L-Shaped Layout === */
-html body .stage .slide:not(.cover) .lesson-tag,
-html body .stage .slide:not(.cover) .eyebrow,
-html body .stage .slide:not(.cover) .tag {
-  left: 80px !important;
-  right: 82px !important;
-  width: auto !important;
-  max-width: 1758px !important;
-}
-/* Full-width titles & subtitles (no blank upper-right!) */
-html body .stage .slide:not(.cover) .slide-title,
-html body .stage .slide:not(.cover) h1,
-html body .stage .slide:not(.cover) h2.title {
-  width: auto !important;
-  max-width: 1758px !important;
-  padding-right: 0 !important;
-  right: 82px !important;
-}
-html body .stage .slide:not(.cover) .slide-subtitle,
-html body .stage .slide:not(.cover) .sub,
-html body .stage .slide:not(.cover) .subtitle,
-html body .stage .slide:not(.cover) .lead {
-  width: auto !important;
-  max-width: 1758px !important;
-  padding-right: 0 !important;
-  right: 82px !important;
-}
-html body .stage .slide.cover .hero-title,
-html body .stage .slide.cover .cover-left,
-html body .stage .slide.cover .hero-lead,
-html body .stage .slide.cover .hero-sub {
-  max-width: 1700px !important;
-  padding-right: 36px !important;
-}
-/* Generous pill / cover-card right padding */
-html body .stage .slide.cover .hero-sub {
-  padding: 22px 40px 22px 28px !important;
-}
-/* Logo box always displays crisp rounded-square logo */
-html body .stage .logo-box {
-  border-radius: 24px !important;
-  background: #FFFFFF !important;
-  box-shadow: 0 9px 24px rgba(11, 36, 56, 0.08) !important;
-  overflow: hidden !important;
-  display: grid !important;
-  place-items: center !important;
-  padding: 6px !important;
-}
-/* Bottom-right webcam safe zone ONLY (~410x265 on 1920x1080) */
+<style id="shc-v2-clean-layout">
+/* SHC v2: Clean lower-right video safe zone (410x265) + consistent branding ONLY.
+   All slide content, wording, colours and artwork remain identical to v1. */
 html body .stage .webcam-safe {
   top: auto !important;
   bottom: 18px !important;
@@ -403,9 +255,20 @@ html body .stage .webcam-safe {
   height: 265px !important;
   pointer-events: none !important;
   background: transparent !important;
-  z-index: 20 !important;
+  z-index: 30 !important;
 }
-/* Footer & bottom notes stay cleanly LEFT of webcam */
+html body .stage .slide:not(.cover) .content {
+  left: 80px !important;
+  right: 452px !important;
+  max-width: 1388px !important;
+  width: auto !important;
+  bottom: 100px !important;
+}
+html body .stage .slide.cover .three-steps,
+html body .stage .slide.cover .hero-foot,
+html body .stage .slide.cover .hero-sub {
+  max-width: 1388px !important;
+}
 html body .stage .slide .footer,
 html body .stage .footer,
 html body .stage .slide .cover-bottom {
@@ -414,119 +277,38 @@ html body .stage .slide .cover-bottom {
   bottom: 30px !important;
   width: auto !important;
 }
-html body .stage .slide .bottom-note,
-html body .stage .slide .definition-strip,
-html body .stage .slide .security-note,
-html body .stage .slide .evidence-note,
-html body .stage .slide .reference-note,
-html body .stage .slide .final-line,
-html body .stage .slide .closing-line,
-html body .stage .slide .next-lesson,
-html body .stage .slide .next-bridge,
-html body .stage .slide .support-footer,
-html body .stage .slide .equation-band,
-html body .stage .slide .response-strip {
-  max-width: 1360px !important;
-  width: auto !important;
-  margin-right: 375px !important;
-}
-/* Prevent fixed min-height cards from overflowing & colliding with footer/siblings */
-html body .stage .slide:not(.cover) .content {
-  top: 376px !important;
-  bottom: 100px !important;
-  left: 80px !important;
-  right: 82px !important;
-  width: auto !important;
-  max-width: 1758px !important;
-  overflow: hidden !important;
-}
-html body .stage .slide:not(.cover) .content .card,
-html body .stage .slide:not(.cover) .content .panel-main,
-html body .stage .slide:not(.cover) .content .link-panel,
-html body .stage .slide:not(.cover) .content .gst-stamp,
-html body .stage .slide:not(.cover) .content .call-visual,
-html body .stage .slide:not(.cover) .content .community-card,
-html body .stage .slide:not(.cover) .content .recap-card,
-html body .stage .slide:not(.cover) .content .next-box,
-html body .stage .slide:not(.cover) .content .detail-card {
-  min-height: 0 !important;
-  box-sizing: border-box !important;
-}
-/* Fix D02_V04 Slide 5 SCN circle overlapping "BRAIN" text */
-html body .stage .brain-outline {
-  align-items: start !important;
-  padding-top: 26px !important;
-}
-html body .stage .scn-pin {
-  bottom: 84px !important;
-  left: 143px !important;
-}
-html body .stage .hypothalamus {
-  bottom: 28px !important;
-  left: 98px !important;
-}
-/* Bonus/roadmap lower rows stay strictly in the bottom-left 1360px band */
-html body .stage .slide .bonus-row,
-html body .stage .slide .bonus-grid,
-html body .stage .slide .bonus-list {
-  max-width: 1360px !important;
-  margin-right: 375px !important;
-}
-/* === End SHC v2 FINAL === */
-</style>
-<style id="shc-v2-presenter-safe-zone">
-/* V2 presentation layout: preserve the full 410x265 presenter-video area.
-   Reflow slide content to the left so text and cards remain visible. */
-html body .stage .webcam-safe { top:auto !important; right:18px !important; bottom:18px !important; width:410px !important; height:265px !important; pointer-events:none !important; background:transparent !important; z-index:30 !important; }
-html body .stage .slide:not(.cover) .content { left:80px !important; right:452px !important; width:auto !important; max-width:1388px !important; box-sizing:border-box !important; }
-html body .stage .slide .footer, html body .stage .slide .cover-bottom { left:80px !important; right:452px !important; width:auto !important; }
-html body .stage .slide .bottom-note, html body .stage .slide .definition-strip, html body .stage .slide .security-note, html body .stage .slide .evidence-note, html body .stage .slide .reference-note, html body .stage .slide .final-line, html body .stage .slide .closing-line, html body .stage .slide .next-lesson, html body .stage .slide .next-bridge, html body .stage .slide .support-footer, html body .stage .slide .equation-band, html body .stage .slide .response-strip, html body .stage .slide .bonus-row, html body .stage .slide .bonus-grid, html body .stage .slide .bonus-list { max-width:1360px !important; margin-right:0 !important; }
-
-html body .stage .slide:not(.cover) .content { bottom: 76px !important; gap: 14px !important; }
-html body .stage .slide:not(.cover) .simple-grid { gap: 14px !important; }
-html body .stage .slide:not(.cover) .simple-card { padding: 18px 24px !important; }
-html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; padding: 14px 20px !important; }
-</style>
-
-<style id="shc-v2-friendly-accents">
-.shc-corner-mark {
-  position: absolute !important;
-  top: 46px !important;
-  right: 64px !important;
+/* Consistent branding: logo box, logo image fit, and brand meta */
+html body .stage .brand-row {
   display: flex !important;
   align-items: center !important;
-  gap: 10px !important;
-  padding: 6px 14px 6px 8px !important;
-  background: rgba(234, 242, 230, 0.72) !important;
-  border-radius: 999px !important;
-  pointer-events: none !important;
-  z-index: 5 !important;
-  box-shadow: 0 4px 14px rgba(11, 36, 56, 0.05) !important;
+  gap: 14px !important;
 }
-.shc-corner-mark img {
-  width: 34px !important;
-  height: 34px !important;
-  border-radius: 50% !important;
-  object-fit: contain !important;
-  background: #fff !important;
+html body .stage .brand-row .logo-box {
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  min-height: 56px !important;
+  flex: 0 0 56px !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  display: grid !important;
+  place-items: center !important;
+  background: #ffffff !important;
   padding: 2px !important;
+  box-sizing: border-box !important;
 }
-.shc-corner-mark svg {
-  width: 20px !important;
-  height: 20px !important;
-  flex-shrink: 0 !important;
-}
-html body .stage .slide:not(.cover) .simple-card,
-html body .stage .slide:not(.cover) .card {
-  border-color: rgba(47, 107, 59, 0.14) !important;
-  box-shadow: 0 6px 20px rgba(11, 36, 56, 0.05) !important;
+html body .stage .brand-row .logo-box img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
 }
 </style>
 </head>
 <body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage">
 <section class="slide active" aria-hidden="false">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">DAY 3 · VIDEO 1 · STEP 4 · SLEEP</div><h1>Sleep better with a simple plan.</h1><p class="sub">Make it work on busy days too.</p>
  <div class="content"><div class="hero-layout">
  <div class="hero-copy">
@@ -543,9 +325,9 @@ html body .stage .slide:not(.cover) .card {
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">01 / 17</span></div>
  <aside class="speaker-notes">Welcome to Day 3. In the last session, we looked at why sleep matters. Today, we will make a simple plan you can use in real life. It should fit your work, family and daily routine. By the end, you will have a sleep plan to try for seven days. It does not need to be perfect. It just needs to be easy to follow.</aside>
 </section>
-<section class="slide" aria-hidden="true"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div>
+<section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">TODAY'S GOAL</div><h1>Make a sleep plan you can follow this week.</h1><p class="sub">Keep it simple and make it fit your day.</p>
  <div class="content"><div class="card-grid cols-4" style="height:390px">
   <div class="feature-card reveal"><span class="index">01</span><b>Sleep time</b><p>Choose a time that gives you enough sleep.</p></div>
@@ -557,9 +339,9 @@ html body .stage .slide:not(.cover) .card {
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">02 / 17</span></div>
  <aside class="speaker-notes">By the end, you will have a simple sleep plan. Choose a wake-up time, decide when to go to bed and pick a few quiet things to do before bed. You will also make a backup plan for busy days. Keep a notebook or your phone ready. We will use it for a simple 7-day diary.</aside>
 </section>
-<section class="slide" aria-hidden="true"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div>
+<section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">THE USUAL PROBLEM</div><h1>Work runs late. Sleep gets pushed back.</h1><p class="sub">Late meetings, extra work and phone time can delay bedtime.</p>
  <div class="content"><div class="card-grid cols-3" style="height:390px">
   <div class="feature-card reveal"><span class="index">6:00 PM</span><b>“Just one more task.”</b><p>Work takes longer than planned.</p></div>
@@ -570,9 +352,9 @@ html body .stage .slide:not(.cover) .card {
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">03 / 17</span></div>
  <aside class="speaker-notes">Think about a normal workday. A meeting runs late, one more task comes up, and then you check your phone. Bedtime gets pushed back. The next morning, you promise to sleep early. Many people know this cycle. Instead of blaming yourself, let's make a plan that fits your day.</aside>
 </section>
-<section class="slide" aria-hidden="true"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div>
+<section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">A SIMPLE SLEEP PLAN</div><h1>Follow these five simple steps.</h1><p class="sub">You know sleep matters. Now make it part of your day.</p>
  <div class="content"><div class="flow-grid">
   <div class="flow-card reveal"><span class="n">01</span><b>Wake-up time</b><p>Pick a time you can keep.</p></div>
@@ -584,9 +366,9 @@ html body .stage .slide:not(.cover) .card {
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">04 / 17</span></div>
  <aside class="speaker-notes">Here are five simple steps. Choose your wake-up time. Make enough time for sleep. Follow a short bedtime routine. Make your room comfortable. After seven days, check what worked. You do not need many new rules. Start small.</aside>
 </section>
-<section class="slide" aria-hidden="true"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div>
+<section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">1 OF 5 · MAKE TIME FOR SLEEP</div><h1>Make time for sleep in your day.</h1><p class="sub">Don't leave sleep until all your other work is done.</p>
  <div class="content"><div class="split-layout">
   <div class="metric-panel reveal"><span class="metric">7+</span><b>hours of sleep</b><p>Aim for at least 7 hours of sleep each night. Give yourself enough time to rest and wake up refreshed.</p></div>
@@ -599,9 +381,9 @@ html body .stage .slide:not(.cover) .card {
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">05 / 17</span></div>
  <aside class="speaker-notes">First, choose the time you need to wake up. Then plan backwards so you have enough time to sleep. Most adults need at least seven hours of sleep. Start with enough time for rest and notice how you feel in the morning.</aside>
 </section>
-<section class="slide" aria-hidden="true"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div>
+<section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">2 OF 5 · PICK A WAKE-UP TIME</div><h1>Choose a wake-up time you can keep.</h1><p class="sub">A regular wake-up time can help you plan the rest of your day.</p>
  <div class="content"><div class="schedule">
   <div class="schedule-card dark reveal"><span class="time">YOUR WAKE-UP TIME</span><b>Wake-up time</b><p>Pick a time that fits your work and home life.</p></div>
@@ -612,9 +394,9 @@ html body .stage .slide:not(.cover) .card {
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">06 / 17</span></div>
  <aside class="speaker-notes">Choose a wake-up time that suits your work and home life. Try to keep it close on most days. Weekends may be different, and that is okay. If you work shifts, plan your sleep around your own work hours. Do not force yourself to follow someone else's timetable.</aside>
 </section>
-<section class="slide" aria-hidden="true"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div>
+<section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">3 OF 5 · MAKE A BEDTIME ROUTINE</div><h1>Give your day a clear finish.</h1><p class="sub">Do the same few quiet things before bed.</p>
  <div class="content"><div class="flow-grid" style="grid-template-columns:repeat(3,1fr);height:390px">
   <div class="feature-card navy reveal"><span class="index">FIRST</span><b>Finish work</b><p>Write tomorrow's first task. Close your laptop and stop checking work messages.</p></div>
@@ -625,9 +407,9 @@ html body .stage .slide:not(.cover) .card {
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">07 / 17</span></div>
  <aside class="speaker-notes">Make a simple bedtime routine. Write down tomorrow's first task and close your laptop. Put your phone away. Then do one quiet thing, like reading or gentle stretching. Try putting screens away at least 30 minutes before bed. Start with what you can keep doing.</aside>
 </section>
-<section class="slide" aria-hidden="true"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div>
+<section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">4 OF 5 · MAKE YOUR ROOM COMFORTABLE</div><h1>Make it easier to sleep.</h1><p class="sub">Small changes in your room can help.</p>
  <div class="content"><div class="card-grid cols-3" style="height:390px">
   <div class="feature-card reveal"><span class="index">01 · LIGHT</span><b>Make it darker</b><p>Close the curtains or use an eye mask if helpful.</p></div>
@@ -638,9 +420,9 @@ html body .stage .slide:not(.cover) .card {
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">08 / 17</span></div>
  <aside class="speaker-notes">Look at your room. Can you make it darker, quieter or cooler? Can you charge your phone away from your bed? You do not need a perfect room. Choose one small change that is possible in your home.</aside>
 </section>
-<section class="slide" aria-hidden="true"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div>
+<section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">5 OF 5 · CHECK YOUR TEA AND COFFEE</div><h1>Notice when you drink tea or coffee.</h1><p class="sub">See how it affects your sleep.</p>
  <div class="content"><div class="split-layout">
   <div class="metric-panel reveal"><span class="metric">8h</span><b>Tea and coffee can affect sleep for hours.</b><p>The effects can last up to 8 hours. People are affected differently.</p></div>
@@ -653,9 +435,9 @@ html body .stage .slide:not(.cover) .card {
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">09 / 17</span></div>
  <aside class="speaker-notes">Tea and coffee can affect sleep for hours. People are different, so notice your own pattern. For one week, write down when you drink tea, coffee or cola. If you think it affects your sleep, try having your last cup earlier. Change one thing at a time.</aside>
 </section>
-<section class="slide" aria-hidden="true"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div>
+<section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">A REAL-LIFE EXAMPLE</div><h1>Make a plan for days when work runs late.</h1><p class="sub">Have a normal plan and a simple backup plan.</p>
  <div class="content"><div class="example-layout">
   <div class="person-card reveal"><span class="role">ILLUSTRATIVE EXAMPLE</span><h2>Meet Arjun.</h2><p>He wakes up at 6:30 a.m. Some meetings run late. He needs a plan that still works.</p></div>
@@ -668,9 +450,9 @@ html body .stage .slide:not(.cover) .card {
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">10 / 17</span></div>
  <aside class="speaker-notes">Meet Arjun. He wakes up at 6:30 a.m., but some meetings run late. On normal days, he closes his laptop, writes tomorrow's first task and puts his phone away. On late days, he follows a shorter bedtime routine. He does not need a perfect plan. He needs one he can follow.</aside>
 </section>
-<section class="slide" aria-hidden="true"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div>
+<section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">WHEN PLANS CHANGE</div><h1>Make a backup plan now.</h1><p class="sub">One late night does not have to spoil the whole week.</p>
  <div class="content"><div class="card-grid cols-3" style="height:390px">
   <div class="feature-card reveal"><span class="index">BUSY EVENING</span><b>Keep it simple</b><p>Do a short bedtime routine.</p></div>
@@ -681,9 +463,9 @@ html body .stage .slide:not(.cover) .card {
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">11 / 17</span></div>
  <aside class="speaker-notes">Some days will not go to plan. You may have late work, travel or a family event. Keep your backup plan short. When things settle, return to your usual timing. After a poor night, do not blame yourself. Try again the next night.</aside>
 </section>
-<section class="slide" aria-hidden="true"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div>
+<section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">TRY IT · YOUR 7-DAY SLEEP DIARY</div><h1>Write down a few things for one week.</h1><p class="sub">Keep it simple. A notebook is enough.</p>
  <div class="content"><div class="audit-list">
   <div class="audit-item reveal"><span class="check">1</span><div><b>Bedtime and wake-up time</b><p>Write down the times. Note if you woke up for a long time.</p></div></div>
@@ -694,9 +476,9 @@ html body .stage .slide:not(.cover) .card {
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">12 / 17</span></div>
  <aside class="speaker-notes">For seven days, write down your bedtime and wake-up time. Note when you drink tea or coffee. In the morning, rate how rested you feel from one to five. Also write down one thing that made sleep difficult. A simple notebook is enough.</aside>
 </section>
-<section class="slide" aria-hidden="true"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div>
+<section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">WHEN TO ASK FOR HELP</div><h1>Some sleep problems need medical help.</h1><p class="sub">Speak to a doctor if sleep problems keep happening.</p>
  <div class="content"><div class="card-grid cols-3" style="height:390px">
   <div class="feature-card reveal"><span class="index">NOTICE</span><b>Ongoing sleep trouble</b><p>You often cannot fall asleep, stay asleep or feel rested.</p></div>
@@ -707,9 +489,9 @@ html body .stage .slide:not(.cover) .card {
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">13 / 17</span></div>
  <aside class="speaker-notes">Some sleep problems need medical help. Speak to a doctor if you often struggle to sleep, snore loudly with gasping or feel very sleepy during the day. Do not ignore sleepiness while driving. This lesson is for general learning, not for diagnosing a health problem.</aside>
 </section>
-<section class="slide" aria-hidden="true"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div>
+<section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">YOUR SLEEP PLAN</div><h1>Keep your sleep routine simple.</h1><p class="sub">Choose a few small habits that help you wind down and rest.</p>
  <div class="content"><div class="source-grid">
   <div class="source-card reveal"><b>Keep a steady rhythm</b><span>Choose a sleep and wake time that fits your day.</span></div>
@@ -720,9 +502,9 @@ html body .stage .slide:not(.cover) .card {
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">14 / 17</span></div>
  <aside class="speaker-notes">Pick one change to try tonight. Keep it simple and repeat it for a few days. Use your 7-day sleep diary to notice what is working for you.</aside>
 </section>
-<section class="slide" aria-hidden="true"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div>
+<section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">YOUR TASK · PART 1</div><h1>Make your sleep plan.</h1><p class="sub">Do these three things after this video.</p>
  <div class="content"><div class="action-stack">
   <div class="action-row reveal"><span class="num">01</span><div><b>Choose your wake-up time.</b><p>Write the time you can follow most days. If you work shifts, use your own work timings.</p></div></div>
@@ -732,9 +514,9 @@ html body .stage .slide:not(.cover) .card {
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">15 / 17</span></div>
  <aside class="speaker-notes">After this video, choose a wake-up time that suits your day. Then choose a bedtime that gives you enough time to sleep. Finally, write three simple things you will do before bed. Keep each step easy.</aside>
 </section>
-<section class="slide" aria-hidden="true"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div>
+<section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">YOUR TASK · PART 2</div><h1>Try your plan for 7 days.</h1><p class="sub">Notice what works. Don't aim for perfect sleep.</p>
  <div class="content"><div class="action-stack">
   <div class="action-row reveal"><span class="num">04</span><div><b>Make a backup plan.</b><p>Write what you will do when work runs late or you travel.</p></div></div>
@@ -744,9 +526,9 @@ html body .stage .slide:not(.cover) .card {
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">16 / 17</span></div>
  <aside class="speaker-notes">Now make a backup plan for late work or travel. Start your 7-day sleep diary. Write down your sleep times, tea or coffee times and how you feel in the morning. Save your plan and your first diary entry. Add the other entries during the week.</aside>
 </section>
-<section class="slide" aria-hidden="true"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div>
+<section class="slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">YOUR PLAN IS READY</div><h1>One simple plan. Try it for 7 days.</h1><p class="sub">See what works and make one small change.</p>
  <div class="content"><div class="single-statement">
   <span class="kicker" style="color:#E8C36B">YOUR SLEEP PLAN</span>

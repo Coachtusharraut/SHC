@@ -403,244 +403,14 @@
 .b01field span{font:500 17px Inter,Arial,sans-serif;color:var(--slate)}
 .b01call{max-width:1680px;background:#FFF5DD;border-left:6px solid var(--gold);border-radius:11px;padding:12px 17px;color:#59471E;font:600 16px/1.27 Inter,Arial,sans-serif}
 @media(prefers-reduced-motion:reduce){.reveal{transition:none!important}}
-
-/* === SHC v2: Exact D01_V01 Brand DNA (Arches, Logo, Fonts) + Balanced Bottom-Right Camera === */
-:root {
-  --navy: #0B2438;
-  --green: #2F6B3B;
-  --gold: #D49A28;
-  --ivory: #F6F8F5;
-  --pale: #EAF2E6;
-  --ink: #17212B;
-  --slate: #64748B;
-}
-html, body {
-  font-family: Inter, Arial, sans-serif !important;
-  background: #e7ece8 !important;
-  color: var(--ink) !important;
-  touch-action: pan-y;
-}
-.stage, #deck {
-  background: var(--ivory) !important;
-}
-.slide {
-  background: var(--ivory) !important;
-  isolation: isolate;
-}
-.slide.dark {
-  background: var(--navy) !important;
-  color: #FFFFFF !important;
-}
-/* Exact D01_V01 Green & Gold Curved Arches */
-.slide:before {
-  content: "" !important;
-  position: absolute !important;
-  left: -240px !important;
-  bottom: -395px !important;
-  width: 930px !important;
-  height: 570px !important;
-  border: 34px solid rgba(47, 107, 59, 0.10) !important;
-  border-radius: 50% !important;
-  transform: rotate(-18deg) !important;
-  z-index: -1 !important;
-  pointer-events: none !important;
-  background: transparent !important;
-}
-.slide:after {
-  content: "" !important;
-  position: absolute !important;
-  left: -230px !important;
-  bottom: -432px !important;
-  width: 920px !important;
-  height: 535px !important;
-  border: 10px solid rgba(212, 154, 40, 0.20) !important;
-  border-radius: 50% !important;
-  transform: rotate(-18deg) !important;
-  z-index: -1 !important;
-  pointer-events: none !important;
-  background: transparent !important;
-}
-.slide.dark:before { border-color: rgba(47, 107, 59, 0.20) !important; }
-.slide.dark:after  { border-color: rgba(212, 154, 40, 0.22) !important; }
-/* Exact D01_V01 Logo Box & Typography */
-.logo-box {
-  border-radius: 26px !important;
-  background: #FFFFFF !important;
-  box-shadow: 0 9px 24px rgba(11, 36, 56, 0.08) !important;
-}
-.brand-name {
-  font-family: Manrope, Arial, sans-serif !important;
-  font-weight: 900 !important;
-  letter-spacing: 0.045em !important;
-}
-.brand-sub, .lesson-tag, .footer {
-  font-family: "IBM Plex Mono", Consolas, monospace !important;
-}
-.slide-title, .hero-title {
-  font-family: Manrope, Arial, sans-serif !important;
-  padding-right: 0 !important;
-}
-.slide-subtitle {
-  font-family: Inter, Arial, sans-serif !important;
-  padding-right: 0 !important;
-}
-/* Optimal Space: upper-right & bottom-left stay FULL, only bottom-right corner cleared */
-.webcam-safe {
-  top: auto !important;
-  bottom: 20px !important;
-  right: 20px !important;
-  width: 410px !important;
-  height: 265px !important;
-  pointer-events: none !important;
-  background: transparent !important;
-  z-index: 5 !important;
-}
-.slide .footer, .footer, .cover-bottom {
-  right: 440px !important;
-  bottom: 30px !important;
-}
-.slide .bottom-note, .bottom-note, .definition-strip, .security-note {
-  max-width: calc(100% - 440px) !important;
-  margin-right: 440px !important;
-}
-/* === End SHC v2 DNA === */
 </style>
-<style id="shc-v2-layout">
-/* === SHC v2 FINAL: Zero-Overlap L-Shaped Layout === */
-html body .stage .slide:not(.cover) .lesson-tag,
-html body .stage .slide:not(.cover) .eyebrow,
-html body .stage .slide:not(.cover) .tag {
-  left: 80px !important;
-  right: 82px !important;
-  width: auto !important;
-  max-width: 1758px !important;
-}
-/* Full-width titles & subtitles (no blank upper-right!) */
-html body .stage .slide:not(.cover) .slide-title,
-html body .stage .slide:not(.cover) h1,
-html body .stage .slide:not(.cover) h2.title {
-  width: auto !important;
-  max-width: 1758px !important;
-  padding-right: 0 !important;
-  right: 82px !important;
-}
-html body .stage .slide:not(.cover) .slide-subtitle,
-html body .stage .slide:not(.cover) .sub,
-html body .stage .slide:not(.cover) .subtitle,
-html body .stage .slide:not(.cover) .lead {
-  width: auto !important;
-  max-width: 1758px !important;
-  padding-right: 0 !important;
-  right: 82px !important;
-}
-html body .stage .slide.cover .hero-title,
-html body .stage .slide.cover .cover-left,
-html body .stage .slide.cover .hero-lead,
-html body .stage .slide.cover .hero-sub {
-  max-width: 1700px !important;
-  padding-right: 36px !important;
-}
-/* Generous pill / cover-card right padding */
-html body .stage .slide.cover .hero-sub {
-  padding: 22px 40px 22px 28px !important;
-}
-/* Logo box always displays crisp rounded-square logo */
-html body .stage .logo-box {
-  border-radius: 24px !important;
-  background: #FFFFFF !important;
-  box-shadow: 0 9px 24px rgba(11, 36, 56, 0.08) !important;
-  overflow: hidden !important;
-  display: grid !important;
-  place-items: center !important;
-  padding: 6px !important;
-}
-/* Bottom-right webcam safe zone ONLY (~410x265 on 1920x1080) */
+<style id="shc-v2-clean-layout">
+/* SHC v2: Clean lower-right video safe zone (410x265) + consistent branding ONLY.
+   All slide content, wording, colours and artwork remain identical to v1. */
 html body .stage .webcam-safe {
   top: auto !important;
   bottom: 18px !important;
   right: 18px !important;
-  width: 410px !important;
-  height: 265px !important;
-  pointer-events: none !important;
-  background: transparent !important;
-  z-index: 20 !important;
-}
-/* Footer & bottom notes stay cleanly LEFT of webcam */
-html body .stage .slide .footer,
-html body .stage .footer,
-html body .stage .slide .cover-bottom {
-  left: 80px !important;
-  right: 452px !important;
-  bottom: 30px !important;
-  width: auto !important;
-}
-html body .stage .slide .bottom-note,
-html body .stage .slide .definition-strip,
-html body .stage .slide .security-note,
-html body .stage .slide .evidence-note,
-html body .stage .slide .reference-note,
-html body .stage .slide .final-line,
-html body .stage .slide .closing-line,
-html body .stage .slide .next-lesson,
-html body .stage .slide .next-bridge,
-html body .stage .slide .support-footer,
-html body .stage .slide .equation-band,
-html body .stage .slide .response-strip {
-  max-width: 1360px !important;
-  width: auto !important;
-  margin-right: 375px !important;
-}
-/* Prevent fixed min-height cards from overflowing & colliding with footer/siblings */
-html body .stage .slide:not(.cover) .content {
-  top: 446px !important;
-  bottom: 100px !important;
-  left: 80px !important;
-  right: 82px !important;
-  width: auto !important;
-  max-width: 1758px !important;
-  overflow: hidden !important;
-}
-html body .stage .slide:not(.cover) .content .card,
-html body .stage .slide:not(.cover) .content .panel-main,
-html body .stage .slide:not(.cover) .content .link-panel,
-html body .stage .slide:not(.cover) .content .gst-stamp,
-html body .stage .slide:not(.cover) .content .call-visual,
-html body .stage .slide:not(.cover) .content .community-card,
-html body .stage .slide:not(.cover) .content .recap-card,
-html body .stage .slide:not(.cover) .content .next-box,
-html body .stage .slide:not(.cover) .content .detail-card {
-  min-height: 0 !important;
-  box-sizing: border-box !important;
-}
-/* Fix D02_V04 Slide 5 SCN circle overlapping "BRAIN" text */
-html body .stage .brain-outline {
-  align-items: start !important;
-  padding-top: 26px !important;
-}
-html body .stage .scn-pin {
-  bottom: 84px !important;
-  left: 143px !important;
-}
-html body .stage .hypothalamus {
-  bottom: 28px !important;
-  left: 98px !important;
-}
-/* Bonus/roadmap lower rows stay strictly in the bottom-left 1360px band */
-html body .stage .slide .bonus-row,
-html body .stage .slide .bonus-grid,
-html body .stage .slide .bonus-list {
-  max-width: 1360px !important;
-  margin-right: 375px !important;
-}
-/* === End SHC v2 FINAL === */
-</style>
-<style id="shc-v2-presenter-safe-zone">
-/* V2 presentation layout: preserve the full 410x265 presenter-video area.
-   Reflow slide content to the left so text and cards remain visible. */
-html body .stage .webcam-safe {
-  top: auto !important;
-  right: 18px !important;
-  bottom: 18px !important;
   width: 410px !important;
   height: 265px !important;
   pointer-events: none !important;
@@ -650,83 +420,58 @@ html body .stage .webcam-safe {
 html body .stage .slide:not(.cover) .content {
   left: 80px !important;
   right: 452px !important;
-  width: auto !important;
   max-width: 1388px !important;
-  box-sizing: border-box !important;
+  width: auto !important;
+  bottom: 100px !important;
+}
+html body .stage .slide.cover .three-steps,
+html body .stage .slide.cover .hero-foot,
+html body .stage .slide.cover .hero-sub {
+  max-width: 1388px !important;
 }
 html body .stage .slide .footer,
+html body .stage .footer,
 html body .stage .slide .cover-bottom {
   left: 80px !important;
   right: 452px !important;
+  bottom: 30px !important;
   width: auto !important;
 }
-html body .stage .slide .bottom-note,
-html body .stage .slide .definition-strip,
-html body .stage .slide .security-note,
-html body .stage .slide .evidence-note,
-html body .stage .slide .reference-note,
-html body .stage .slide .final-line,
-html body .stage .slide .closing-line,
-html body .stage .slide .next-lesson,
-html body .stage .slide .next-bridge,
-html body .stage .slide .support-footer,
-html body .stage .slide .equation-band,
-html body .stage .slide .response-strip,
-html body .stage .slide .bonus-row,
-html body .stage .slide .bonus-grid,
-html body .stage .slide .bonus-list {
-  max-width: 1360px !important;
-  margin-right: 0 !important;
-}
-
-html body .stage .slide:not(.cover) .content { bottom: 76px !important; gap: 14px !important; }
-html body .stage .slide:not(.cover) .simple-grid { gap: 14px !important; }
-html body .stage .slide:not(.cover) .simple-card { padding: 18px 24px !important; }
-html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; padding: 14px 20px !important; }
-</style>
-
-<style id="shc-v2-friendly-accents">
-.shc-corner-mark {
-  position: absolute !important;
-  top: 46px !important;
-  right: 64px !important;
+/* Consistent branding: logo box, logo image fit, and brand meta */
+html body .stage .brand-row {
   display: flex !important;
   align-items: center !important;
-  gap: 10px !important;
-  padding: 6px 14px 6px 8px !important;
-  background: rgba(234, 242, 230, 0.72) !important;
-  border-radius: 999px !important;
-  pointer-events: none !important;
-  z-index: 5 !important;
-  box-shadow: 0 4px 14px rgba(11, 36, 56, 0.05) !important;
+  gap: 14px !important;
 }
-.shc-corner-mark img {
-  width: 34px !important;
-  height: 34px !important;
-  border-radius: 50% !important;
-  object-fit: contain !important;
-  background: #fff !important;
+html body .stage .brand-row .logo-box {
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  min-height: 56px !important;
+  flex: 0 0 56px !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  display: grid !important;
+  place-items: center !important;
+  background: #ffffff !important;
   padding: 2px !important;
+  box-sizing: border-box !important;
 }
-.shc-corner-mark svg {
-  width: 20px !important;
-  height: 20px !important;
-  flex-shrink: 0 !important;
-}
-html body .stage .slide:not(.cover) .simple-card,
-html body .stage .slide:not(.cover) .card {
-  border-color: rgba(47, 107, 59, 0.14) !important;
-  box-shadow: 0 6px 20px rgba(11, 36, 56, 0.05) !important;
+html body .stage .brand-row .logo-box img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
 }
 </style>
-</head><body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage" aria-label="Smart Health Club Bonus 1 Video 1"><section class="slide cover active" data-index="0"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="kicker-line">BONUS 01 · INDIAN FOOD BLUEPRINT</div><h1 class="hero-title">Indian Food<br><em>Blueprint</em></h1><p class="hero-lead">A practical course to improve the meals you already eat.</p><div class="content"><div class="cover-pill"><strong>Keep your familiar food. Make thoughtful upgrades.</strong><small>START WITH YOUR REAL ROUTINE</small></div><div style="position:absolute;right:80px;top:485px;width:570px;height:350px;display:grid;place-items:center"><svg viewBox="0 0 570 350" role="img" aria-label="Simple illustration of Indian home food"><ellipse cx="285" cy="173" rx="185" ry="137" fill="#EAF2E6"/><ellipse cx="285" cy="173" rx="150" ry="107" fill="#fff" stroke="#D9E5D9" stroke-width="10"/><path d="M285 66a107 107 0 0 1 107 107H285Z" fill="#E8C66E"/><path d="M285 173h107a107 107 0 0 1-164 94Z" fill="#A7C99D"/><path d="M285 173 228 267a107 107 0 0 1-50-94Z" fill="#DDE8D5"/><path d="M285 173H178A107 107 0 0 1 285 66Z" fill="#E9D9B4"/><g fill="#B97843"><circle cx="340" cy="126" r="12"/><circle cx="362" cy="153" r="10"/></g><g fill="#2F6B3B"><ellipse cx="260" cy="221" rx="20" ry="8"/><ellipse cx="288" cy="242" rx="17" ry="7"/></g><circle cx="285" cy="173" r="20" fill="#fff" stroke="#2F6B3B" stroke-width="3"/><path d="M275 173h20M285 163v20" stroke="#2F6B3B" stroke-width="3"/><text x="285" y="324" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" letter-spacing="2" fill="#0B2438">FAMILIAR FOOD · REAL LIFE</text></svg></div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>01</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Welcome to Indian Food Blueprint. This bonus is about a simple but useful skill: improving the meals you already eat. We are not asking you to throw away your family food, buy expensive ingredients or start a completely new diet. We will learn to look at familiar breakfasts, lunches, snacks and dinners with a little more clarity. By the end, you should be able to spot one practical improvement that suits your food preferences and your daily routine. In this first video, I will explain what the bonus is for, what we will cover and how to prepare for the detailed lesson.</div></section>
-<section class="slide" data-index="1"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">THE RESULT</div><h1 class="slide-title">Know how to spot one useful meal upgrade.</h1><p class="slide-subtitle">You will learn to look at a regular meal and identify a practical next step.</p><div class="content"><div class="b01g2"><div class="b01card navy reveal"><span class="b01tag">THE SKILL</span><div class="b01big">NOTICE</div><h3>See the meal you actually eat.</h3><p>Look at its ingredients, accompaniments and your real-life context.</p></div><div class="b01card pale reveal"><span class="b01tag">THE RESULT</span><div class="b01big">CHOOSE</div><h3>Find one change worth trying.</h3><p>Make it practical, affordable and suitable for you.</p></div></div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>02</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>The goal of this bonus is not to give you another strict diet chart. The goal is to help you notice what is already part of your meals, understand what might be missing from the overall combination, and choose one practical upgrade. The improvement could be an addition, a swap or simply a better plan for a busy day. What matters is that it suits your preferences, budget, health needs and routine.</div></section>
-<section class="slide" data-index="2"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">WHY THIS MATTERS</div><h1 class="slide-title">Good intentions often lose to a busy calendar.</h1><p class="slide-subtitle">When work gets demanding, familiar convenience becomes the default.</p><div class="content"><div class="b01row"><div class="b01meal reveal"><span>MORNING</span><h3>Rushed start</h3><p>Breakfast is quick or decided at the last minute.</p></div><div class="b01meal reveal"><span>MIDDAY</span><h3>Meeting lunch</h3><p>The easiest canteen or delivery option wins.</p></div><div class="b01meal reveal"><span>EVENING</span><h3>Tea-time habit</h3><p>The same snack and drink appear automatically.</p></div><div class="b01meal reveal"><span>NIGHT</span><h3>Low-energy choice</h3><p>Dinner is whatever takes the least effort.</p></div></div><div class="b01call reveal">This is a routine-design problem—not a reason to feel guilty about food.</div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>03</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Think about a normal workday. You may leave home quickly, eat lunch between meetings, have tea with the same snack every evening and choose dinner when you are already tired. It is understandable that the easiest option often wins. We are not here to judge that. We are here to make the useful option easier to choose. Instead of changing everything, we will work with the foods and constraints you already have. [PAUSE] Ask learners to picture an ordinary weekday, not their ideal day.</div></section>
-<section class="slide" data-index="3"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">OUR APPROACH</div><h1 class="slide-title">Keep what works. Improve what’s missing.</h1><p class="slide-subtitle">A flexible way to upgrade a meal without treating familiar food as the enemy.</p><div class="content"><div class="b01g4"><div class="b01card reveal"><div class="b01big">01</div><h3>KEEP</h3><p>Keep familiar foods that work for you.</p></div><div class="b01card pale reveal"><div class="b01big">02</div><h3>ADD</h3><p>Notice what useful food group could be added.</p></div><div class="b01card gold reveal"><div class="b01big">03</div><h3>IMPROVE</h3><p>Make a simple, realistic switch where useful.</p></div><div class="b01card navy reveal"><div class="b01big">04</div><h3>REPEAT</h3><p>Practise a change that fits your week.</p></div></div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>04</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>This is the simple approach we will use in the bonus: Keep, Add, Improve, Repeat. Today I am only introducing the idea. In the next video we will work through actual Indian meals and see how each part can be applied. For now, remember that a familiar food does not automatically need to be eliminated. We look at the whole meal and the overall eating pattern, then choose a useful change.</div></section>
-<section class="slide" data-index="4"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">WHAT YOU WILL WORK ON</div><h1 class="slide-title">Four everyday moments. Practical decisions.</h1><p class="slide-subtitle">The next lesson will use familiar Indian foods—not complicated diet recipes.</p><div class="content"><div class="b01row"><div class="b01meal reveal"><span>01 · BREAKFAST</span><h3>Start the day</h3><p>Common home breakfasts and their combinations.</p></div><div class="b01meal reveal"><span>02 · LUNCH</span><h3>Midday meal</h3><p>Home lunches, thalis and office canteens.</p></div><div class="b01meal reveal"><span>03 · SNACKS</span><h3>Tea-time choices</h3><p>Snacks, tea, coffee and other drinks.</p></div><div class="b01meal reveal"><span>04 · DINNER</span><h3>Evening routine</h3><p>Simple dinner combinations and timing.</p></div></div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>05</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>These are the four everyday moments we will work through: breakfast, lunch, evening snacks and drinks, and dinner. We will use familiar Indian dishes and realistic workday situations. The next video is where the detailed teaching happens: what you normally eat, what may already be present, what could be added or switched, and the reasoning behind those ideas. Today, there is no need to memorise a food list.</div></section>
-<section class="slide" data-index="5"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">WHAT WE WILL NOT DO</div><h1 class="slide-title">No food fear. No one-size-fits-all diet chart.</h1><p class="slide-subtitle">We will use practical examples while respecting individual needs.</p><div class="content"><div class="b01g3"><div class="b01card reveal"><div class="b01big">×</div><h3>No unnecessary elimination</h3><p>We won't label wheat, rice, poha or upma as automatically bad.</p></div><div class="b01card pale reveal"><div class="b01big">×</div><h3>No rigid clock rules</h3><p>We won't prescribe one dinner time for every person.</p></div><div class="b01card gold reveal"><div class="b01big">✓</div><h3>Individual context matters</h3><p>Choose foods that suit you. If your doctor has given you a food plan, follow that too.</p></div></div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>06</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>A quick note about how we will teach. We will not say everyone must stop wheat or rice, that poha is a bad breakfast, or that every person has to finish dinner at the same hour. Food needs differ with age, health, activity, preferences and medical context. These lessons provide general education. If you have food allergies or a diet your doctor asked you to follow, keep following that guidance.</div></section>
-<section class="slide" data-index="6"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">GET READY</div><h1 class="slide-title">Bring one normal meal—not a food diary.</h1><p class="slide-subtitle">The next lesson works best when you connect it to something you already eat.</p><div class="content"><div class="b01worksheet"><div class="b01sheet"><span class="b01tag">BEFORE VIDEO 2</span><h3>Choose one regular meal</h3><div class="b01field"><b>WHICH MEAL?</b><span>Breakfast / lunch / snack / dinner</span></div><div class="b01field"><b>WHAT DO YOU EAT?</b><span>Write the usual foods, as they are.</span></div><div class="b01field"><b>WHAT MAKES IT HARD?</b><span>Time, access, taste, budget or preparation?</span></div></div><div class="b01sheet pale"><span class="b01tag">KEEP IT SIMPLE</span><h3>No need to count calories or weigh food.</h3><p>Just bring an honest snapshot of one familiar meal. Keep private health details to yourself.</p></div></div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>07</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Before the next video, choose one meal you eat regularly. Write down the foods you usually have and the biggest practical challenge around it. Maybe you are short on time, eat at the office, have limited options nearby, or need to match family meals. You do not need to count calories, weigh food or create a full food diary. This is just a starting point for the demonstrations in Video 2.</div></section>
-<section class="slide" data-index="7"><div class="shc-corner-mark" aria-hidden="true"><img src="shc-logo.jpg" alt="" /><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h12m-4-4l4 4-4 4" stroke="#2F6B3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.2" fill="#D49A28"/></svg></div><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">YOUR ACTION NOW</div><h1 class="slide-title">Choose one meal to bring into Video 2.</h1><p class="slide-subtitle">Your only task now is to notice—not redesign your whole day.</p><div class="content"><div class="b01g2"><div class="b01card navy reveal"><span class="b01tag">DO THIS</span><h3>Write one normal meal.</h3><ul><li>Which meal did you choose?</li><li>What do you usually eat?</li><li>What makes it difficult to improve?</li></ul></div><div class="b01card pale reveal"><span class="b01tag">KEEP THIS READY</span><h3>Your note is your proof.</h3><p>Save it in your course notebook or phone notes. Bring it to the next lesson.</p></div></div><div class="b01call reveal">Next: detailed demonstrations of breakfast, lunch, snacks and dinner upgrades.</div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>08</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Let's finish with one simple action. Write down one regular meal and what you usually eat. Add one sentence about what makes it difficult to improve. Save this note in your course notebook or phone notes. That is your completion proof for this introduction. You do not need to post personal food or health information publicly. In Video 2 we will work through the meals in detail, so keep the note ready.</div></section></main></div><div class="controls" aria-label="Presentation status"><div class="control-group"><span class="status" id="status">Slide 1 / 8</span><div class="progress"><span id="progressBar"></span></div></div><div class="control-group"><span class="help">SWIPE / → NEXT · ← BACK · R REPLAY · N NOTES · F FULLSCREEN</span><button class="ctrl" id="notesBtn" type="button">Notes</button><button class="ctrl" id="fullBtn" type="button">Fullscreen</button></div></div><aside class="notes-panel" id="notesPanel" aria-live="polite"><div class="notes-head"><span id="notesTitle">PRESENTER NOTES</span><button class="notes-close" id="notesClose" type="button">CLOSE</button></div><div class="notes-body" id="notesBody"></div></aside></div><script>
+</head><body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage" aria-label="Smart Health Club Bonus 1 Video 1"><section class="slide cover active" data-index="0"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="kicker-line">BONUS 01 · INDIAN FOOD BLUEPRINT</div><h1 class="hero-title">Indian Food<br><em>Blueprint</em></h1><p class="hero-lead">A practical course to improve the meals you already eat.</p><div class="content"><div class="cover-pill"><strong>Keep your familiar food. Make thoughtful upgrades.</strong><small>START WITH YOUR REAL ROUTINE</small></div><div style="position:absolute;right:80px;top:485px;width:570px;height:350px;display:grid;place-items:center"><svg viewBox="0 0 570 350" role="img" aria-label="Simple illustration of Indian home food"><ellipse cx="285" cy="173" rx="185" ry="137" fill="#EAF2E6"/><ellipse cx="285" cy="173" rx="150" ry="107" fill="#fff" stroke="#D9E5D9" stroke-width="10"/><path d="M285 66a107 107 0 0 1 107 107H285Z" fill="#E8C66E"/><path d="M285 173h107a107 107 0 0 1-164 94Z" fill="#A7C99D"/><path d="M285 173 228 267a107 107 0 0 1-50-94Z" fill="#DDE8D5"/><path d="M285 173H178A107 107 0 0 1 285 66Z" fill="#E9D9B4"/><g fill="#B97843"><circle cx="340" cy="126" r="12"/><circle cx="362" cy="153" r="10"/></g><g fill="#2F6B3B"><ellipse cx="260" cy="221" rx="20" ry="8"/><ellipse cx="288" cy="242" rx="17" ry="7"/></g><circle cx="285" cy="173" r="20" fill="#fff" stroke="#2F6B3B" stroke-width="3"/><path d="M275 173h20M285 163v20" stroke="#2F6B3B" stroke-width="3"/><text x="285" y="324" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" letter-spacing="2" fill="#0B2438">FAMILIAR FOOD · REAL LIFE</text></svg></div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>01</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Welcome to Indian Food Blueprint. This bonus is about a simple but useful skill: improving the meals you already eat. We are not asking you to throw away your family food, buy expensive ingredients or start a completely new diet. We will learn to look at familiar breakfasts, lunches, snacks and dinners with a little more clarity. By the end, you should be able to spot one practical improvement that suits your food preferences and your daily routine. In this first video, I will explain what the bonus is for, what we will cover and how to prepare for the detailed lesson.</div></section>
+<section class="slide" data-index="1"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">THE RESULT</div><h1 class="slide-title">Know how to spot one useful meal upgrade.</h1><p class="slide-subtitle">You will learn to look at a regular meal and identify a practical next step.</p><div class="content"><div class="b01g2"><div class="b01card navy reveal"><span class="b01tag">THE SKILL</span><div class="b01big">NOTICE</div><h3>See the meal you actually eat.</h3><p>Look at its ingredients, accompaniments and your real-life context.</p></div><div class="b01card pale reveal"><span class="b01tag">THE RESULT</span><div class="b01big">CHOOSE</div><h3>Find one change worth trying.</h3><p>Make it practical, affordable and suitable for you.</p></div></div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>02</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>The goal of this bonus is not to give you another strict diet chart. The goal is to help you notice what is already part of your meals, understand what might be missing from the overall combination, and choose one practical upgrade. The improvement could be an addition, a swap or simply a better plan for a busy day. What matters is that it suits your preferences, budget, health needs and routine.</div></section>
+<section class="slide" data-index="2"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">WHY THIS MATTERS</div><h1 class="slide-title">Good intentions often lose to a busy calendar.</h1><p class="slide-subtitle">When work gets demanding, familiar convenience becomes the default.</p><div class="content"><div class="b01row"><div class="b01meal reveal"><span>MORNING</span><h3>Rushed start</h3><p>Breakfast is quick or decided at the last minute.</p></div><div class="b01meal reveal"><span>MIDDAY</span><h3>Meeting lunch</h3><p>The easiest canteen or delivery option wins.</p></div><div class="b01meal reveal"><span>EVENING</span><h3>Tea-time habit</h3><p>The same snack and drink appear automatically.</p></div><div class="b01meal reveal"><span>NIGHT</span><h3>Low-energy choice</h3><p>Dinner is whatever takes the least effort.</p></div></div><div class="b01call reveal">This is a routine-design problem—not a reason to feel guilty about food.</div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>03</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Think about a normal workday. You may leave home quickly, eat lunch between meetings, have tea with the same snack every evening and choose dinner when you are already tired. It is understandable that the easiest option often wins. We are not here to judge that. We are here to make the useful option easier to choose. Instead of changing everything, we will work with the foods and constraints you already have. [PAUSE] Ask learners to picture an ordinary weekday, not their ideal day.</div></section>
+<section class="slide" data-index="3"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">OUR APPROACH</div><h1 class="slide-title">Keep what works. Improve what’s missing.</h1><p class="slide-subtitle">A flexible way to upgrade a meal without treating familiar food as the enemy.</p><div class="content"><div class="b01g4"><div class="b01card reveal"><div class="b01big">01</div><h3>KEEP</h3><p>Keep familiar foods that work for you.</p></div><div class="b01card pale reveal"><div class="b01big">02</div><h3>ADD</h3><p>Notice what useful food group could be added.</p></div><div class="b01card gold reveal"><div class="b01big">03</div><h3>IMPROVE</h3><p>Make a simple, realistic switch where useful.</p></div><div class="b01card navy reveal"><div class="b01big">04</div><h3>REPEAT</h3><p>Practise a change that fits your week.</p></div></div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>04</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>This is the simple approach we will use in the bonus: Keep, Add, Improve, Repeat. Today I am only introducing the idea. In the next video we will work through actual Indian meals and see how each part can be applied. For now, remember that a familiar food does not automatically need to be eliminated. We look at the whole meal and the overall eating pattern, then choose a useful change.</div></section>
+<section class="slide" data-index="4"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">WHAT YOU WILL WORK ON</div><h1 class="slide-title">Four everyday moments. Practical decisions.</h1><p class="slide-subtitle">The next lesson will use familiar Indian foods—not complicated diet recipes.</p><div class="content"><div class="b01row"><div class="b01meal reveal"><span>01 · BREAKFAST</span><h3>Start the day</h3><p>Common home breakfasts and their combinations.</p></div><div class="b01meal reveal"><span>02 · LUNCH</span><h3>Midday meal</h3><p>Home lunches, thalis and office canteens.</p></div><div class="b01meal reveal"><span>03 · SNACKS</span><h3>Tea-time choices</h3><p>Snacks, tea, coffee and other drinks.</p></div><div class="b01meal reveal"><span>04 · DINNER</span><h3>Evening routine</h3><p>Simple dinner combinations and timing.</p></div></div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>05</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>These are the four everyday moments we will work through: breakfast, lunch, evening snacks and drinks, and dinner. We will use familiar Indian dishes and realistic workday situations. The next video is where the detailed teaching happens: what you normally eat, what may already be present, what could be added or switched, and the reasoning behind those ideas. Today, there is no need to memorise a food list.</div></section>
+<section class="slide" data-index="5"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">WHAT WE WILL NOT DO</div><h1 class="slide-title">No food fear. No one-size-fits-all diet chart.</h1><p class="slide-subtitle">We will use practical examples while respecting individual needs.</p><div class="content"><div class="b01g3"><div class="b01card reveal"><div class="b01big">×</div><h3>No unnecessary elimination</h3><p>We won't label wheat, rice, poha or upma as automatically bad.</p></div><div class="b01card pale reveal"><div class="b01big">×</div><h3>No rigid clock rules</h3><p>We won't prescribe one dinner time for every person.</p></div><div class="b01card gold reveal"><div class="b01big">✓</div><h3>Individual context matters</h3><p>Choose foods that suit you. If your doctor has given you a food plan, follow that too.</p></div></div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>06</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>A quick note about how we will teach. We will not say everyone must stop wheat or rice, that poha is a bad breakfast, or that every person has to finish dinner at the same hour. Food needs differ with age, health, activity, preferences and medical context. These lessons provide general education. If you have food allergies or a diet your doctor asked you to follow, keep following that guidance.</div></section>
+<section class="slide" data-index="6"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">GET READY</div><h1 class="slide-title">Bring one normal meal—not a food diary.</h1><p class="slide-subtitle">The next lesson works best when you connect it to something you already eat.</p><div class="content"><div class="b01worksheet"><div class="b01sheet"><span class="b01tag">BEFORE VIDEO 2</span><h3>Choose one regular meal</h3><div class="b01field"><b>WHICH MEAL?</b><span>Breakfast / lunch / snack / dinner</span></div><div class="b01field"><b>WHAT DO YOU EAT?</b><span>Write the usual foods, as they are.</span></div><div class="b01field"><b>WHAT MAKES IT HARD?</b><span>Time, access, taste, budget or preparation?</span></div></div><div class="b01sheet pale"><span class="b01tag">KEEP IT SIMPLE</span><h3>No need to count calories or weigh food.</h3><p>Just bring an honest snapshot of one familiar meal. Keep private health details to yourself.</p></div></div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>07</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Before the next video, choose one meal you eat regularly. Write down the foods you usually have and the biggest practical challenge around it. Maybe you are short on time, eat at the office, have limited options nearby, or need to match family meals. You do not need to count calories, weigh food or create a full food diary. This is just a starting point for the demonstrations in Video 2.</div></section>
+<section class="slide" data-index="7"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">YOUR ACTION NOW</div><h1 class="slide-title">Choose one meal to bring into Video 2.</h1><p class="slide-subtitle">Your only task now is to notice—not redesign your whole day.</p><div class="content"><div class="b01g2"><div class="b01card navy reveal"><span class="b01tag">DO THIS</span><h3>Write one normal meal.</h3><ul><li>Which meal did you choose?</li><li>What do you usually eat?</li><li>What makes it difficult to improve?</li></ul></div><div class="b01card pale reveal"><span class="b01tag">KEEP THIS READY</span><h3>Your note is your proof.</h3><p>Save it in your course notebook or phone notes. Bring it to the next lesson.</p></div></div><div class="b01call reveal">Next: detailed demonstrations of breakfast, lunch, snacks and dinner upgrades.</div></div><div class="footer"><span>SMART HEALTH CLUB · INDIAN FOOD BLUEPRINT</span><span><b>08</b> / 08</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Let's finish with one simple action. Write down one regular meal and what you usually eat. Add one sentence about what makes it difficult to improve. Save this note in your course notebook or phone notes. That is your completion proof for this introduction. You do not need to post personal food or health information publicly. In Video 2 we will work through the meals in detail, so keep the note ready.</div></section></main></div><div class="controls" aria-label="Presentation status"><div class="control-group"><span class="status" id="status">Slide 1 / 8</span><div class="progress"><span id="progressBar"></span></div></div><div class="control-group"><span class="help">SWIPE / → NEXT · ← BACK · R REPLAY · N NOTES · F FULLSCREEN</span><button class="ctrl" id="notesBtn" type="button">Notes</button><button class="ctrl" id="fullBtn" type="button">Fullscreen</button></div></div><aside class="notes-panel" id="notesPanel" aria-live="polite"><div class="notes-head"><span id="notesTitle">PRESENTER NOTES</span><button class="notes-close" id="notesClose" type="button">CLOSE</button></div><div class="notes-body" id="notesBody"></div></aside></div><script>
 const slides=Array.from(document.querySelectorAll('.slide'));let current=0;
 const stageWrap=document.getElementById('stageWrap'),stage=document.getElementById('stage'),status=document.getElementById('status'),progressBar=document.getElementById('progressBar');
 const notesPanel=document.getElementById('notesPanel'),notesBody=document.getElementById('notesBody'),notesTitle=document.getElementById('notesTitle');

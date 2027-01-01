@@ -174,173 +174,10 @@ h1{max-width:1200px}
 .feedback-return{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--green);font-size:19px;font-weight:800}
 .feedback-return span{font-size:34px;color:var(--gold)}
 @media(max-width:1100px){.pause-arrow{font-size:25px;flex-basis:18px}.week-practice.feedback-cycle{gap:7px}.week-practice.feedback-cycle .loop-arrow{flex-basis:18px;font-size:27px}}
-
-/* === SHC v2: Exact D01_V01 Brand DNA (Arches, Logo, Fonts) + Balanced Bottom-Right Camera === */
-:root {
-  --navy: #0B2438;
-  --green: #2F6B3B;
-  --gold: #D49A28;
-  --ivory: #F6F8F5;
-  --pale: #EAF2E6;
-  --ink: #17212B;
-  --slate: #64748B;
-}
-html, body {
-  font-family: Inter, Arial, sans-serif !important;
-  background: #e7ece8 !important;
-  color: var(--ink) !important;
-  touch-action: pan-y;
-}
-.stage, #deck {
-  background: var(--ivory) !important;
-}
-.slide {
-  background: var(--ivory) !important;
-  isolation: isolate;
-}
-.slide.dark {
-  background: var(--navy) !important;
-  color: #FFFFFF !important;
-}
-/* Exact D01_V01 Green & Gold Curved Arches */
-.slide:before {
-  content: "" !important;
-  position: absolute !important;
-  left: -240px !important;
-  bottom: -395px !important;
-  width: 930px !important;
-  height: 570px !important;
-  border: 34px solid rgba(47, 107, 59, 0.10) !important;
-  border-radius: 50% !important;
-  transform: rotate(-18deg) !important;
-  z-index: -1 !important;
-  pointer-events: none !important;
-  background: transparent !important;
-}
-.slide:after {
-  content: "" !important;
-  position: absolute !important;
-  left: -230px !important;
-  bottom: -432px !important;
-  width: 920px !important;
-  height: 535px !important;
-  border: 10px solid rgba(212, 154, 40, 0.20) !important;
-  border-radius: 50% !important;
-  transform: rotate(-18deg) !important;
-  z-index: -1 !important;
-  pointer-events: none !important;
-  background: transparent !important;
-}
-.slide.dark:before { border-color: rgba(47, 107, 59, 0.20) !important; }
-.slide.dark:after  { border-color: rgba(212, 154, 40, 0.22) !important; }
-/* Exact D01_V01 Logo Box & Typography */
-.logo-box {
-  border-radius: 26px !important;
-  background: #FFFFFF !important;
-  box-shadow: 0 9px 24px rgba(11, 36, 56, 0.08) !important;
-}
-.brand-name {
-  font-family: Manrope, Arial, sans-serif !important;
-  font-weight: 900 !important;
-  letter-spacing: 0.045em !important;
-}
-.brand-sub, .lesson-tag, .footer {
-  font-family: "IBM Plex Mono", Consolas, monospace !important;
-}
-.slide-title, .hero-title {
-  font-family: Manrope, Arial, sans-serif !important;
-  padding-right: 0 !important;
-}
-.slide-subtitle {
-  font-family: Inter, Arial, sans-serif !important;
-  padding-right: 0 !important;
-}
-/* Optimal Space: upper-right & bottom-left stay FULL, only bottom-right corner cleared */
-.webcam-safe {
-  top: auto !important;
-  bottom: 20px !important;
-  right: 20px !important;
-  width: 410px !important;
-  height: 265px !important;
-  pointer-events: none !important;
-  background: transparent !important;
-  z-index: 5 !important;
-}
-.slide .footer, .footer, .cover-bottom {
-  right: 440px !important;
-  bottom: 30px !important;
-}
-.slide .bottom-note, .bottom-note, .definition-strip, .security-note {
-  max-width: calc(100% - 440px) !important;
-  margin-right: 440px !important;
-}
-/* === End SHC v2 DNA === */
-
-/* === SHC v2: 1-by-1 Progressive Reveal === */
-.shc-rev {
-  opacity: 0 !important;
-  transform: translateY(10px) !important;
-  transition: opacity 0.22s ease, transform 0.22s ease !important;
-}
-.shc-rev.shc-shown {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .shc-rev { transition: none !important; }
-}
-/* === End SHC v2 Reveal === */
 </style>
-<style id="shc-v2-layout">
-/* === SHC v2 FINAL: Zero-Overlap L-Shaped Layout === */
-html body .stage .slide:not(.cover) .lesson-tag,
-html body .stage .slide:not(.cover) .eyebrow,
-html body .stage .slide:not(.cover) .tag {
-  left: 80px !important;
-  right: 82px !important;
-  width: auto !important;
-  max-width: 1758px !important;
-}
-/* Full-width titles & subtitles (no blank upper-right!) */
-html body .stage .slide:not(.cover) .slide-title,
-html body .stage .slide:not(.cover) h1,
-html body .stage .slide:not(.cover) h2.title {
-  width: auto !important;
-  max-width: 1758px !important;
-  padding-right: 0 !important;
-  right: 82px !important;
-}
-html body .stage .slide:not(.cover) .slide-subtitle,
-html body .stage .slide:not(.cover) .sub,
-html body .stage .slide:not(.cover) .subtitle,
-html body .stage .slide:not(.cover) .lead {
-  width: auto !important;
-  max-width: 1758px !important;
-  padding-right: 0 !important;
-  right: 82px !important;
-}
-html body .stage .slide.cover .hero-title,
-html body .stage .slide.cover .cover-left,
-html body .stage .slide.cover .hero-lead,
-html body .stage .slide.cover .hero-sub {
-  max-width: 1700px !important;
-  padding-right: 36px !important;
-}
-/* Generous pill / cover-card right padding */
-html body .stage .slide.cover .hero-sub {
-  padding: 22px 40px 22px 28px !important;
-}
-/* Logo box always displays crisp rounded-square logo */
-html body .stage .logo-box {
-  border-radius: 24px !important;
-  background: #FFFFFF !important;
-  box-shadow: 0 9px 24px rgba(11, 36, 56, 0.08) !important;
-  overflow: hidden !important;
-  display: grid !important;
-  place-items: center !important;
-  padding: 6px !important;
-}
-/* Bottom-right webcam safe zone ONLY (~410x265 on 1920x1080) */
+<style id="shc-v2-clean-layout">
+/* SHC v2: Clean lower-right video safe zone (410x265) + consistent branding ONLY.
+   All slide content, wording, colours and artwork remain identical to v1. */
 html body .stage .webcam-safe {
   top: auto !important;
   bottom: 18px !important;
@@ -349,9 +186,20 @@ html body .stage .webcam-safe {
   height: 265px !important;
   pointer-events: none !important;
   background: transparent !important;
-  z-index: 20 !important;
+  z-index: 30 !important;
 }
-/* Footer & bottom notes stay cleanly LEFT of webcam */
+html body .stage .slide:not(.cover) .content {
+  left: 80px !important;
+  right: 452px !important;
+  max-width: 1388px !important;
+  width: auto !important;
+  bottom: 100px !important;
+}
+html body .stage .slide.cover .three-steps,
+html body .stage .slide.cover .hero-foot,
+html body .stage .slide.cover .hero-sub {
+  max-width: 1388px !important;
+}
 html body .stage .slide .footer,
 html body .stage .footer,
 html body .stage .slide .cover-bottom {
@@ -360,84 +208,38 @@ html body .stage .slide .cover-bottom {
   bottom: 30px !important;
   width: auto !important;
 }
-html body .stage .slide .bottom-note,
-html body .stage .slide .definition-strip,
-html body .stage .slide .security-note,
-html body .stage .slide .evidence-note,
-html body .stage .slide .reference-note,
-html body .stage .slide .final-line,
-html body .stage .slide .closing-line,
-html body .stage .slide .next-lesson,
-html body .stage .slide .next-bridge,
-html body .stage .slide .support-footer,
-html body .stage .slide .equation-band,
-html body .stage .slide .response-strip {
-  max-width: 1360px !important;
-  width: auto !important;
-  margin-right: 375px !important;
+/* Consistent branding: logo box, logo image fit, and brand meta */
+html body .stage .brand-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
 }
-/* Prevent fixed min-height cards from overflowing & colliding with footer/siblings */
-html body .stage .slide:not(.cover) .content {
-  top: 376px !important;
-  bottom: 100px !important;
-  left: 80px !important;
-  right: 82px !important;
-  width: auto !important;
-  max-width: 1758px !important;
+html body .stage .brand-row .logo-box {
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  min-height: 56px !important;
+  flex: 0 0 56px !important;
+  border-radius: 10px !important;
   overflow: hidden !important;
-}
-html body .stage .slide:not(.cover) .content .card,
-html body .stage .slide:not(.cover) .content .panel-main,
-html body .stage .slide:not(.cover) .content .link-panel,
-html body .stage .slide:not(.cover) .content .gst-stamp,
-html body .stage .slide:not(.cover) .content .call-visual,
-html body .stage .slide:not(.cover) .content .community-card,
-html body .stage .slide:not(.cover) .content .recap-card,
-html body .stage .slide:not(.cover) .content .next-box,
-html body .stage .slide:not(.cover) .content .detail-card {
-  min-height: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  background: #ffffff !important;
+  padding: 2px !important;
   box-sizing: border-box !important;
 }
-/* Fix D02_V04 Slide 5 SCN circle overlapping "BRAIN" text */
-html body .stage .brain-outline {
-  align-items: start !important;
-  padding-top: 26px !important;
+html body .stage .brand-row .logo-box img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
 }
-html body .stage .scn-pin {
-  bottom: 84px !important;
-  left: 143px !important;
-}
-html body .stage .hypothalamus {
-  bottom: 28px !important;
-  left: 98px !important;
-}
-/* Bonus/roadmap lower rows stay strictly in the bottom-left 1360px band */
-html body .stage .slide .bonus-row,
-html body .stage .slide .bonus-grid,
-html body .stage .slide .bonus-list {
-  max-width: 1360px !important;
-  margin-right: 375px !important;
-}
-/* === End SHC v2 FINAL === */
-</style>
-<style id="shc-v2-presenter-safe-zone">
-/* V2 presentation layout: preserve the full 410x265 presenter-video area.
-   Reflow slide content to the left so text and cards remain visible. */
-html body .stage .webcam-safe { top:auto !important; right:18px !important; bottom:18px !important; width:410px !important; height:265px !important; pointer-events:none !important; background:transparent !important; z-index:30 !important; }
-html body .stage .slide:not(.cover) .content { left:80px !important; right:452px !important; width:auto !important; max-width:1388px !important; box-sizing:border-box !important; }
-html body .stage .slide .footer, html body .stage .slide .cover-bottom { left:80px !important; right:452px !important; width:auto !important; }
-html body .stage .slide .bottom-note, html body .stage .slide .definition-strip, html body .stage .slide .security-note, html body .stage .slide .evidence-note, html body .stage .slide .reference-note, html body .stage .slide .final-line, html body .stage .slide .closing-line, html body .stage .slide .next-lesson, html body .stage .slide .next-bridge, html body .stage .slide .support-footer, html body .stage .slide .equation-band, html body .stage .slide .response-strip, html body .stage .slide .bonus-row, html body .stage .slide .bonus-grid, html body .stage .slide .bonus-list { max-width:1360px !important; margin-right:0 !important; }
-
-html body .stage .slide:not(.cover) .content { bottom: 76px !important; gap: 14px !important; }
-html body .stage .slide:not(.cover) .simple-grid { gap: 14px !important; }
-html body .stage .slide:not(.cover) .simple-card { padding: 18px 24px !important; }
-html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; padding: 14px 20px !important; }
 </style>
 </head>
 <body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage">
 <section class="slide active" aria-hidden="false">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">DAY 3 · VIDEO 2 · STEP 5 — EMOTIONS</div><h1>Pause. Reset. Choose your next step.</h1><p class="sub">A tough day can affect how you eat, move, sleep and respond.</p>
  <div class="content">
 <div class="hero-layout">
@@ -450,7 +252,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 
 <section class="slide " aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">THE BIG IDEA</div><h1>A feeling does not have to decide your next step.</h1><p class="sub">Your feeling is real. The action that follows is still something you can notice and influence.</p>
  <div class="content">
 <div class="signal-flow">
@@ -467,7 +269,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 
 <section class="slide " aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">WHY YOUR BODY REACTS</div><h1>Stress prepares your body for a challenge.</h1><p class="sub">Your body gets ready to deal with a difficult situation.</p>
  <div class="content">
 <div class="alert-layout">
@@ -487,7 +289,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 
 <section class="slide " aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">THE FAST RESPONSE</div><h1>Your body can react very quickly.</h1><p class="sub">Nerve signals help your body get ready to act.</p>
  <div class="content">
 <div class="pathway">
@@ -504,7 +306,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 
 <section class="slide " aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">THE SLOWER HORMONE PATHWAY</div><h1>Your body also has a slower response.</h1><p class="sub">Three parts work together to send a hormone signal.</p>
  <div class="content">
 <div class="hpa-flow">
@@ -520,7 +322,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 
 <section class="slide " aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">CORTISOL · A NORMAL BODY HORMONE</div><h1>Cortisol is not a bad hormone.</h1><p class="sub">It helps your body use energy and changes naturally through the day.</p>
  <div class="content">
 <div class="cortisol-layout">
@@ -538,7 +340,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 
 <section class="slide recovery-slide" aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">STRESS AND RECOVERY</div><h1>After stress, take time to recover.</h1><p class="sub">Your body uses different systems to act and to rest.</p>
  <div class="content">
 <div class="balance-layout">
@@ -553,7 +355,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 
 <section class="slide " aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">HOW STRESS CAN SHOW UP</div><h1>Stress can affect different parts of your body.</h1><p class="sub">Notice patterns, but do not assume stress is the only cause.</p>
  <div class="content">
 <div class="body-map">
@@ -574,7 +376,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 
 <section class="slide " aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">STRESS AND ANXIETY ARE DIFFERENT</div><h1>Stress and anxiety can feel similar, but they are not the same.</h1><p class="sub">Here is one simple difference.</p>
  <div class="content">
 <div class="compare-grid">
@@ -588,7 +390,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 
 <section class="slide " aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">ONE COMMON STRESS PATTERN</div><h1>A stressful moment can lead to a habit.</h1><p class="sub">Noticing the pattern can help you choose a different response.</p>
  <div class="content">
 <div class="habit-loop">
@@ -604,7 +406,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 
 <section class="slide " aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">FEELINGS AND EATING</div><h1>Sometimes feelings affect your urge to eat.</h1><p class="sub">Physical hunger and emotional urges can happen together.</p>
  <div class="content">
 <div class="hunger-compare">
@@ -617,7 +419,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 </section>
 
 <section class="slide " aria-hidden="true">
- <div class="webcam-safe"></div><div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="webcam-safe"></div><div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">NOTICE YOUR PATTERN</div><h1>Stress can change how you feel about food.</h1><p class="sub">Notice what happens for you. Everyone responds differently.</p>
  <div class="content"><div class="review-stat"><div class="stat-large"><strong>01</strong><span>NOTICE</span><small>what you feel</small></div><div class="stat-copy"><span class="eyebrow">YOUR OWN PATTERN</span><h2>Pause before you react.</h2><p>When stress builds, you may feel less hungry, more hungry or no change at all. Notice your own pattern without judging yourself.</p></div></div><div class="caution-panel"><b>Try this</b><span>Pause, notice what you need and choose your next step.</span></div></div>
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">12 / 20</span></div>
@@ -626,7 +428,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 
 <section class="slide " aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">PAUSE BEFORE YOU REACT</div><h1>Pause before you act.</h1><p class="sub">You do not need to push the feeling away. Just notice it and choose what may help.</p>
  <div class="content">
 <div class="pause-steps">
@@ -645,7 +447,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 
 <section class="slide " aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">RESET OPTION 1 · BREATHE GENTLY</div><h1>Gentle breathing can help you pause.</h1><p class="sub">Breathe gently. Do not force or hold your breath.</p>
  <div class="content">
 <div class="breath-layout">
@@ -663,7 +465,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 
 <section class="slide " aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">RESET OPTION 2 · MOVE A LITTLE</div><h1>A little movement can help you take a break.</h1><p class="sub">Try a short walk or gentle stretch if it suits your body.</p>
  <div class="content">
 <div class="movement-grid">
@@ -678,7 +480,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 
 <section class="slide " aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">RESET OPTION 3 · WRITE & CONNECT</div><h1>Write down what's on your mind.</h1><p class="sub">Writing it down can help you see one next step.</p>
  <div class="content">
 <div class="write-connect">
@@ -692,7 +494,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 
 <section class="slide " aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">ADD SMALL BREAKS TO YOUR DAY</div><h1>Do not wait until you feel worn out.</h1><p class="sub">Take small breaks between busy tasks.</p>
  <div class="content">
 <div class="workday-timeline">
@@ -711,7 +513,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 
 <section class="slide " aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">WHEN TO ASK FOR HELP</div><h1>Sometimes a simple routine is not enough.</h1><p class="sub">Asking for help is a good step.</p>
  <div class="content">
 <div class="support-grid">
@@ -726,7 +528,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 
 <section class="slide " aria-hidden="true">
  <div class="webcam-safe"></div>
- <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">ONE RESET · ONE FEEDBACK CYCLE</div><h1>Try one reset. Learn from it.</h1><p class="sub">Choose one stressful moment and test one reset action.</p>
  <div class="content">
 <div class="week-practice feedback-cycle">
@@ -746,7 +548,7 @@ html body .stage .slide:not(.cover) .simple-note { margin-top: 8px !important; p
 </section>
 
 <section class="slide " aria-hidden="true">
- <div class="webcam-safe"></div><div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img src="shc-logo.jpg" alt="Smart Health Club logo" style="width:100%;height:100%;object-fit:contain;border-radius:18px;mix-blend-mode:multiply;" /></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+ <div class="webcam-safe"></div><div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">YOUR NEXT STEP</div><h1>Choose one reset to practise this week.</h1><p class="sub">You do not need to try everything at once. Start with one that feels useful.</p>
  <div class="content"><div class="references">
   <a role="presentation"><b>NOTICE</b><span>Name what you are feeling and what may have triggered it.</span></a>
@@ -768,135 +570,4 @@ function next(){if(current<slides.length-1)show(current+1)}function prev(){if(cu
 async function toggle(){try{if(!document.fullscreenElement)await wrap.requestFullscreen();else await document.exitFullscreen()}catch(e){status.textContent='Fullscreen unavailable'}}
 full.addEventListener('click',toggle);window.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}else if(e.key==='Home'){e.preventDefault();show(0)}else if(e.key==='End'){e.preventDefault();show(slides.length-1)}else if(e.key.toLowerCase()==='f')toggle();else if(e.key.toLowerCase()==='n'){notes=!notes;document.body.classList.toggle('notes-on',notes)}else if(e.key.toLowerCase()==='r')show(current)});
 let x=0,y=0,tracking=false;wrap.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;x=e.clientX;y=e.clientY;tracking=true});wrap.addEventListener('pointerup',e=>{if(!tracking)return;tracking=false;const dx=e.clientX-x,dy=e.clientY-y;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.15){dx<0?next():prev();return}if(Math.abs(dx)<12&&Math.abs(dy)<12){const b=wrap.getBoundingClientRect(),px=e.clientX-b.left;if(px>=b.width*.78)next();else if(px<=b.width*.15)prev()}});wrap.addEventListener('pointercancel',()=>tracking=false);show(0)})();
-</script>
-<script>
-/* === SHC v2: Universal 1-Element-at-a-Time Reveal Controller === */
-(function(){
-  const slides = [...document.querySelectorAll('.slide')];
-  const wrap = document.getElementById('stageWrap') || document.body;
-  const selector = [
-    '.scene-card','.compare-card','.flow-point','.lever-card','.break-step',
-    '.choice-card','.menu-item','.trigger-node','.rhythm-point','.day-stop',
-    '.barrier-row','.challenge-step','.system-card','.path-node',
-    '.wind-card','.room-feature','.care-card','.experiment-day',
-    '.mini-tip','.calendar-row','.env-card','.cue-step','.review-q',
-    '.backup-row','.scenario-box','.week-plan-step','.signal-card',
-    '.hpa-node','.body-item','.loop-step','.hunger-card','.pause-step',
-    '.movement-card','.support-card','.recap-band','.next-lesson',
-    '.definition-strip','.bottom-note','.equation-band','.evidence-note',
-    '.science-points > *','.light-effects > *','.melatonin-facts > *',
-    '.cortisol-facts > *','.support-list > *','.safety-points > *',
-    '.references > *','.stage-box'
-  ].join(',');
-
-  const slideItems = slides.map((s, idx) => {
-    if (idx === 0 || s.classList.contains('cover')) return [];
-    const found = [...s.querySelectorAll(selector)].filter(el => {
-      // avoid nesting both parent and child
-      let p = el.parentElement;
-      while (p && p !== s) {
-        if (p.matches && p.matches(selector)) return false;
-        p = p.parentElement;
-      }
-      return true;
-    });
-    found.forEach(el => el.classList.add('shc-rev'));
-    return found;
-  });
-
-  function currentIdx() {
-    return slides.findIndex(s => s.classList.contains('active'));
-  }
-
-  function revealCount(idx) {
-    return slideItems[idx].filter(el => el.classList.contains('shc-shown')).length;
-  }
-
-  function showAll(idx, shown) {
-    slideItems[idx].forEach(el => el.classList.toggle('shc-shown', shown));
-  }
-
-  function syncAfterSlideChange(fromEnd) {
-    const idx = currentIdx();
-    if (idx < 0) return;
-    if (fromEnd) showAll(idx, true);
-    else showAll(idx, false);
-  }
-
-  function tryAdvance(e) {
-    const idx = currentIdx();
-    if (idx < 0) return false;
-    const list = slideItems[idx];
-    const hidden = list.find(el => !el.classList.contains('shc-shown'));
-    if (hidden) {
-      hidden.classList.add('shc-shown');
-      if (e) { e.preventDefault(); e.stopImmediatePropagation(); }
-      return true;
-    }
-    return false;
-  }
-
-  function tryBack(e) {
-    const idx = currentIdx();
-    if (idx < 0) return false;
-    const list = slideItems[idx];
-    const shown = list.filter(el => el.classList.contains('shc-shown'));
-    if (shown.length > 0) {
-      shown[shown.length - 1].classList.remove('shc-shown');
-      if (e) { e.preventDefault(); e.stopImmediatePropagation(); }
-      return true;
-    }
-    return false;
-  }
-
-  // Intercept keyboard in capture phase so 1-by-1 reveal always runs before slide change
-  window.addEventListener('keydown', function(e) {
-    if (['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)) return;
-    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
-      if (tryAdvance(e)) return;
-      setTimeout(() => syncAfterSlideChange(false), 10);
-    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-      if (tryBack(e)) return;
-      setTimeout(() => syncAfterSlideChange(true), 10);
-    } else if (e.key.toLowerCase() === 'r') {
-      setTimeout(() => syncAfterSlideChange(false), 10);
-    }
-  }, true);
-
-  // Intercept Next / Prev button clicks
-  const nextBtn = document.getElementById('nextBtn');
-  const prevBtn = document.getElementById('prevBtn');
-  if (nextBtn) nextBtn.addEventListener('click', function(e){
-    if (tryAdvance(e)) return;
-    setTimeout(() => syncAfterSlideChange(false), 10);
-  }, true);
-  if (prevBtn) prevBtn.addEventListener('click', function(e){
-    if (tryBack(e)) return;
-    setTimeout(() => syncAfterSlideChange(true), 10);
-  }, true);
-
-  // Intercept pointer swipe / tap on stageWrap in capture phase
-  let sx = 0, sy = 0, trk = false;
-  wrap.addEventListener('pointerdown', function(e){
-    if (e.button !== undefined && e.button !== 0) return;
-    sx = e.clientX; sy = e.clientY; trk = true;
-  }, true);
-  wrap.addEventListener('pointerup', function(e){
-    if (!trk) return; trk = false;
-    if (e.target && e.target.closest && e.target.closest('button,a,input,textarea')) return;
-    const dx = e.clientX - sx, dy = e.clientY - sy;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.15) {
-      if (dx < 0) { if (!tryAdvance(e)) setTimeout(() => syncAfterSlideChange(false), 10); }
-      else { if (!tryBack(e)) setTimeout(() => syncAfterSlideChange(true), 10); }
-    } else if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
-      const b = wrap.getBoundingClientRect(), px = e.clientX - b.left;
-      if (px >= b.width * 0.78) { if (!tryAdvance(e)) setTimeout(() => syncAfterSlideChange(false), 10); }
-      else if (px <= b.width * 0.15) { if (!tryBack(e)) setTimeout(() => syncAfterSlideChange(true), 10); }
-    }
-  }, true);
-
-  // Start slide 0 fully visible
-  if (slideItems[0]) showAll(0, true);
-})();
-</script>
-</body></html>
+</script></body></html>

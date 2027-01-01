@@ -68,3 +68,8 @@ Base URL: `https://coachtusharraut.github.io/SHC/v2/`
 - **Created `V2_DOCUMENTATION.md`:** Documented all 24 live `v2/` GitHub Pages links and initialized this work log.
 - **Originals untouched:** Zero modifications made to any root HTML presentation files.
 - **Updated `v2/D01_V02_Six_Step_Health_Model.html` (content alignment):** Kept `.webcam-safe` at its full **`410px × 265px`** (`bottom: 18px; right: 18px`) without reducing the video area. Aligned `.slide:not(.cover) .content`, `.slide .footer`, and cover bottom elements to `right: 452px` (`max-width: 1388px`) so no text or cards overlap the lower-right video window. Headers/titles remain full width. All wording, colours, artwork, root originals (`v1`), and `v2/D01_V01_Orientation.html` left untouched.
+- **Clean rebuild of all 24 `v2/` presentations from `v1` originals:** Deleted all `v2/*.html`, copied all 24 root `*.html` files fresh into `v2/` (leaving `v1` originals untouched and keeping `v2/shc-logo.jpg`). Applied **only** a single `<style id="shc-v2-clean-layout">` block to all 24 decks:
+  - Lower-right video safe zone: `.webcam-safe` at `410px × 265px` (`bottom: 18px; right: 18px`).
+  - Content & footer aligned cleanly left of the video (`right: 452px; max-width: 1388px`).
+  - Consistent branding: `.brand-row .logo-box` fixed at `56px × 56px` with `object-fit: contain`, filled all **323** empty logo boxes with `shc-logo.jpg`, and added `<div class="webcam-safe" aria-hidden="true"></div>` to `v2/D03_V05_Next_90_Days.html`.
+  - Verified **24/24** `v2/` decks pass checks with zero other changes.

@@ -155,247 +155,15 @@ button{font:inherit}
 .help{font:600 13px Inter,Arial,sans-serif;color:#667789;white-space:nowrap}
 
 @media(max-width:760px){.app{padding:4px;gap:6px}.stage-wrap{width:calc(100vw - 8px)}.controls{width:calc(100vw - 8px)}.ctrl{padding:8px 10px;font-size:12px}.help{display:block;font-size:10px;max-width:150px;line-height:1.2;white-space:normal}.status{font-size:11px}.progress{width:70px}}
-
-/* === SHC v2: Exact D01_V01 Brand DNA (Arches, Logo, Fonts) + Balanced Bottom-Right Camera === */
-:root {
-  --navy: #0B2438;
-  --green: #2F6B3B;
-  --gold: #D49A28;
-  --ivory: #F6F8F5;
-  --pale: #EAF2E6;
-  --ink: #17212B;
-  --slate: #64748B;
-}
-html, body {
-  font-family: Inter, Arial, sans-serif !important;
-  background: #e7ece8 !important;
-  color: var(--ink) !important;
-  touch-action: pan-y;
-}
-.stage, #deck {
-  background: var(--ivory) !important;
-}
-.slide {
-  background: var(--ivory) !important;
-  isolation: isolate;
-}
-.slide.dark {
-  background: var(--navy) !important;
-  color: #FFFFFF !important;
-}
-/* Exact D01_V01 Green & Gold Curved Arches */
-.slide:before {
-  content: "" !important;
-  position: absolute !important;
-  left: -240px !important;
-  bottom: -395px !important;
-  width: 930px !important;
-  height: 570px !important;
-  border: 34px solid rgba(47, 107, 59, 0.10) !important;
-  border-radius: 50% !important;
-  transform: rotate(-18deg) !important;
-  z-index: -1 !important;
-  pointer-events: none !important;
-  background: transparent !important;
-}
-.slide:after {
-  content: "" !important;
-  position: absolute !important;
-  left: -230px !important;
-  bottom: -432px !important;
-  width: 920px !important;
-  height: 535px !important;
-  border: 10px solid rgba(212, 154, 40, 0.20) !important;
-  border-radius: 50% !important;
-  transform: rotate(-18deg) !important;
-  z-index: -1 !important;
-  pointer-events: none !important;
-  background: transparent !important;
-}
-.slide.dark:before { border-color: rgba(47, 107, 59, 0.20) !important; }
-.slide.dark:after  { border-color: rgba(212, 154, 40, 0.22) !important; }
-/* Exact D01_V01 Logo Box & Typography */
-.logo-box {
-  border-radius: 26px !important;
-  background: #FFFFFF !important;
-  box-shadow: 0 9px 24px rgba(11, 36, 56, 0.08) !important;
-}
-.brand-name {
-  font-family: Manrope, Arial, sans-serif !important;
-  font-weight: 900 !important;
-  letter-spacing: 0.045em !important;
-}
-.brand-sub, .lesson-tag, .footer {
-  font-family: "IBM Plex Mono", Consolas, monospace !important;
-}
-.slide-title, .hero-title {
-  font-family: Manrope, Arial, sans-serif !important;
-  padding-right: 0 !important;
-}
-.slide-subtitle {
-  font-family: Inter, Arial, sans-serif !important;
-  padding-right: 0 !important;
-}
-/* Optimal Space: upper-right & bottom-left stay FULL, only bottom-right corner cleared */
-.webcam-safe {
-  top: auto !important;
-  bottom: 20px !important;
-  right: 20px !important;
-  width: 410px !important;
-  height: 265px !important;
-  pointer-events: none !important;
-  background: transparent !important;
-  z-index: 5 !important;
-}
-.slide .footer, .footer, .cover-bottom {
-  right: 440px !important;
-  bottom: 30px !important;
-}
-.slide .bottom-note, .bottom-note, .definition-strip, .security-note {
-  max-width: calc(100% - 440px) !important;
-  margin-right: 440px !important;
-}
-/* === End SHC v2 DNA === */
 </style>
 
-<style id="shc-v2-layout">
-/* === SHC v2 FINAL: Zero-Overlap L-Shaped Layout === */
-html body .stage .slide:not(.cover) .lesson-tag,
-html body .stage .slide:not(.cover) .eyebrow,
-html body .stage .slide:not(.cover) .tag {
-  left: 80px !important;
-  right: 82px !important;
-  width: auto !important;
-  max-width: 1758px !important;
-}
-/* Full-width titles & subtitles (no blank upper-right!) */
-html body .stage .slide:not(.cover) .slide-title,
-html body .stage .slide:not(.cover) h1,
-html body .stage .slide:not(.cover) h2.title {
-  width: auto !important;
-  max-width: 1758px !important;
-  padding-right: 0 !important;
-  right: 82px !important;
-}
-html body .stage .slide:not(.cover) .slide-subtitle,
-html body .stage .slide:not(.cover) .sub,
-html body .stage .slide:not(.cover) .subtitle,
-html body .stage .slide:not(.cover) .lead {
-  width: auto !important;
-  max-width: 1758px !important;
-  padding-right: 0 !important;
-  right: 82px !important;
-}
-html body .stage .slide.cover .hero-title,
-html body .stage .slide.cover .cover-left,
-html body .stage .slide.cover .hero-lead,
-html body .stage .slide.cover .hero-sub {
-  max-width: 1700px !important;
-  padding-right: 36px !important;
-}
-/* Generous pill / cover-card right padding */
-html body .stage .slide.cover .hero-sub {
-  padding: 22px 40px 22px 28px !important;
-}
-/* Logo box always displays crisp rounded-square logo */
-html body .stage .logo-box {
-  border-radius: 24px !important;
-  background: #FFFFFF !important;
-  box-shadow: 0 9px 24px rgba(11, 36, 56, 0.08) !important;
-  overflow: hidden !important;
-  display: grid !important;
-  place-items: center !important;
-  padding: 6px !important;
-}
-/* Bottom-right webcam safe zone ONLY (~410x265 on 1920x1080) */
+<style id="shc-v2-clean-layout">
+/* SHC v2: Clean lower-right video safe zone (410x265) + consistent branding ONLY.
+   All slide content, wording, colours and artwork remain identical to v1. */
 html body .stage .webcam-safe {
   top: auto !important;
   bottom: 18px !important;
   right: 18px !important;
-  width: 410px !important;
-  height: 265px !important;
-  pointer-events: none !important;
-  background: transparent !important;
-  z-index: 20 !important;
-}
-/* Footer & bottom notes stay cleanly LEFT of webcam */
-html body .stage .slide .footer,
-html body .stage .footer,
-html body .stage .slide .cover-bottom {
-  left: 80px !important;
-  right: 452px !important;
-  bottom: 30px !important;
-  width: auto !important;
-}
-html body .stage .slide .bottom-note,
-html body .stage .slide .definition-strip,
-html body .stage .slide .security-note,
-html body .stage .slide .evidence-note,
-html body .stage .slide .reference-note,
-html body .stage .slide .final-line,
-html body .stage .slide .closing-line,
-html body .stage .slide .next-lesson,
-html body .stage .slide .next-bridge,
-html body .stage .slide .support-footer,
-html body .stage .slide .equation-band,
-html body .stage .slide .response-strip {
-  max-width: 1360px !important;
-  width: auto !important;
-  margin-right: 375px !important;
-}
-/* Prevent fixed min-height cards from overflowing & colliding with footer/siblings */
-html body .stage .slide:not(.cover) .content {
-  top: 446px !important;
-  bottom: 100px !important;
-  left: 80px !important;
-  right: 82px !important;
-  width: auto !important;
-  max-width: 1758px !important;
-  overflow: hidden !important;
-}
-html body .stage .slide:not(.cover) .content .card,
-html body .stage .slide:not(.cover) .content .panel-main,
-html body .stage .slide:not(.cover) .content .link-panel,
-html body .stage .slide:not(.cover) .content .gst-stamp,
-html body .stage .slide:not(.cover) .content .call-visual,
-html body .stage .slide:not(.cover) .content .community-card,
-html body .stage .slide:not(.cover) .content .recap-card,
-html body .stage .slide:not(.cover) .content .next-box,
-html body .stage .slide:not(.cover) .content .detail-card {
-  min-height: 0 !important;
-  box-sizing: border-box !important;
-}
-/* Fix D02_V04 Slide 5 SCN circle overlapping "BRAIN" text */
-html body .stage .brain-outline {
-  align-items: start !important;
-  padding-top: 26px !important;
-}
-html body .stage .scn-pin {
-  bottom: 84px !important;
-  left: 143px !important;
-}
-html body .stage .hypothalamus {
-  bottom: 28px !important;
-  left: 98px !important;
-}
-/* Bonus/roadmap lower rows stay strictly in the bottom-left 1360px band */
-html body .stage .slide .bonus-row,
-html body .stage .slide .bonus-grid,
-html body .stage .slide .bonus-list {
-  max-width: 1360px !important;
-  margin-right: 375px !important;
-}
-/* === End SHC v2 FINAL === */
-</style>
-
-<style id="shc-v2-d01v01-video-safe-zone">
-/* D01_V01 only: keep the original full-size 410x265 presenter-video area.
-   Reflow the slide's lower content into the left-side canvas so text/cards
-   do not sit beneath the presenter window. */
-html body .stage .webcam-safe {
-  top: auto !important;
-  right: 18px !important;
-  bottom: 18px !important;
   width: 410px !important;
   height: 265px !important;
   pointer-events: none !important;
@@ -405,33 +173,48 @@ html body .stage .webcam-safe {
 html body .stage .slide:not(.cover) .content {
   left: 80px !important;
   right: 452px !important;
-  width: auto !important;
   max-width: 1388px !important;
-  box-sizing: border-box !important;
+  width: auto !important;
+  bottom: 100px !important;
+}
+html body .stage .slide.cover .three-steps,
+html body .stage .slide.cover .hero-foot,
+html body .stage .slide.cover .hero-sub {
+  max-width: 1388px !important;
 }
 html body .stage .slide .footer,
+html body .stage .footer,
 html body .stage .slide .cover-bottom {
   left: 80px !important;
   right: 452px !important;
+  bottom: 30px !important;
   width: auto !important;
 }
-html body .stage .slide .bottom-note,
-html body .stage .slide .definition-strip,
-html body .stage .slide .security-note,
-html body .stage .slide .evidence-note,
-html body .stage .slide .reference-note,
-html body .stage .slide .final-line,
-html body .stage .slide .closing-line,
-html body .stage .slide .next-lesson,
-html body .stage .slide .next-bridge,
-html body .stage .slide .support-footer,
-html body .stage .slide .equation-band,
-html body .stage .slide .response-strip,
-html body .stage .slide .bonus-row,
-html body .stage .slide .bonus-grid,
-html body .stage .slide .bonus-list {
-  max-width: 1360px !important;
-  margin-right: 0 !important;
+/* Consistent branding: logo box, logo image fit, and brand meta */
+html body .stage .brand-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+html body .stage .brand-row .logo-box {
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  min-height: 56px !important;
+  flex: 0 0 56px !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  display: grid !important;
+  place-items: center !important;
+  background: #ffffff !important;
+  padding: 2px !important;
+  box-sizing: border-box !important;
+}
+html body .stage .brand-row .logo-box img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
 }
 </style>
 
