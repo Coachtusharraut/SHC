@@ -630,8 +630,7 @@
 }
 
 /* Reveal only the actual content elements, never an empty parent layout wrapper. */
-.slide .content.reveal:has(.reveal),
-.slide .reveal:has(.reveal){opacity:1!important;transform:none!important;visibility:visible!important}
+/* Removed .reveal:has(.reveal) override so parent cards stay hidden until their reveal step */
 
 /* Slide 3: bring the takeaway closer to the comparison cards. */
 .slide[data-slide="3"] .compare-layout{height:350px!important}
