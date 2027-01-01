@@ -156,13 +156,13 @@ button{font:inherit}
 
 @media(max-width:760px){.app{padding:4px;gap:6px}.stage-wrap{width:calc(100vw - 8px)}.controls{width:calc(100vw - 8px)}.ctrl{padding:8px 10px;font-size:12px}.help{display:block;font-size:10px;max-width:150px;line-height:1.2;white-space:normal}.status{font-size:11px}.progress{width:70px}}
 
-/* === SHC v2.1: Bottom-Right Camera Safe Zone & Vertical Optimization === */
+/* === SHC v2.2: L-Shaped Bottom-Right Camera Safe Zone === */
 .webcam-safe {
   top: auto !important;
   bottom: 20px !important;
   right: 20px !important;
   width: 410px !important;
-  height: 270px !important;
+  height: 265px !important;
   pointer-events: none !important;
   background: transparent !important;
   z-index: 5 !important;
@@ -181,22 +181,12 @@ button{font:inherit}
   padding-right: 0 !important;
   max-width: 100% !important;
 }
-/* Optimize vertical space: lift slide body up & keep bottom-right camera zone 100% clear */
-.slide {
-  padding-bottom: 265px !important;
+/* Keep bottom-left FULL and balanced (no blanket 265px empty strip!) */
+.slide,
+.slide.cover {
+  padding-bottom: 78px !important;
 }
-.slide .content,
-.slide .grid,
-.slide .cards,
-.slide .layout,
-.slide .two-col,
-.slide .three-col,
-.slide .cover-layout {
-  max-height: 100% !important;
-  min-height: 0 !important;
-  margin-bottom: 0 !important;
-}
-/* Reserve bottom-right corner so camera does not overlap footer/notes */
+/* Reserve only the bottom-right corner for footer/bottom notes */
 .slide .footer,
 .footer,
 .cover-bottom {
@@ -210,11 +200,16 @@ button{font:inherit}
   max-width: calc(100% - 440px) !important;
   margin-right: 440px !important;
 }
-/* Keep cover slides balanced above the camera zone */
-.slide.cover {
-  padding-bottom: 265px !important;
+/* Keep rightmost column/card slightly lifted above bottom-right camera */
+.slide .grid > :last-child,
+.slide .cards > :last-child,
+.slide .two-col > :last-child,
+.slide .three-col > :last-child,
+.slide .cover-layout > :last-child {
+  align-self: start !important;
+  margin-bottom: 165px !important;
 }
-/* === End SHC v2.1 Override === */
+/* === End SHC v2.2 Override === */
 </style>
 </head>
 <body>

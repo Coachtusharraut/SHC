@@ -77,13 +77,13 @@
 .close-community{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;max-width:1600px}.close-copy{background:var(--navy);color:#fff;border-radius:28px;padding:38px;display:flex;flex-direction:column;justify-content:center;gap:17px}.close-copy .tag{color:#A9D3A7;font:800 18px "IBM Plex Mono",monospace;letter-spacing:.15em}.close-copy h2{font:900 50px/1.08 Manrope,Arial,sans-serif;margin:0}.close-copy h2 em{font-style:normal;color:#9ED19A}.close-copy p{font:500 23px/1.35 Inter,Arial,sans-serif;color:#D6E0E7;margin:0}.close-graphic{background:var(--pale);border-radius:28px;min-height:430px;display:grid;place-items:center;position:relative;overflow:hidden}.close-graphic .network{transform:scale(.84)}
 /* The 16:9 stage scales as one unit on tablets; keep its internal grid fixed. */
 
-/* === SHC v2.1: Bottom-Right Camera Safe Zone & Vertical Optimization === */
+/* === SHC v2.2: L-Shaped Bottom-Right Camera Safe Zone === */
 .webcam-safe {
   top: auto !important;
   bottom: 20px !important;
   right: 20px !important;
   width: 410px !important;
-  height: 270px !important;
+  height: 265px !important;
   pointer-events: none !important;
   background: transparent !important;
   z-index: 5 !important;
@@ -102,22 +102,12 @@
   padding-right: 0 !important;
   max-width: 100% !important;
 }
-/* Optimize vertical space: lift slide body up & keep bottom-right camera zone 100% clear */
-.slide {
-  padding-bottom: 265px !important;
+/* Keep bottom-left FULL and balanced (no blanket 265px empty strip!) */
+.slide,
+.slide.cover {
+  padding-bottom: 78px !important;
 }
-.slide .content,
-.slide .grid,
-.slide .cards,
-.slide .layout,
-.slide .two-col,
-.slide .three-col,
-.slide .cover-layout {
-  max-height: 100% !important;
-  min-height: 0 !important;
-  margin-bottom: 0 !important;
-}
-/* Reserve bottom-right corner so camera does not overlap footer/notes */
+/* Reserve only the bottom-right corner for footer/bottom notes */
 .slide .footer,
 .footer,
 .cover-bottom {
@@ -131,11 +121,16 @@
   max-width: calc(100% - 440px) !important;
   margin-right: 440px !important;
 }
-/* Keep cover slides balanced above the camera zone */
-.slide.cover {
-  padding-bottom: 265px !important;
+/* Keep rightmost column/card slightly lifted above bottom-right camera */
+.slide .grid > :last-child,
+.slide .cards > :last-child,
+.slide .two-col > :last-child,
+.slide .three-col > :last-child,
+.slide .cover-layout > :last-child {
+  align-self: start !important;
+  margin-bottom: 165px !important;
 }
-/* === End SHC v2.1 Override === */
+/* === End SHC v2.2 Override === */
 </style></head><body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage" aria-label="Smart Health Club Day 1 Video 5 presentation"><section class="slide cover active" data-index="0" data-label="COMMUNITY RULES AND COMMITMENT">
 <div class="brand-row cover-brand"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="cover-left"><div class="cover-eyebrow">DAY 1 · VIDEO 5 <b>THE HEALTH UPGRADE BLUEPRINT</b></div><h1>Your health journey<br><em>is stronger together.</em></h1><p class="cover-lead">A simple guide to learning, sharing and supporting one another—with respect, privacy and purpose.</p><div class="cover-steps"><span><b>01</b> RESPECT</span><i></i><span><b>02</b> CONTRIBUTE</span><i></i><span><b>03</b> COMMIT</span></div><div class="cover-foot">COMMUNITY RULES &amp; COMMITMENT</div></div>
