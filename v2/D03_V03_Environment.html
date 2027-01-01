@@ -549,6 +549,86 @@ h1{max-width:1450px;margin:9px 0 0;color:var(--navy);font:900 68px/1.04 Manrope;
  .story-panel h2{font-size:25px}
  .mini-step span,.people-row span,.kitchen-item span,.snack-option span,.digital-list span{font-size:15px}
 }
+
+/* Final Environment deck layout repair — matching D3 V2 canvas */
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{width:100vw;height:100dvh}
+.app,.stage-wrap{width:100vw;height:100dvh;min-height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;box-shadow:none;overflow:hidden}
+.stage-wrap{position:relative;background:var(--ivory);touch-action:pan-y}
+.stage{width:1920px;height:1080px;position:absolute;left:0;top:0;transform-origin:top left;overflow:hidden;background:var(--ivory)}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden;padding:38px 82px 72px;background:var(--ivory);isolation:isolate}
+.slide.active{display:flex}
+.slide .brand-row{flex:0 0 116px;height:116px;min-height:116px;display:flex;align-items:center;gap:22px;margin:0}
+.slide .logo-box{width:116px;height:116px;min-width:116px;border-radius:22px;background:#fff var(--logo) center/contain no-repeat}
+.slide .brand-meta{display:flex;flex-direction:column;gap:7px}
+.slide .brand-meta b{font:800 21px/1.1 Manrope,sans-serif;letter-spacing:.08em;color:var(--navy)}
+.slide .brand-meta span{font:700 13px/1.2 "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--muted)}
+.slide .tag{flex:0 0 auto;margin:19px 0 0;font:700 17px/1.2 "IBM Plex Mono";letter-spacing:.12em;color:var(--green)}
+.slide h1{flex:0 0 auto;margin:10px 0 0;max-width:1450px;color:var(--navy)!important;opacity:1!important;font:900 68px/1.04 Manrope,sans-serif;letter-spacing:-.045em}
+.slide .sub{flex:0 0 auto;margin:10px 0 0;max-width:1350px;color:var(--muted)!important;opacity:1!important;font:500 24px/1.3 Inter,sans-serif}
+.slide .content{
+  position:relative;left:auto;right:auto;top:auto;bottom:auto;
+  flex:1 1 auto;min-height:0;width:auto;max-width:none;
+  margin:22px 0 0;padding:0 470px 0 24px!important;
+  display:flex;align-items:flex-start;justify-content:center;
+  box-sizing:border-box;z-index:2;overflow:visible;
+}
+.slide .content>div{min-width:0;max-width:100%}
+.slide .footer{position:absolute;bottom:24px;left:82px;right:510px;z-index:3;color:#64748B;font:700 14px "IBM Plex Mono";letter-spacing:.07em}
+.slide .webcam-safe{position:absolute;right:46px;bottom:76px;top:auto;left:auto;width:430px;height:265px;pointer-events:none;z-index:5;background:transparent}
+.speaker-notes{display:none!important;visibility:hidden!important}
+.controls{display:none!important}
+.hero-layout,.story-layout,.compare-layout,.mithai-layout,.science-layout,.willpower-layout,.people-layout,.kitchen-layout,.snack-layout,.digital-layout,.engineer-layout,.challenge-layout,.closing-layout{
+  width:100%;height:450px;max-height:100%;min-height:0;display:grid;gap:28px;align-items:stretch;box-sizing:border-box
+}
+.hero-layout{grid-template-columns:1fr .92fr}
+.hero-copy{height:100%;box-sizing:border-box}
+.hero-photo,.story-photo,.mithai-photo,.science-photo,.willpower-photo,.people-photo,.kitchen-photo,.snack-photo,.digital-photo,.engineer-photo,.challenge-photo{height:100%;min-height:0;max-height:100%;box-sizing:border-box}
+.story-layout{grid-template-columns:1fr .95fr;gap:26px}
+.story-photo{aspect-ratio:16/10}
+.story-panel{height:100%;min-height:0;box-sizing:border-box;overflow:hidden}
+.compare-layout{grid-template-columns:1fr 1fr;gap:24px}
+.compare-card{height:100%;min-height:0;grid-template-rows:minmax(0,1fr) auto}
+.compare-card img{height:100%;min-height:0;max-height:100%;object-fit:contain;background:#10263b}
+.mithai-layout,.science-layout{grid-template-columns:1.05fr .95fr}
+.willpower-layout{grid-template-columns:.9fr 1.1fr}
+.people-layout,.digital-layout{grid-template-columns:1fr 1fr}
+.kitchen-layout{grid-template-columns:1fr 1fr}
+.snack-layout{grid-template-columns:.9fr 1.1fr}
+.engineer-layout{grid-template-columns:1fr 1fr}
+.challenge-layout{grid-template-columns:1fr 1fr}
+.closing-layout{grid-template-columns:.8fr 1.2fr}
+.hero-photo img,.story-photo img,.mithai-photo img,.science-photo img,.willpower-photo img,.people-photo img,.kitchen-photo img,.snack-photo img,.digital-photo img,.engineer-photo img,.challenge-photo img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;display:block}
+.slide.cover{background:var(--navy)!important;color:#fff!important}
+.slide.cover .brand-meta b{color:#fff!important}
+.slide.cover .brand-meta span{color:#D8E2E8!important}
+.slide.cover .tag{color:#A8CDAA}
+.slide.cover h1{color:#fff!important;font-size:84px;line-height:1.04;max-width:1500px}
+.slide.cover .sub{color:#D8E2E8!important;font-size:27px}
+.slide.cover .content.cover-intro{
+  display:grid;grid-template-columns:.92fr 1.08fr;gap:28px;
+  flex:0 0 440px;height:440px;max-height:440px;min-height:0;
+  margin-top:24px;padding:0 470px 0 24px!important;align-items:stretch;
+}
+.slide.cover .intro-mark{height:100%;min-height:0;margin:0;padding:34px 36px;background:#15364D;border-radius:22px;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+.slide.cover .intro-mark span{font:700 16px "IBM Plex Mono";letter-spacing:.14em;color:#E0B65D}
+.slide.cover .intro-mark b{font:900 42px/1.12 Manrope;color:#fff;margin:18px 0}
+.slide.cover .intro-mark small{font:700 13px "IBM Plex Mono";letter-spacing:.12em;color:#D7E2DB}
+.slide.cover .intro-photo{width:100%;height:100%;min-height:0;max-height:none;margin:0;aspect-ratio:auto;align-self:stretch;overflow:hidden;border-radius:22px;background:#071B30}
+.slide.cover .intro-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.bottom-insight{position:absolute;bottom:0;left:0;right:0;text-align:center}
+.audit-question{position:absolute;bottom:0;left:0;right:0}
+@media(max-height:760px){
+ .slide{padding-top:24px}
+ .slide .brand-row{flex-basis:88px;height:88px;min-height:88px}
+ .slide .logo-box{width:88px;height:88px;min-width:88px}
+ .slide h1{font-size:56px}
+ .slide .sub{font-size:21px}
+ .slide .content{margin-top:16px}
+ .hero-layout,.story-layout,.compare-layout,.mithai-layout,.science-layout,.willpower-layout,.people-layout,.kitchen-layout,.snack-layout,.digital-layout,.engineer-layout,.challenge-layout,.closing-layout{height:390px}
+ .slide.cover .content.cover-intro{flex-basis:390px;height:390px;margin-top:18px}
+ .slide.cover .intro-mark b{font-size:34px}
+}
 </style>
 <style id="shc-v2-clean-layout">
 /* SHC v2: Clean lower-right video safe zone (410x265) + consistent branding ONLY.
