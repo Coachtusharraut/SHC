@@ -1,234 +1,434 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>L0V05 — Movement, Sleep &amp; Body Clock | SHC V2</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Smart Health Club - Health Upgrade Blueprint, Day 1 Video 1 orientation deck">
+<title>L0V05 — Movement, Sleep &amp; Body Clock | Smart Health Club</title>
 <style>
-  :root {
-    --navy: #0B2438;
-    --green: #2F6B3B;
-    --gold: #D49A28;
-    --ivory: #F6F8F5;
-    --pale: #EAF2E6;
-    --ink: #17212B;
-    --slate: #475569;
-    --white: #FFFFFF;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    width: 100%; height: 100%; overflow: hidden;
-    background: #061522;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: var(--ink);
-  }
-  .deck { position: relative; width: 100vw; height: 100vh; }
-  .slide {
-    position: absolute; inset: 0; display: none;
-    background: var(--ivory); padding: 42px 56px;
-  }
-  .slide.active { display: block; }
-  .slide.cover.dark { background: var(--navy); color: var(--white); }
-  .slide.cover.light { background: var(--ivory); color: var(--navy); }
-  .brand-row {
-    display: flex; align-items: center; gap: 16px; margin-bottom: 24px;
-  }
-  .logo-box {
-    width: 56px; height: 56px; border-radius: 10px;
-    overflow: hidden; background: var(--white);
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-  }
-  .logo-box img { width: 100%; height: 100%; object-fit: contain; }
-  .deck-pill {
-    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em;
-    padding: 6px 14px; border-radius: 999px;
-    background: var(--pale); color: var(--green);
-  }
-  .slide.cover.dark .deck-pill { background: rgba(212,154,40,0.2); color: #FDE68A; }
-  .cover-body {
-    position: absolute; left: 56px; right: 452px; max-width: 1388px; top: 50%;
-    transform: translateY(-45%);
-  }
-  .kicker {
-    font-size: 0.9rem; font-weight: 800; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--green); margin-bottom: 12px;
-  }
-  .slide.cover.dark .kicker { color: var(--gold); }
-  h1 { font-size: clamp(2.4rem, 4.4vw, 4rem); line-height: 1.1; margin-bottom: 18px; }
-  .subtitle { font-size: clamp(1.15rem, 1.8vw, 1.6rem); opacity: 0.86; margin-bottom: 30px; }
-  .cover-meta { font-size: 0.95rem; opacity: 0.72; font-weight: 600; }
-  .slide:not(.cover) .content {
-    position: absolute; left: 56px; right: 452px; max-width: 1388px;
-    top: 124px; bottom: 72px;
-    display: flex; flex-direction: column; justify-content: flex-start;
-    margin-left: 0; padding-left: 0;
-  }
-  h2 {
-    font-size: clamp(1.8rem, 2.8vw, 2.55rem); color: var(--navy);
-    line-height: 1.15; margin-bottom: 24px;
-  }
-  .list-stack { display: flex; flex-direction: column; gap: 16px; }
-  .item {
-    background: var(--white); border-left: 5px solid var(--green);
-    border-radius: 10px; padding: 18px 22px;
-    box-shadow: 0 3px 10px rgba(11,36,56,0.06);
-  }
-  .item h3 { font-size: 1.18rem; color: var(--navy); margin-bottom: 4px; }
-  .item p { font-size: 1rem; color: var(--slate); line-height: 1.45; }
-  .cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .card {
-    background: var(--white); border: 1px solid #DCE5DD;
-    border-top: 5px solid var(--green); border-radius: 12px;
-    padding: 22px; box-shadow: 0 4px 14px rgba(11,36,56,0.06);
-  }
-  .card .tag {
-    display: inline-block; font-size: 0.78rem; font-weight: 800;
-    color: var(--green); background: var(--pale);
-    padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
-  }
-  .card h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 8px; }
-  .card p { font-size: 0.98rem; color: var(--slate); line-height: 1.5; }
-  .bottom-insight {
-    margin-top: 24px; align-self: flex-start;
-    background: var(--navy); color: var(--white);
-    border-left: 5px solid var(--gold);
-    border-radius: 8px; padding: 14px 20px;
-    font-size: 1.02rem; font-weight: 600;
-  }
-  .footer {
-    position: absolute; left: 56px; right: 452px; max-width: 1388px; bottom: 24px;
-    font-size: 0.85rem; color: var(--slate); font-weight: 600;
-  }
-  .webcam-safe {
-    position: absolute; bottom: 18px; right: 18px;
-    width: 410px; height: 265px;
-    border: 2px dashed rgba(11,36,56,0.16);
-    border-radius: 12px; pointer-events: none;
-  }
-  .slide.cover.dark .webcam-safe { border-color: rgba(255,255,255,0.2); }
-  .reveal { opacity: 0; transform: translateY(10px); transition: opacity 0.25s ease, transform 0.25s ease; }
-  .reveal.shown { opacity: 1; transform: translateY(0); }
-  .hud {
-    position: fixed; top: 18px; right: 24px; z-index: 50;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .hud a, .hud button {
-    background: rgba(11,36,56,0.86); color: #fff; border: none;
-    padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
-    cursor: pointer; text-decoration: none;
-  }
-  .hud a:hover, .hud button:hover { background: var(--green); }
+:root{
+  --navy:#0B2438; --green:#2F6B3B; --gold:#D49A28; --ivory:#F6F8F5;
+  --pale:#EAF2E6; --ink:#17212B; --slate:#64748B; --white:#FFFFFF;
+  --line:rgba(11,36,56,.13); --shadow:0 26px 70px rgba(11,36,56,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;font-family:Inter,Arial,sans-serif;background:#e7ece8;color:var(--ink);overflow:hidden}
+button{font:inherit}
+.app{height:100vh;width:100vw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px 18px 12px}
+.stage-wrap{width:min(calc(100vw - 36px), calc(177.7778vh - 153px));aspect-ratio:16/9;position:relative;flex:none;filter:drop-shadow(0 12px 35px rgba(11,36,56,.10));}
+.stage-wrap{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
+.stage{width:1920px;height:1080px;position:absolute;left:0;top:0;transform-origin:top left;overflow:hidden;border-radius:26px;background:var(--ivory);container-type:inline-size;}
+.slide{position:absolute;inset:0;overflow:hidden;background:var(--ivory);padding:0;display:none;isolation:isolate}
+.slide.active{display:block}
+.slide.dark{background:var(--navy);color:var(--white)}
+.slide:before{content:"";position:absolute;left:-240px;bottom:-395px;width:930px;height:570px;border:34px solid rgba(47,107,59,.10);border-radius:50%;transform:rotate(-18deg);z-index:-1}
+.slide:after{content:"";position:absolute;left:-230px;bottom:-432px;width:920px;height:535px;border:10px solid rgba(212,154,40,.20);border-radius:50%;transform:rotate(-18deg);z-index:-1}
+.slide.dark:before{border-color:rgba(47,107,59,.20)}.slide.dark:after{border-color:rgba(212,154,40,.22)}
+.brand-row{position:absolute;left:74px;top:48px;display:flex;align-items:center;gap:26px;height:152px;z-index:3}
+.logo-box{width:154px;height:154px;border-radius:26px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 9px 24px rgba(11,36,56,.08)}
+.logo-box img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.brand-meta{display:flex;flex-direction:column;gap:8px}
+.brand-name{font-family:Manrope,Arial,sans-serif;font-weight:900;font-size:30px;letter-spacing:.045em;color:var(--navy)}
+.dark .brand-name{color:#fff}
+.brand-sub{font-family:"IBM Plex Mono",Consolas,monospace;font-size:18px;letter-spacing:.16em;color:var(--green);font-weight:700}
+.dark .brand-sub{color:#9BCB9F}
+.lesson-tag{position:absolute;left:80px;top:224px;color:var(--green);font:700 21px "IBM Plex Mono",Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
+.dark .lesson-tag{color:#A4D0A4}
+.slide-title{position:absolute;left:78px;top:270px;width:1240px;margin:0;font:800 74px/1.08 Manrope,Arial,sans-serif;letter-spacing:-.035em;color:var(--navy)}
+.dark .slide-title{color:#fff}
+.slide-subtitle{position:absolute;left:82px;top:366px;width:1220px;margin:0;font:500 34px/1.25 Inter,Arial,sans-serif;color:var(--slate)}
+.dark .slide-subtitle{color:#CBD5E1}
+.content{position:absolute;left:80px;right:82px;top:455px;bottom:100px;display:flex;flex-direction:column;justify-content:flex-start;gap:24px}
+.webcam-safe{position:absolute;top:40px;right:40px;width:520px;height:320px;pointer-events:none;z-index:2;background:transparent}
+.footer{position:absolute;left:82px;right:82px;bottom:36px;display:flex;align-items:center;justify-content:space-between;color:#81909B;font:600 17px "IBM Plex Mono",Consolas,monospace;letter-spacing:.06em}
+.dark .footer{color:#AAB8C5}
+.footer .track{display:flex;gap:9px;align-items:center}
+.footer .track b{color:var(--green)}.dark .footer .track b{color:#A4D0A4}
+/* Cover */
+.cover .brand-row{top:56px}.cover .lesson-tag{top:265px}
+.hero-title{position:absolute;left:80px;top:330px;width:1240px;margin:0;font:900 106px/.99 Manrope,Arial,sans-serif;letter-spacing:-.055em;color:var(--navy)}
+.hero-title em{display:block;color:var(--green);font-style:normal}
+.hero-sub{position:absolute;left:86px;top:585px;display:flex;gap:22px;align-items:center;background:#fff;padding:22px 28px;border-radius:22px;box-shadow:0 12px 30px rgba(11,36,56,.08);max-width:1120px}
+.calendar-mark{width:70px;height:70px;border-radius:18px;background:var(--pale);display:grid;place-items:center;color:var(--green);font:900 31px Manrope,Arial,sans-serif}
+.hero-sub b{display:block;color:var(--navy);font:800 36px Manrope,Arial,sans-serif}.hero-sub small{display:block;color:var(--slate);font:500 25px Inter,Arial,sans-serif;margin-top:5px}
+.three-steps{position:absolute;left:88px;top:760px;display:flex;align-items:center;gap:32px;color:var(--navy);font:800 27px Manrope,Arial,sans-serif;letter-spacing:.06em}
+.three-steps span{display:flex;gap:14px;align-items:center}.three-steps b{color:var(--gold);font:800 24px "IBM Plex Mono",monospace}.three-steps i{display:block;width:58px;height:2px;background:#D8E0D9}
+.hero-foot{position:absolute;left:88px;top:865px;color:var(--green);font:700 22px Inter,Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+/* Reusable reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .22s ease,transform .22s ease;pointer-events:none}
+.reveal.shown{opacity:1;transform:translateY(0);pointer-events:auto}
+.cover .reveal{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.reveal{transition:none;transform:none}}
+/* Slide 2 */
+.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-content:start}
+.action-card{background:#fff;border:1px solid var(--line);border-radius:24px;min-height:192px;padding:25px 28px;box-shadow:0 8px 24px rgba(11,36,56,.05);display:flex;flex-direction:column;gap:10px}
+.action-card .num{font:800 20px "IBM Plex Mono",monospace;color:var(--gold)}
+.action-card strong{font:800 30px/1.12 Manrope,Arial,sans-serif;color:var(--navy)}
+.action-card small{font:500 22px/1.25 Inter,Arial,sans-serif;color:var(--slate)}
+/* Slide 3 */
+.day-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.day-card{border-radius:24px;padding:26px 30px 24px;background:#fff;border:1px solid var(--line);min-height:210px;box-shadow:0 8px 24px rgba(11,36,56,.05)}
+.day-card:nth-child(2){background:var(--pale)}.day-card:nth-child(3){background:var(--navy);color:white}
+.day-top{display:flex;justify-content:space-between;color:var(--green);font:700 18px "IBM Plex Mono",monospace;letter-spacing:.08em}.day-card:nth-child(3) .day-top{color:#9BCB9F}
+.day-top b{color:var(--gold)}.day-card h3{font:900 45px Manrope,Arial,sans-serif;margin:13px 0 9px;color:var(--navy)}.day-card:nth-child(3) h3{color:white}
+.day-card p{font:500 22px/1.28 Inter,Arial,sans-serif;margin:0;color:var(--slate)}.day-card:nth-child(3) p{color:#D6E0E7}
+.bonus-heading{font:800 20px "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--green);margin-top:2px}
+.bonus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bonus-chip{border-radius:14px;background:#fff;border:1px solid var(--line);padding:13px 18px;color:var(--navy);font:700 21px Manrope,Arial,sans-serif;display:flex;gap:15px;align-items:center}
+.bonus-chip b{color:var(--gold);font:800 18px "IBM Plex Mono",monospace}
+/* common panels */
+.split-panel{display:grid;grid-template-columns:1.45fr .85fr;gap:32px;align-items:stretch;max-width:1540px}
+.panel-main{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px 36px;min-height:470px}
+.large-icon{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;font:900 28px "IBM Plex Mono",monospace;margin-bottom:15px}
+.green-icon{background:var(--pale);color:var(--green)}
+.panel-main h2{font:800 45px/1.1 Manrope,Arial,sans-serif;color:var(--navy);margin:0 0 10px}
+.lead{font:500 27px Inter,Arial,sans-serif;color:var(--slate);margin:0 0 20px}
+.bullet-stack{display:grid;grid-template-columns:1fr;gap:15px}
+.bullet-stack>div{display:flex;align-items:flex-start;gap:18px;border-top:1px solid var(--line);padding-top:14px}
+.bullet-stack b{min-width:360px;color:var(--navy);font:800 24px Manrope,Arial,sans-serif}
+.bullet-stack span{color:var(--slate);font:500 22px Inter,Arial,sans-serif}
+.link-panel{background:var(--navy);border-radius:26px;color:#fff;padding:34px;display:flex;flex-direction:column;justify-content:center;gap:22px;min-height:450px}
+.panel-label{font:700 17px "IBM Plex Mono",monospace;letter-spacing:.14em;color:#A7D1A5}
+.link-panel strong{font:800 36px Manrope,Arial,sans-serif}
+.link-panel code{font:700 20px/1.35 "IBM Plex Mono",Consolas,monospace;color:#F5D68B;overflow-wrap:anywhere;background:rgba(255,255,255,.08);padding:16px;border-radius:12px}
+.link-panel small{font:500 21px/1.35 Inter,Arial,sans-serif;color:#D7E2E8}
+/* GST */
+.gst-layout{display:grid;grid-template-columns:250px 1.1fr .9fr;gap:30px;align-items:stretch;max-width:1660px}
+.gst-stamp{border-radius:28px;background:var(--pale);border:1px solid rgba(47,107,59,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--green);min-height:430px}
+.gst-stamp span{font:800 19px "IBM Plex Mono",monospace;letter-spacing:.15em}.gst-stamp strong{font:900 78px Manrope,Arial,sans-serif;margin:9px 0}.gst-stamp small{font:700 16px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.gst-copy{background:#fff;border-radius:26px;border:1px solid var(--line);padding:34px;display:flex;flex-direction:column;justify-content:space-around}
+.gst-copy>div{padding:20px 0;border-bottom:1px solid var(--line)}.gst-copy>div:last-child{border:0}
+.gst-copy b{display:block;color:var(--navy);font:800 27px Manrope,Arial,sans-serif;margin-bottom:8px}.gst-copy span{color:var(--slate);font:500 22px/1.3 Inter,Arial,sans-serif}
+/* call */
+.call-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;max-width:1550px}
+.call-visual{background:var(--navy);border-radius:28px;padding:36px;color:#fff;min-height:440px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.call-visual:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;border:30px solid rgba(47,107,59,.42);right:-80px;bottom:-110px}
+.call-orbit{width:115px;height:115px;border-radius:50%;border:7px solid var(--gold);display:grid;place-items:center;color:#F4D58E;font:900 27px Manrope,Arial,sans-serif;z-index:1}
+.call-visual strong{font:900 48px/1.08 Manrope,Arial,sans-serif;z-index:1}.call-visual small{font:500 21px Inter,Arial,sans-serif;color:#CAD7E0;z-index:1}
+.call-details{display:flex;flex-direction:column;gap:16px}
+.detail-card{display:flex;gap:20px;align-items:center;padding:26px 28px;border-radius:20px;background:#fff;border:1px solid var(--line);min-height:125px}
+.detail-no{width:54px;height:54px;border-radius:17px;background:var(--pale);color:var(--green);display:grid;place-items:center;font:900 22px "IBM Plex Mono",monospace;flex:none}
+.detail-card b{display:block;color:var(--navy);font:800 27px Manrope,Arial,sans-serif;margin-bottom:6px}.detail-card small{display:block;color:var(--slate);font:500 20px/1.25 Inter,Arial,sans-serif;overflow-wrap:anywhere}
+/* app */
+.app-layout{display:grid;grid-template-columns:380px 1fr;gap:42px;max-width:1510px;align-items:center}
+.phone-mock{width:270px;height:470px;margin:auto;border:12px solid var(--navy);border-radius:38px;background:#fff;padding:16px;box-shadow:0 18px 40px rgba(11,36,56,.10)}
+.phone-speaker{width:78px;height:8px;border-radius:9px;background:#CBD5E1;margin:0 auto 15px}
+.phone-screen{height:395px;border-radius:22px;background:linear-gradient(160deg,#EAF2E6,#fff 72%);padding:23px;display:flex;flex-direction:column;gap:16px;justify-content:center;color:var(--navy)}
+.app-logo-mini{width:62px;height:62px;border-radius:18px;background:var(--green);color:white;display:grid;place-items:center;font:900 21px Manrope,Arial,sans-serif}
+.phone-screen b{font:900 31px/1.05 Manrope,Arial,sans-serif}.phone-screen span{font:600 17px Inter,Arial,sans-serif;color:var(--slate)}.phone-progress{height:10px;background:#D7E4D5;border-radius:10px;overflow:hidden}.phone-progress i{display:block;width:67%;height:100%;background:var(--green);border-radius:10px}
+.app-steps{display:flex;flex-direction:column;gap:15px}.security-note{background:#FFF5DD;border-left:7px solid var(--gold);padding:19px 24px;border-radius:12px;color:#533F16;font:600 20px/1.3 Inter,Arial,sans-serif}
+/* community */
+.community-layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1550px}
+.community-card{background:var(--navy);border-radius:26px;padding:34px;color:white;min-height:445px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.community-symbol{width:80px;height:80px;border-radius:25px;background:var(--green);display:grid;place-items:center;font:900 22px Manrope,Arial,sans-serif;color:white}
+.community-card h2{font:900 45px/1.08 Manrope,Arial,sans-serif;margin:0}.community-card p{font:500 22px Inter,Arial,sans-serif;color:#CCD8E0;margin:0}.community-card code{font:700 18px "IBM Plex Mono",Consolas,monospace;color:#F6D58B;overflow-wrap:anywhere}
+.intro-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:32px;display:flex;flex-direction:column;justify-content:center;gap:17px}
+.intro-card .panel-label{color:var(--green)}.intro-line{display:flex;align-items:center;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}.intro-line b{color:var(--gold);font:800 22px "IBM Plex Mono",monospace}.intro-line span{font:800 27px Manrope,Arial,sans-serif;color:var(--navy)}
+.privacy-note{font:600 19px/1.35 Inter,Arial,sans-serif;color:#5B4A1D;background:#FFF5DD;border-radius:12px;padding:16px}
+/* support */
+.support-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1650px}
+.support-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;min-height:335px;display:flex;flex-direction:column;gap:14px}
+.support-icon{width:63px;height:63px;border-radius:19px;background:var(--pale);color:var(--green);display:grid;place-items:center;font:900 21px "IBM Plex Mono",monospace}
+.support-card h3{font:900 32px Manrope,Arial,sans-serif;color:var(--navy);margin:0}.support-card p{font:500 23px/1.3 Inter,Arial,sans-serif;color:var(--slate);margin:0;flex:1}.support-card small{font:700 17px/1.25 "IBM Plex Mono",monospace;color:var(--green);overflow-wrap:anywhere}
+/* recap */
+.recap-grid{display:grid;gap:22px;max-width:1660px}.recap-grid.three{grid-template-columns:repeat(3,1fr)}.recap-grid.two{grid-template-columns:repeat(2,1fr)}
+.recap-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:29px;min-height:440px;box-shadow:0 9px 24px rgba(11,36,56,.05);display:flex;flex-direction:column;gap:17px}
+.recap-number{width:62px;height:62px;border-radius:20px;background:var(--pale);color:var(--green);display:grid;place-items:center;font:900 24px "IBM Plex Mono",monospace}
+.recap-card h3{font:900 32px/1.12 Manrope,Arial,sans-serif;color:var(--navy);margin:0;min-height:74px}.recap-card small{font:700 17px/1.25 "IBM Plex Mono",monospace;color:var(--slate)}.recap-card code{font:700 17px/1.3 "IBM Plex Mono",Consolas,monospace;color:#8B5D08;overflow-wrap:anywhere;background:#FFF5DD;padding:12px;border-radius:10px}.recap-card p{font:500 21px/1.3 Inter,Arial,sans-serif;color:var(--slate);margin:auto 0 0}.recap-card p b{display:block;color:var(--green);font:800 16px "IBM Plex Mono",monospace;letter-spacing:.1em;margin-bottom:5px}
+/* final */
+.ready-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;max-width:1580px}
+.ready-list{display:grid;grid-template-columns:1fr;gap:12px}
+.ready-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;display:flex;align-items:center;gap:18px;color:var(--navy);font:800 25px Manrope,Arial,sans-serif}
+.ready-item span{width:42px;height:42px;border-radius:50%;background:var(--pale);display:grid;place-items:center;color:var(--green);font:900 24px Arial}
+.next-box{background:var(--navy);border-radius:26px;padding:34px;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:420px}
+.next-box span{color:#F3D48A;font:700 18px "IBM Plex Mono",monospace;letter-spacing:.16em}.next-box b{font:800 26px Manrope,Arial,sans-serif;color:#A7D1A5}.next-box strong{font:900 43px/1.07 Manrope,Arial,sans-serif}.next-box small{font:500 21px/1.35 Inter,Arial,sans-serif;color:#CBD7DF}
+/* controls & notes */
+.controls{width:min(calc(100vw - 36px), calc(177.7778vh - 153px));display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--navy)}
+.control-group{display:flex;align-items:center;gap:8px}
+.ctrl{border:1px solid rgba(11,36,56,.15);background:#fff;color:var(--navy);border-radius:12px;padding:10px 16px;font:700 15px Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 3px 9px rgba(11,36,56,.04)}
+.ctrl:hover{background:var(--pale);border-color:rgba(47,107,59,.35)}.ctrl.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ctrl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.status{font:700 14px "IBM Plex Mono",Consolas,monospace;color:#536271;white-space:nowrap}
+.progress{width:160px;height:7px;border-radius:9px;background:#D9E2DD;overflow:hidden}.progress span{display:block;height:100%;width:8.33%;background:var(--green);transition:width .2s}
+.notes-panel{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);width:min(1120px,92vw);max-height:34vh;overflow:auto;background:#091A35;color:#fff;border:1px solid rgba(212,154,40,.65);border-radius:18px;padding:20px 24px;box-shadow:0 20px 60px rgba(0,0,0,.25);z-index:50;display:none}
+.notes-panel.open{display:block}.notes-head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#F0D38F;font:700 13px "IBM Plex Mono",monospace;letter-spacing:.12em;margin-bottom:12px}.notes-body{font:500 17px/1.55 Inter,Arial,sans-serif;white-space:pre-wrap;color:#E5EDF2}
+.help{font:600 13px Inter,Arial,sans-serif;color:#667789;white-space:nowrap}
+
+@media(max-width:760px){.app{padding:4px;gap:6px}.stage-wrap{width:calc(100vw - 8px)}.controls{width:calc(100vw - 8px)}.ctrl{padding:8px 10px;font-size:12px}.help{display:block;font-size:10px;max-width:150px;line-height:1.2;white-space:normal}.status{font-size:11px}.progress{width:70px}}
+</style>
+
+<style id="shc-v2-clean-layout">
+/* SHC v2: Clean lower-right video safe zone (410x265) + consistent branding ONLY.
+   All slide content, wording, colours and artwork remain identical to v1. */
+html body .stage .webcam-safe {
+  top: auto !important;
+  bottom: 18px !important;
+  right: 18px !important;
+  width: 410px !important;
+  height: 265px !important;
+  pointer-events: none !important;
+  background: transparent !important;
+  z-index: 30 !important;
+}
+html body .stage .slide:not(.cover) .content {
+  left: 80px !important;
+  right: 452px !important;
+  max-width: 1388px !important;
+  width: auto !important;
+  bottom: 100px !important;
+}
+html body .stage .slide.cover .three-steps,
+html body .stage .slide.cover .hero-foot,
+html body .stage .slide.cover .hero-sub {
+  max-width: 1388px !important;
+}
+html body .stage .slide .footer,
+html body .stage .footer,
+html body .stage .slide .cover-bottom {
+  left: 80px !important;
+  right: 452px !important;
+  bottom: 30px !important;
+  width: auto !important;
+}
+</style>
+
+<style id="shc-v2-friendly-accents">
+.shc-corner-mark {
+  position: absolute !important;
+  top: 46px !important;
+  right: 64px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 6px 14px 6px 8px !important;
+  background: rgba(234, 242, 230, 0.72) !important;
+  border-radius: 999px !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+  box-shadow: 0 4px 14px rgba(11, 36, 56, 0.05) !important;
+}
+.shc-corner-mark img {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  object-fit: contain !important;
+  background: #fff !important;
+  padding: 2px !important;
+}
+.shc-corner-mark svg {
+  width: 20px !important;
+  height: 20px !important;
+  flex-shrink: 0 !important;
+}
+html body .stage .slide:not(.cover) .simple-card,
+html body .stage .slide:not(.cover) .card {
+  border-color: rgba(47, 107, 59, 0.14) !important;
+  box-shadow: 0 6px 20px rgba(11, 36, 56, 0.05) !important;
+}
+</style>
+
+<style id="l0-content-layout">
+.l0-list{position:absolute;left:78px;top:430px;right:452px;max-width:1388px;display:flex;flex-direction:column;gap:22px;z-index:2}
+.l0-item{background:#fff;border-left:8px solid var(--green);border-radius:18px;padding:24px 32px;box-shadow:0 10px 28px rgba(11,36,56,.07)}
+.dark .l0-item{background:rgba(255,255,255,.08);border-left-color:var(--gold)}
+.l0-item h3{margin:0 0 8px;font:800 32px/1.15 Manrope,Arial,sans-serif;color:var(--navy)}
+.dark .l0-item h3{color:#fff}
+.l0-item p{margin:0;font:500 24px/1.35 Inter,Arial,sans-serif;color:var(--slate)}
+.dark .l0-item p{color:#CBD5E1}
+.l0-grid-2{position:absolute;left:78px;top:430px;right:452px;max-width:1388px;display:grid;grid-template-columns:repeat(2,1fr);gap:28px;z-index:2}
+.l0-grid-3{position:absolute;left:78px;top:430px;right:452px;max-width:1388px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;z-index:2}
+.l0-card{background:#fff;border:2px solid rgba(11,36,56,.08);border-top:8px solid var(--green);border-radius:20px;padding:30px 28px;box-shadow:0 12px 30px rgba(11,36,56,.08)}
+.dark .l0-card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);border-top-color:var(--gold)}
+.l0-card .tag{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--pale);color:var(--green);font:700 18px "IBM Plex Mono",Consolas,monospace;margin-bottom:14px}
+.dark .l0-card .tag{background:rgba(212,154,40,.22);color:#FDE68A}
+.l0-card h3{margin:0 0 12px;font:800 32px/1.15 Manrope,Arial,sans-serif;color:var(--navy)}
+.dark .l0-card h3{color:#fff}
+.l0-card p{margin:0;font:500 24px/1.4 Inter,Arial,sans-serif;color:var(--slate)}
+.dark .l0-card p{color:#CBD5E1}
+.l0-insight{position:absolute;left:78px;bottom:100px;right:452px;max-width:1388px;background:var(--navy);color:#fff;border-left:8px solid var(--gold);border-radius:14px;padding:20px 28px;font:700 25px/1.3 Inter,Arial,sans-serif;z-index:2}
+.dark .l0-insight{background:rgba(255,255,255,.10);border-left-color:var(--gold)}
+.l0-footer{position:absolute;left:78px;bottom:36px;right:452px;max-width:1388px;display:flex;justify-content:space-between;align-items:center;font:700 19px "IBM Plex Mono",Consolas,monospace;letter-spacing:.06em;color:var(--slate);z-index:2}
+.dark .l0-footer{color:#94A3B8}
+.cover-chip{display:inline-block;margin-top:26px;padding:12px 24px;border-radius:999px;background:var(--green);color:#fff;font:700 22px "IBM Plex Mono",Consolas,monospace;letter-spacing:.08em}
+.dark .cover-chip{background:var(--gold);color:var(--navy)}
 </style>
 </head>
 <body>
-<div class="hud">
-  <a href="index.html">&#8592; Hub</a>
-  <button id="prevBtn" type="button">&#8592;</button>
-  <button id="nextBtn" type="button">&#8594;</button>
-</div>
-<main class="deck">
+<div class="app">
+  <div class="stage-wrap" id="stageWrap">
+    <main class="stage" id="stage" aria-label="Smart Health Club recording presentation">
+      <div class="webcam-safe" aria-hidden="true"></div>
+      <!-- SLIDES -->
 
-  <section class="slide cover dark active" data-index="1">
-    <div class="brand-row">
-      <div class="logo-box"><img src="shc-logo.jpg" alt="SHC" /></div>
-      <span class="deck-pill">L0 · V05 &middot; 12–15 mins</span>
-    </div>
-    <div class="cover-body">
-      <div class="kicker">Smart Health Club &middot; Level 0 (₹499 Basic Course)</div>
-      <h1>Movement, Sleep &amp; Body Clock</h1>
-      <p class="subtitle">Daily Energy Habits for Busy Schedules</p>
-      <div class="cover-meta">Coach Tushar Raut &middot; Slide 1 / 5</div>
-    </div>
-    <div class="webcam-safe" aria-hidden="true"></div>
-  </section>
-  <section class="slide" data-index="2">
-    <div class="brand-row">
-      <div class="logo-box"><img src="shc-logo.jpg" alt="SHC" /></div>
-      <span class="deck-pill">L0 · V05 &middot; Movement, Sleep &amp; Body Clock</span>
-    </div>
-    <div class="content">
-      <div class="kicker">Break the Sitting Cycle</div>
-      <h2>Why Desk Work Drains Your Energy</h2>
-      <div class="list-stack"><div class="item reveal"><h3>Sitting Is Silent Stress</h3><p>Long hours seated slow blood flow, stiffen joints, and spike afternoon fatigue.</p></div><div class="item reveal"><h3>Micro-Breaks Work</h3><p>2 minutes of standing or stretching every 60 minutes resets focus.</p></div><div class="item reveal"><h3>Walk After Meals</h3><p>A 10-minute post-meal walk flattens blood sugar spikes naturally.</p></div></div>
-      <div class="bottom-insight reveal">Movement doesn&#x27;t require a gym membership — just consistency.</div>
-    </div>
-    <div class="footer">Smart Health Club &middot; Level 0 (₹499 Basic Course) &nbsp;|&nbsp; Slide 2 / 5</div>
-    <div class="webcam-safe" aria-hidden="true"></div>
-  </section>
-  <section class="slide" data-index="3">
-    <div class="brand-row">
-      <div class="logo-box"><img src="shc-logo.jpg" alt="SHC" /></div>
-      <span class="deck-pill">L0 · V05 &middot; Movement, Sleep &amp; Body Clock</span>
-    </div>
-    <div class="content">
-      <div class="kicker">Minimum Effective Dose</div>
-      <h2>Your Weekly Movement Menu</h2>
-      <div class="cards-3"><div class="card reveal"><h3>Daily Walks</h3><p>Aim for 7,000–8,000 steps or two 15-minute brisk walks.</p></div><div class="card reveal"><h3>Strength 2–3×/Wk</h3><p>Bodyweight squats, push-ups, or resistance bands protect muscle.</p></div><div class="card reveal"><h3>Mobility 5 Mins</h3><p>Neck, shoulder, and hip stretches to undo desk stiffness.</p></div></div>
-      <div class="bottom-insight reveal">A 20-minute routine you actually do beats a 90-minute plan you skip.</div>
-    </div>
-    <div class="footer">Smart Health Club &middot; Level 0 (₹499 Basic Course) &nbsp;|&nbsp; Slide 3 / 5</div>
-    <div class="webcam-safe" aria-hidden="true"></div>
-  </section>
-  <section class="slide" data-index="4">
-    <div class="brand-row">
-      <div class="logo-box"><img src="shc-logo.jpg" alt="SHC" /></div>
-      <span class="deck-pill">L0 · V05 &middot; Movement, Sleep &amp; Body Clock</span>
-    </div>
-    <div class="content">
-      <div class="kicker">Sleep &amp; Circadian Rhythm</div>
-      <h2>Work With Your Body Clock</h2>
-      <div class="list-stack"><div class="item reveal"><h3>Morning Sunlight</h3><p>10 minutes of natural daylight sets your energy and nighttime melatonin.</p></div><div class="item reveal"><h3>Caffeine Cutoff</h3><p>Skip coffee/strong tea after 2–3 PM for deeper sleep cycles.</p></div><div class="item reveal"><h3>Wind-Down Window</h3><p>Dim lights and park screens 30–45 minutes before bed.</p></div></div>
-      <div class="bottom-insight reveal">Great mornings actually start the night before.</div>
-    </div>
-    <div class="footer">Smart Health Club &middot; Level 0 (₹499 Basic Course) &nbsp;|&nbsp; Slide 4 / 5</div>
-    <div class="webcam-safe" aria-hidden="true"></div>
-  </section>
-  <section class="slide" data-index="5">
-    <div class="brand-row">
-      <div class="logo-box"><img src="shc-logo.jpg" alt="SHC" /></div>
-      <span class="deck-pill">L0 · V05 &middot; Movement, Sleep &amp; Body Clock</span>
-    </div>
-    <div class="content">
-      <div class="kicker">Action Step</div>
-      <h2>Lock In 1 Movement + 1 Sleep Habit</h2>
-      <div class="list-stack"><div class="item reveal"><h3>Post-Dinner Walk</h3><p>10 minutes around your home or lane tonight.</p></div><div class="item reveal"><h3>Fixed Sleep Time</h3><p>Pick a realistic bedtime and protect it like a meeting.</p></div><div class="item reveal"><h3>Track Tomorrow</h3><p>Notice how much sharper your morning energy feels.</p></div></div>
-      <div class="bottom-insight reveal">One last video left: let&#x27;s tie everything into your next 30–90 days!</div>
-    </div>
-    <div class="footer">Smart Health Club &middot; Level 0 (₹499 Basic Course) &nbsp;|&nbsp; Slide 5 / 5</div>
-    <div class="webcam-safe" aria-hidden="true"></div>
-  </section>
-</main>
+      <section class="slide cover dark active" data-index="0">
+        <div class="brand-row"><div class="logo-box"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div class="brand-meta"><span class="brand-name">SMART HEALTH CLUB</span><span class="brand-sub">THINK SMART. LIVE HEALTHY.</span></div></div>
+        <div class="lesson-tag">L0 · VIDEO 05 &middot; ₹499 BASIC COURSE</div>
+        <h1 class="slide-title">Movement, Sleep &amp; Body Clock</h1>
+        <p class="slide-subtitle">Daily energy habits designed for busy work and family schedules.</p>
+        <div style="position:absolute;left:82px;top:490px;z-index:2;"><span class="cover-chip">12–15 MINS &middot; COACH TUSHAR RAUT</span></div>
+        <div class="l0-footer"><span>SMART HEALTH CLUB &middot; LEVEL 0</span><span>1 / 5</span></div>
+      </section>
+
+      <section class="slide dark" data-index="1">
+        <div class="brand-row"><div class="logo-box"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div class="brand-meta"><span class="brand-name">SMART HEALTH CLUB</span><span class="brand-sub">THINK SMART. LIVE HEALTHY.</span></div></div>
+        <div class="lesson-tag">BREAK THE SITTING CYCLE</div>
+        <h2 class="slide-title" style="font-size:60px;">Why Desk Work Drains Your Energy</h2>
+        <p class="slide-subtitle" style="top:346px;font-size:28px;">Sitting too long slows recovery and drains focus.</p>
+        <div class="l0-list"><div class="l0-item reveal"><h3>Sitting Is Silent Stress</h3><p>Long hours seated slow blood flow, stiffen joints, and spike afternoon fatigue.</p></div><div class="l0-item reveal"><h3>Micro-Breaks Work</h3><p>2 minutes of standing or stretching every 60 minutes resets focus.</p></div><div class="l0-item reveal"><h3>Walk After Meals</h3><p>A 10-minute post-meal walk flattens blood sugar spikes naturally.</p></div></div>
+        <div class="l0-insight reveal">Movement doesn&#x27;t require a gym membership — just consistency.</div>
+        <div class="l0-footer"><span>SMART HEALTH CLUB &middot; L0 · VIDEO 05</span><span>2 / 5</span></div>
+      </section>
+
+      <section class="slide dark" data-index="2">
+        <div class="brand-row"><div class="logo-box"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div class="brand-meta"><span class="brand-name">SMART HEALTH CLUB</span><span class="brand-sub">THINK SMART. LIVE HEALTHY.</span></div></div>
+        <div class="lesson-tag">MINIMUM EFFECTIVE DOSE</div>
+        <h2 class="slide-title" style="font-size:60px;">Your Weekly Movement Menu</h2>
+        <p class="slide-subtitle" style="top:346px;font-size:28px;">Simple, sustainable targets anyone can maintain.</p>
+        <div class="l0-grid-3"><div class="l0-card reveal"><span class="tag">DAILY</span><h3>Daily Walks</h3><p>Aim for 7,000–8,000 steps or two 15-minute brisk walks.</p></div><div class="l0-card reveal"><span class="tag">2–3× / WK</span><h3>Strength</h3><p>Bodyweight squats, push-ups, or resistance bands protect muscle.</p></div><div class="l0-card reveal"><span class="tag">5 MINS</span><h3>Mobility</h3><p>Neck, shoulder, and hip stretches to undo desk stiffness.</p></div></div>
+        <div class="l0-insight reveal">A 20-minute routine you actually do beats a 90-minute plan you skip.</div>
+        <div class="l0-footer"><span>SMART HEALTH CLUB &middot; L0 · VIDEO 05</span><span>3 / 5</span></div>
+      </section>
+
+      <section class="slide dark" data-index="3">
+        <div class="brand-row"><div class="logo-box"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div class="brand-meta"><span class="brand-name">SMART HEALTH CLUB</span><span class="brand-sub">THINK SMART. LIVE HEALTHY.</span></div></div>
+        <div class="lesson-tag">SLEEP &amp; CIRCADIAN RHYTHM</div>
+        <h2 class="slide-title" style="font-size:60px;">Work With Your Body Clock</h2>
+        <p class="slide-subtitle" style="top:346px;font-size:28px;">Align your light, food, and rest with nature.</p>
+        <div class="l0-list"><div class="l0-item reveal"><h3>Morning Sunlight</h3><p>10 minutes of natural daylight sets your energy and nighttime melatonin.</p></div><div class="l0-item reveal"><h3>Caffeine Cutoff</h3><p>Skip coffee/strong tea after 2–3 PM for deeper sleep cycles.</p></div><div class="l0-item reveal"><h3>Wind-Down Window</h3><p>Dim lights and park screens 30–45 minutes before bed.</p></div></div>
+        <div class="l0-insight reveal">Great mornings actually start the night before.</div>
+        <div class="l0-footer"><span>SMART HEALTH CLUB &middot; L0 · VIDEO 05</span><span>4 / 5</span></div>
+      </section>
+
+      <section class="slide dark" data-index="4">
+        <div class="brand-row"><div class="logo-box"><img alt="Smart Health Club logo" src="shc-logo.jpg"></div><div class="brand-meta"><span class="brand-name">SMART HEALTH CLUB</span><span class="brand-sub">THINK SMART. LIVE HEALTHY.</span></div></div>
+        <div class="lesson-tag">ACTION STEP</div>
+        <h2 class="slide-title" style="font-size:60px;">Lock In 1 Movement + 1 Sleep Habit</h2>
+        <p class="slide-subtitle" style="top:346px;font-size:28px;">Pick two small promises you can keep tonight.</p>
+        <div class="l0-list"><div class="l0-item reveal"><h3>Post-Dinner Walk</h3><p>10 minutes around your home or lane tonight.</p></div><div class="l0-item reveal"><h3>Fixed Sleep Time</h3><p>Pick a realistic bedtime and protect it like a meeting.</p></div><div class="l0-item reveal"><h3>Track Tomorrow</h3><p>Notice how much sharper your morning energy feels.</p></div></div>
+        <div class="l0-insight reveal">One last video left: let&#x27;s tie everything into your next 30–90 days!</div>
+        <div class="l0-footer"><span>SMART HEALTH CLUB &middot; L0 · VIDEO 05</span><span>5 / 5</span></div>
+      </section>
+
+    </main>
+  </div>
+  <div class="controls" aria-label="Presentation controls">
+    <div class="control-group"><span class="status" id="status">Slide 1 / 5 · Cover</span><div class="progress"><span id="progressBar"></span></div></div>
+    <div class="control-group"><span class="help">SWIPE ← next reveal · SWIPE → back · SPACE / → next · ← back · R replay · F fullscreen</span><button class="ctrl" id="fullBtn" type="button">Fullscreen</button></div>
+  </div>
+</div>
 <script>
-  const slides = Array.from(document.querySelectorAll('.slide'));
-  let cur = 0;
-  function getReveals(s) { return Array.from(s.querySelectorAll('.reveal')); }
-  function showSlide(i) {
-    slides[cur].classList.remove('active');
-    cur = Math.max(0, Math.min(slides.length - 1, i));
-    slides[cur].classList.add('active');
-    getReveals(slides[cur]).forEach(el => el.classList.remove('shown'));
+const slides = Array.from(document.querySelectorAll('.slide'));
+let current = 0;
+let build = 0;
+const stageWrap = document.getElementById('stageWrap');
+const stage = document.getElementById('stage');
+const status = document.getElementById('status');
+const progressBar = document.getElementById('progressBar');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function updateScale(){
+  const rect = stageWrap.getBoundingClientRect();
+  const scale = rect.width / 1920;
+  stage.style.transform = `scale(${scale})`;
+}
+window.addEventListener('resize', updateScale); updateScale();
+
+function revealsFor(index){
+  return Array.from(slides[index].querySelectorAll('.reveal')).filter(el => !slides[index].classList.contains('cover') || !el.classList.contains('shown'));
+}
+function visibleCount(index){
+  return Array.from(slides[index].querySelectorAll('.reveal')).filter(el => el.classList.contains('shown')).length;
+}
+function totalCount(index){ return slides[index].querySelectorAll('.reveal').length; }
+function setSlide(index, allVisible=false){
+  current = Math.max(0, Math.min(slides.length-1, index));
+  slides.forEach((s,i)=>s.classList.toggle('active', i===current));
+  const els = Array.from(slides[current].querySelectorAll('.reveal'));
+  els.forEach(el=>el.classList.toggle('shown', allVisible));
+  build = allVisible ? totalCount(current) : 0;
+  renderState();
+}
+function renderState(){
+  const total = totalCount(current);
+  const shown = visibleCount(current);
+  build = shown;
+  const slideLabel = slides[current].querySelector('.lesson-tag')?.textContent || slides[current].dataset.label || 'ORIENTATION';
+  status.textContent = `Slide ${current+1} / ${slides.length} · ${shown}/${total} reveals`;
+  progressBar.style.width = `${((current + (total ? shown/total : 1))/slides.length)*100}%`;
+}
+function next(){
+  const s = slides[current];
+  const hidden = Array.from(s.querySelectorAll('.reveal')).find(el=>!el.classList.contains('shown'));
+  if(hidden){ hidden.classList.add('shown'); renderState(); }
+  else if(current < slides.length-1){ setSlide(current+1,false); }
+}
+function previous(){
+  const s = slides[current];
+  const visible = Array.from(s.querySelectorAll('.reveal')).filter(el=>el.classList.contains('shown'));
+  if(visible.length){ visible[visible.length-1].classList.remove('shown'); renderState(); }
+  else if(current>0){ setSlide(current-1,true); }
+}
+function replay(){
+  slides[current].querySelectorAll('.reveal').forEach(el=>el.classList.remove('shown'));
+  renderState();
+}
+async function toggleFull(){
+  try{
+    if(!document.fullscreenElement) await document.documentElement.requestFullscreen();
+    else await document.exitFullscreen();
+  }catch(e){ status.textContent='Fullscreen not available in this browser'; }
+}
+
+
+document.getElementById('fullBtn').addEventListener('click', toggleFull);
+
+// Touch navigation: swipe left to move forward; swipe right to go back.
+// The gesture is attached to the slide canvas, so no on-screen arrows are needed.
+let swipeStartX = 0;
+let swipeStartY = 0;
+let swipeStartAt = 0;
+let swipeTracking = false;
+
+stageWrap.addEventListener('touchstart', (event) => {
+  if (!event.touches || event.touches.length !== 1) return;
+  const touch = event.touches[0];
+  swipeStartX = touch.clientX;
+  swipeStartY = touch.clientY;
+  swipeStartAt = Date.now();
+  swipeTracking = true;
+}, { passive: true });
+
+stageWrap.addEventListener('touchend', (event) => {
+  if (!swipeTracking || !event.changedTouches || event.changedTouches.length !== 1) {
+    swipeTracking = false;
+    return;
   }
-  function nextStep() {
-    const pending = getReveals(slides[cur]).find(el => !el.classList.contains('shown'));
-    if (pending) { pending.classList.add('shown'); return; }
-    if (cur < slides.length - 1) showSlide(cur + 1);
-  }
-  function prevStep() {
-    const shown = getReveals(slides[cur]).filter(el => el.classList.contains('shown'));
-    if (shown.length) { shown[shown.length - 1].classList.remove('shown'); return; }
-    if (cur > 0) {
-      showSlide(cur - 1);
-      getReveals(slides[cur]).forEach(el => el.classList.add('shown'));
-    }
-  }
-  document.getElementById('nextBtn').addEventListener('click', nextStep);
-  document.getElementById('prevBtn').addEventListener('click', prevStep);
-  document.addEventListener('keydown', e => {
-    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); nextStep(); }
-    if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prevStep(); }
-  });
+  const touch = event.changedTouches[0];
+  const dx = touch.clientX - swipeStartX;
+  const dy = touch.clientY - swipeStartY;
+  const elapsed = Date.now() - swipeStartAt;
+  swipeTracking = false;
+
+  // Ignore taps, vertical gestures and very slow drags.
+  if (Math.abs(dx) < 48 || Math.abs(dy) > 90 || elapsed > 1200) return;
+  if (dx < 0) next();
+  else previous();
+}, { passive: true });
+
+stageWrap.addEventListener('touchcancel', () => {
+  swipeTracking = false;
+}, { passive: true });
+
+window.addEventListener('keydown', (e)=>{
+  if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if(e.key==='ArrowRight' || e.key===' '){ e.preventDefault(); next(); }
+  else if(e.key==='ArrowLeft'){ e.preventDefault(); previous(); }
+  else if(e.key.toLowerCase()==='r'){ replay(); }
+  else if(e.key.toLowerCase()==='f'){ toggleFull(); }
+  else if(e.key==='Home'){ e.preventDefault(); setSlide(0,false); }
+  else if(e.key==='End'){ e.preventDefault(); setSlide(slides.length-1,true); }
+});
+setSlide(0,false);
 </script>
 </body>
 </html>
