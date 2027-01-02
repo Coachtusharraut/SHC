@@ -266,6 +266,42 @@ html, body { background: #F6F8F5 !important; margin: 0 !important; padding: 0 !i
   bottom: 92px !important;
 }
 
+
+/* === Fix Gold & Diamond artwork overlap cleanly === */
+.gold-art {
+  position: absolute !important;
+  left: auto !important;
+  right: 78px !important;
+  top: 64px !important;
+  width: 170px !important;
+  z-index: 3 !important;
+}
+.gold-art svg { width: 100% !important; height: 140px !important; }
+.gold-art .art-caption, .gold-art .art-subcaption { display: none !important; }
+.gold .content {
+  left: 76px !important;
+  right: 76px !important;
+  top: 400px !important;
+  bottom: 92px !important;
+}
+.diamond-art {
+  position: absolute !important;
+  left: 76px !important;
+  top: 410px !important;
+  width: 280px !important;
+  z-index: 2 !important;
+}
+.diamond .content {
+  left: 388px !important;
+  right: 76px !important;
+  top: 400px !important;
+  bottom: 92px !important;
+}
+.diamond .six-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+
 </style>
 <style id="shc-v2-clean-layout">
 /* SHC v2: Clean lower-right video safe zone (410x265) + consistent branding ONLY.
@@ -329,37 +365,114 @@ html body .stage .slide .cover-bottom {
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">THE NEXT 90 DAYS</div><h1 class="slide-title">Awareness → Detox → Habit Building.</h1><p class="slide-subtitle">3 days Awareness · 5 days Detox · Days 9–90 Habit Building (Starter → Builder → Superstar).</p>
 <div class="content">
-<div class="ninety-rings reveal" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:100%;align-items:center;justify-items:center;margin-top:8px;">
-  <div style="background:#fff;border:1px solid rgba(11,36,56,.12);border-radius:22px;padding:24px 20px;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;">
-    <svg viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="DAYS 1–30 Starter" xmlns="http://www.w3.org/2000/svg"><circle cx="130" cy="130" r="96" fill="none" stroke="rgba(11,36,56,0.08)" stroke-width="2"/><circle cx="130.0" cy="34.0" r="6.8" fill="#D49A28"/><circle cx="150.0" cy="36.1" r="6.8" fill="#D49A28"/><circle cx="169.0" cy="42.3" r="6.8" fill="#D49A28"/><circle cx="186.4" cy="52.3" r="6.8" fill="#2D74A8"/><circle cx="201.3" cy="65.8" r="6.8" fill="#2D74A8"/><circle cx="213.1" cy="82.0" r="6.8" fill="#2D74A8"/><circle cx="221.3" cy="100.3" r="6.8" fill="#2D74A8"/><circle cx="225.5" cy="120.0" r="6.8" fill="#2D74A8"/><circle cx="225.5" cy="140.0" r="6.8" fill="#2F6B3B"/><circle cx="221.3" cy="159.7" r="6.8" fill="#2F6B3B"/><circle cx="213.1" cy="178.0" r="6.8" fill="#2F6B3B"/><circle cx="201.3" cy="194.2" r="6.8" fill="#2F6B3B"/><circle cx="186.4" cy="207.7" r="6.8" fill="#2F6B3B"/><circle cx="169.0" cy="217.7" r="6.8" fill="#2F6B3B"/><circle cx="150.0" cy="223.9" r="6.8" fill="#2F6B3B"/><circle cx="130.0" cy="226.0" r="6.8" fill="#2F6B3B"/><circle cx="110.0" cy="223.9" r="6.8" fill="#2F6B3B"/><circle cx="91.0" cy="217.7" r="6.8" fill="#2F6B3B"/><circle cx="73.6" cy="207.7" r="6.8" fill="#2F6B3B"/><circle cx="58.7" cy="194.2" r="6.8" fill="#2F6B3B"/><circle cx="46.9" cy="178.0" r="6.8" fill="#2F6B3B"/><circle cx="38.7" cy="159.7" r="6.8" fill="#2F6B3B"/><circle cx="34.5" cy="140.0" r="6.8" fill="#2F6B3B"/><circle cx="34.5" cy="120.0" r="6.8" fill="#2F6B3B"/><circle cx="38.7" cy="100.3" r="6.8" fill="#2F6B3B"/><circle cx="46.9" cy="82.0" r="6.8" fill="#2F6B3B"/><circle cx="58.7" cy="65.8" r="6.8" fill="#2F6B3B"/><circle cx="73.6" cy="52.3" r="6.8" fill="#2F6B3B"/><circle cx="91.0" cy="42.3" r="6.8" fill="#2F6B3B"/><circle cx="110.0" cy="36.1" r="6.8" fill="#2F6B3B"/><text x="130" y="108" text-anchor="middle" font-family="IBM Plex Mono,Consolas,monospace" font-size="14" font-weight="700" fill="#526273" letter-spacing="1.5">DAYS 1–30</text><text x="130" y="142" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="30" font-weight="900" fill="#0B2438">Starter</text><text x="130" y="168" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="500" fill="#526273">Month 1</text></svg>
-    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;font-size:15px;font-weight:500;color:#17212B;">
-      <span style="display:inline-flex;align-items:center;gap:5px;"><i style="width:10px;height:10px;border-radius:50%;background:#D49A28;display:inline-block;"></i>3d Awareness</span>
-      <span style="display:inline-flex;align-items:center;gap:5px;"><i style="width:10px;height:10px;border-radius:50%;background:#2D74A8;display:inline-block;"></i>5d Detox</span>
-      <span style="display:inline-flex;align-items:center;gap:5px;"><i style="width:10px;height:10px;border-radius:50%;background:#2F6B3B;display:inline-block;"></i>22d Starter</span>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%;align-items:stretch;">
+  <div style="background:#fff;border:1px solid rgba(11,36,56,.12);border-radius:22px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+    
+<svg viewBox="0 0 260 260" width="248" height="248" role="img" aria-label="Days 1 to 30 Starter ring" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="130" cy="130" r="96" fill="none" stroke="rgba(11,36,56,0.09)" stroke-width="2"/>
+  <g class="reveal"><circle cx="130.0" cy="34.0" r="7" fill="#D49A28"/><circle cx="150.0" cy="36.1" r="7" fill="#D49A28"/><circle cx="169.0" cy="42.3" r="7" fill="#D49A28"/></g>
+  <g class="reveal"><circle cx="186.4" cy="52.3" r="7" fill="#2D74A8"/><circle cx="201.3" cy="65.8" r="7" fill="#2D74A8"/><circle cx="213.1" cy="82.0" r="7" fill="#2D74A8"/><circle cx="221.3" cy="100.3" r="7" fill="#2D74A8"/><circle cx="225.5" cy="120.0" r="7" fill="#2D74A8"/></g>
+  <g class="reveal"><circle cx="225.5" cy="140.0" r="7" fill="#2F6B3B"/><circle cx="221.3" cy="159.7" r="7" fill="#2F6B3B"/><circle cx="213.1" cy="178.0" r="7" fill="#2F6B3B"/><circle cx="201.3" cy="194.2" r="7" fill="#2F6B3B"/><circle cx="186.4" cy="207.7" r="7" fill="#2F6B3B"/><circle cx="169.0" cy="217.7" r="7" fill="#2F6B3B"/><circle cx="150.0" cy="223.9" r="7" fill="#2F6B3B"/><circle cx="130.0" cy="226.0" r="7" fill="#2F6B3B"/><circle cx="110.0" cy="223.9" r="7" fill="#2F6B3B"/><circle cx="91.0" cy="217.7" r="7" fill="#2F6B3B"/><circle cx="73.6" cy="207.7" r="7" fill="#2F6B3B"/><circle cx="58.7" cy="194.2" r="7" fill="#2F6B3B"/><circle cx="46.9" cy="178.0" r="7" fill="#2F6B3B"/><circle cx="38.7" cy="159.7" r="7" fill="#2F6B3B"/><circle cx="34.5" cy="140.0" r="7" fill="#2F6B3B"/><circle cx="34.5" cy="120.0" r="7" fill="#2F6B3B"/><circle cx="38.7" cy="100.3" r="7" fill="#2F6B3B"/><circle cx="46.9" cy="82.0" r="7" fill="#2F6B3B"/><circle cx="58.7" cy="65.8" r="7" fill="#2F6B3B"/><circle cx="73.6" cy="52.3" r="7" fill="#2F6B3B"/><circle cx="91.0" cy="42.3" r="7" fill="#2F6B3B"/><circle cx="110.0" cy="36.1" r="7" fill="#2F6B3B"/></g>
+  <text x="130" y="108" text-anchor="middle" font-family="IBM Plex Mono,Consolas,monospace" font-size="14" font-weight="700" fill="#526273" letter-spacing="1.5">DAYS 1–30</text>
+  <text x="130" y="142" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="30" font-weight="900" fill="#0B2438">Starter</text>
+  <text x="130" y="168" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="500" fill="#526273">Month 1</text>
+</svg>
+    <div style="display:flex;flex-direction:column;gap:5px;font-size:15px;font-weight:500;color:#17212B;width:100%;padding:0 12px;">
+      <span style="display:flex;align-items:center;gap:7px;"><i style="width:10px;height:10px;border-radius:50%;background:#D49A28;display:inline-block;"></i><b>Days 1–3:</b> Decode · Design · Deploy</span>
+      <span style="display:flex;align-items:center;gap:7px;"><i style="width:10px;height:10px;border-radius:50%;background:#2D74A8;display:inline-block;"></i><b>Days 4–8:</b> 5-Day Detox</span>
+      <span style="display:flex;align-items:center;gap:7px;"><i style="width:10px;height:10px;border-radius:50%;background:#2F6B3B;display:inline-block;"></i><b>Days 9–30:</b> Starter Habit Building</span>
     </div>
   </div>
-  <div style="background:#fff;border:1px solid rgba(11,36,56,.12);border-radius:22px;padding:24px 20px;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;">
-    <svg viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="DAYS 31–60 Builder" xmlns="http://www.w3.org/2000/svg"><circle cx="130" cy="130" r="96" fill="none" stroke="rgba(11,36,56,0.08)" stroke-width="2"/><circle cx="130.0" cy="34.0" r="6.8" fill="#D49A28"/><circle cx="150.0" cy="36.1" r="6.8" fill="#D49A28"/><circle cx="169.0" cy="42.3" r="6.8" fill="#D49A28"/><circle cx="186.4" cy="52.3" r="6.8" fill="#D49A28"/><circle cx="201.3" cy="65.8" r="6.8" fill="#D49A28"/><circle cx="213.1" cy="82.0" r="6.8" fill="#D49A28"/><circle cx="221.3" cy="100.3" r="6.8" fill="#D49A28"/><circle cx="225.5" cy="120.0" r="6.8" fill="#D49A28"/><circle cx="225.5" cy="140.0" r="6.8" fill="#D49A28"/><circle cx="221.3" cy="159.7" r="6.8" fill="#D49A28"/><circle cx="213.1" cy="178.0" r="6.8" fill="#D49A28"/><circle cx="201.3" cy="194.2" r="6.8" fill="#D49A28"/><circle cx="186.4" cy="207.7" r="6.8" fill="#D49A28"/><circle cx="169.0" cy="217.7" r="6.8" fill="#D49A28"/><circle cx="150.0" cy="223.9" r="6.8" fill="#D49A28"/><circle cx="130.0" cy="226.0" r="6.8" fill="#D49A28"/><circle cx="110.0" cy="223.9" r="6.8" fill="#D49A28"/><circle cx="91.0" cy="217.7" r="6.8" fill="#D49A28"/><circle cx="73.6" cy="207.7" r="6.8" fill="#D49A28"/><circle cx="58.7" cy="194.2" r="6.8" fill="#D49A28"/><circle cx="46.9" cy="178.0" r="6.8" fill="#D49A28"/><circle cx="38.7" cy="159.7" r="6.8" fill="#D49A28"/><circle cx="34.5" cy="140.0" r="6.8" fill="#D49A28"/><circle cx="34.5" cy="120.0" r="6.8" fill="#D49A28"/><circle cx="38.7" cy="100.3" r="6.8" fill="#D49A28"/><circle cx="46.9" cy="82.0" r="6.8" fill="#D49A28"/><circle cx="58.7" cy="65.8" r="6.8" fill="#D49A28"/><circle cx="73.6" cy="52.3" r="6.8" fill="#D49A28"/><circle cx="91.0" cy="42.3" r="6.8" fill="#D49A28"/><circle cx="110.0" cy="36.1" r="6.8" fill="#D49A28"/><text x="130" y="108" text-anchor="middle" font-family="IBM Plex Mono,Consolas,monospace" font-size="14" font-weight="700" fill="#526273" letter-spacing="1.5">DAYS 31–60</text><text x="130" y="142" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="30" font-weight="900" fill="#966317">Builder</text><text x="130" y="168" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="500" fill="#526273">Month 2</text></svg>
-    <div style="font-size:15px;font-weight:500;color:#526273;text-align:center;">30 days · Repeat &amp; strengthen habits</div>
+  <div class="reveal" style="background:#fff;border:1px solid rgba(11,36,56,.12);border-radius:22px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+    
+<svg viewBox="0 0 260 260" width="248" height="248" role="img" aria-label="Days 31 to 60 Builder ring" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="130" cy="130" r="96" fill="none" stroke="rgba(11,36,56,0.09)" stroke-width="2"/>
+  <circle cx="130.0" cy="34.0" r="7" fill="#D49A28"/><circle cx="150.0" cy="36.1" r="7" fill="#D49A28"/><circle cx="169.0" cy="42.3" r="7" fill="#D49A28"/><circle cx="186.4" cy="52.3" r="7" fill="#D49A28"/><circle cx="201.3" cy="65.8" r="7" fill="#D49A28"/><circle cx="213.1" cy="82.0" r="7" fill="#D49A28"/><circle cx="221.3" cy="100.3" r="7" fill="#D49A28"/><circle cx="225.5" cy="120.0" r="7" fill="#D49A28"/><circle cx="225.5" cy="140.0" r="7" fill="#D49A28"/><circle cx="221.3" cy="159.7" r="7" fill="#D49A28"/><circle cx="213.1" cy="178.0" r="7" fill="#D49A28"/><circle cx="201.3" cy="194.2" r="7" fill="#D49A28"/><circle cx="186.4" cy="207.7" r="7" fill="#D49A28"/><circle cx="169.0" cy="217.7" r="7" fill="#D49A28"/><circle cx="150.0" cy="223.9" r="7" fill="#D49A28"/><circle cx="130.0" cy="226.0" r="7" fill="#D49A28"/><circle cx="110.0" cy="223.9" r="7" fill="#D49A28"/><circle cx="91.0" cy="217.7" r="7" fill="#D49A28"/><circle cx="73.6" cy="207.7" r="7" fill="#D49A28"/><circle cx="58.7" cy="194.2" r="7" fill="#D49A28"/><circle cx="46.9" cy="178.0" r="7" fill="#D49A28"/><circle cx="38.7" cy="159.7" r="7" fill="#D49A28"/><circle cx="34.5" cy="140.0" r="7" fill="#D49A28"/><circle cx="34.5" cy="120.0" r="7" fill="#D49A28"/><circle cx="38.7" cy="100.3" r="7" fill="#D49A28"/><circle cx="46.9" cy="82.0" r="7" fill="#D49A28"/><circle cx="58.7" cy="65.8" r="7" fill="#D49A28"/><circle cx="73.6" cy="52.3" r="7" fill="#D49A28"/><circle cx="91.0" cy="42.3" r="7" fill="#D49A28"/><circle cx="110.0" cy="36.1" r="7" fill="#D49A28"/>
+  <text x="130" y="108" text-anchor="middle" font-family="IBM Plex Mono,Consolas,monospace" font-size="14" font-weight="700" fill="#526273" letter-spacing="1.5">DAYS 31–60</text>
+  <text x="130" y="142" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="30" font-weight="900" fill="#966317">Builder</text>
+  <text x="130" y="168" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="500" fill="#526273">Month 2</text>
+</svg>
+    <div style="font-size:16px;font-weight:500;color:#526273;text-align:center;">30 days · Repeat &amp; strengthen daily habits</div>
   </div>
-  <div style="background:#fff;border:1px solid rgba(11,36,56,.12);border-radius:22px;padding:24px 20px;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;">
-    <svg viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="DAYS 61–90 Superstar" xmlns="http://www.w3.org/2000/svg"><circle cx="130" cy="130" r="96" fill="none" stroke="rgba(11,36,56,0.08)" stroke-width="2"/><circle cx="130.0" cy="34.0" r="6.8" fill="#0B2438"/><circle cx="150.0" cy="36.1" r="6.8" fill="#0B2438"/><circle cx="169.0" cy="42.3" r="6.8" fill="#0B2438"/><circle cx="186.4" cy="52.3" r="6.8" fill="#0B2438"/><circle cx="201.3" cy="65.8" r="6.8" fill="#0B2438"/><circle cx="213.1" cy="82.0" r="6.8" fill="#0B2438"/><circle cx="221.3" cy="100.3" r="6.8" fill="#0B2438"/><circle cx="225.5" cy="120.0" r="6.8" fill="#0B2438"/><circle cx="225.5" cy="140.0" r="6.8" fill="#0B2438"/><circle cx="221.3" cy="159.7" r="6.8" fill="#0B2438"/><circle cx="213.1" cy="178.0" r="6.8" fill="#0B2438"/><circle cx="201.3" cy="194.2" r="6.8" fill="#0B2438"/><circle cx="186.4" cy="207.7" r="6.8" fill="#0B2438"/><circle cx="169.0" cy="217.7" r="6.8" fill="#0B2438"/><circle cx="150.0" cy="223.9" r="6.8" fill="#0B2438"/><circle cx="130.0" cy="226.0" r="6.8" fill="#0B2438"/><circle cx="110.0" cy="223.9" r="6.8" fill="#0B2438"/><circle cx="91.0" cy="217.7" r="6.8" fill="#0B2438"/><circle cx="73.6" cy="207.7" r="6.8" fill="#0B2438"/><circle cx="58.7" cy="194.2" r="6.8" fill="#0B2438"/><circle cx="46.9" cy="178.0" r="6.8" fill="#0B2438"/><circle cx="38.7" cy="159.7" r="6.8" fill="#0B2438"/><circle cx="34.5" cy="140.0" r="6.8" fill="#0B2438"/><circle cx="34.5" cy="120.0" r="6.8" fill="#0B2438"/><circle cx="38.7" cy="100.3" r="6.8" fill="#0B2438"/><circle cx="46.9" cy="82.0" r="6.8" fill="#0B2438"/><circle cx="58.7" cy="65.8" r="6.8" fill="#0B2438"/><circle cx="73.6" cy="52.3" r="6.8" fill="#0B2438"/><circle cx="91.0" cy="42.3" r="6.8" fill="#0B2438"/><circle cx="110.0" cy="36.1" r="6.8" fill="#0B2438"/><text x="130" y="108" text-anchor="middle" font-family="IBM Plex Mono,Consolas,monospace" font-size="14" font-weight="700" fill="#526273" letter-spacing="1.5">DAYS 61–90</text><text x="130" y="142" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="30" font-weight="900" fill="#0B2438">Superstar</text><text x="130" y="168" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="500" fill="#526273">Month 3</text></svg>
-    <div style="font-size:15px;font-weight:500;color:#526273;text-align:center;">30 days · Lock in lifestyle mastery</div>
+  <div class="reveal" style="background:#fff;border:1px solid rgba(11,36,56,.12);border-radius:22px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+    
+<svg viewBox="0 0 260 260" width="248" height="248" role="img" aria-label="Days 61 to 90 Superstar ring" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="130" cy="130" r="96" fill="none" stroke="rgba(11,36,56,0.09)" stroke-width="2"/>
+  <circle cx="130.0" cy="34.0" r="7" fill="#0B2438"/><circle cx="150.0" cy="36.1" r="7" fill="#0B2438"/><circle cx="169.0" cy="42.3" r="7" fill="#0B2438"/><circle cx="186.4" cy="52.3" r="7" fill="#0B2438"/><circle cx="201.3" cy="65.8" r="7" fill="#0B2438"/><circle cx="213.1" cy="82.0" r="7" fill="#0B2438"/><circle cx="221.3" cy="100.3" r="7" fill="#0B2438"/><circle cx="225.5" cy="120.0" r="7" fill="#0B2438"/><circle cx="225.5" cy="140.0" r="7" fill="#0B2438"/><circle cx="221.3" cy="159.7" r="7" fill="#0B2438"/><circle cx="213.1" cy="178.0" r="7" fill="#0B2438"/><circle cx="201.3" cy="194.2" r="7" fill="#0B2438"/><circle cx="186.4" cy="207.7" r="7" fill="#0B2438"/><circle cx="169.0" cy="217.7" r="7" fill="#0B2438"/><circle cx="150.0" cy="223.9" r="7" fill="#0B2438"/><circle cx="130.0" cy="226.0" r="7" fill="#0B2438"/><circle cx="110.0" cy="223.9" r="7" fill="#0B2438"/><circle cx="91.0" cy="217.7" r="7" fill="#0B2438"/><circle cx="73.6" cy="207.7" r="7" fill="#0B2438"/><circle cx="58.7" cy="194.2" r="7" fill="#0B2438"/><circle cx="46.9" cy="178.0" r="7" fill="#0B2438"/><circle cx="38.7" cy="159.7" r="7" fill="#0B2438"/><circle cx="34.5" cy="140.0" r="7" fill="#0B2438"/><circle cx="34.5" cy="120.0" r="7" fill="#0B2438"/><circle cx="38.7" cy="100.3" r="7" fill="#0B2438"/><circle cx="46.9" cy="82.0" r="7" fill="#0B2438"/><circle cx="58.7" cy="65.8" r="7" fill="#0B2438"/><circle cx="73.6" cy="52.3" r="7" fill="#0B2438"/><circle cx="91.0" cy="42.3" r="7" fill="#0B2438"/><circle cx="110.0" cy="36.1" r="7" fill="#0B2438"/>
+  <text x="130" y="108" text-anchor="middle" font-family="IBM Plex Mono,Consolas,monospace" font-size="14" font-weight="700" fill="#526273" letter-spacing="1.5">DAYS 61–90</text>
+  <text x="130" y="142" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="30" font-weight="900" fill="#0B2438">Superstar</text>
+  <text x="130" y="168" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="500" fill="#526273">Month 3</text>
+</svg>
+    <div style="font-size:16px;font-weight:500;color:#526273;text-align:center;">30 days · Lock in lifestyle mastery</div>
   </div>
 </div>
 </div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>07</b> / 19</span></div>
 <div class="notes-data" hidden>Here is the simple 90-day structure. Days 1 to 30 are for starting with one or two habits. Days 31 to 60 are for building repeatability and making adjustments. Days 61 to 90 are for continuing the useful habits and reviewing progress. The phases are a guide, not a rigid rule. Your pace should fit your starting point and circumstances.</div></section><section class="slide phase" data-index="7" data-label="DAYS 1–30 · START">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">DAYS 1–30 · START</div><h1 class="slide-title">Month 1 · Starter (Days 9–30).</h1><p class="slide-subtitle">Days 1–3 Decode, Design, Deploy → Days 4–8 (5-Day Detox, in Gold) → Days 9–30 Starter Habit Building.</p>
-<div class="content"><div class="card-grid three-grid"><article class="panel reveal"><div class="panel-tag">01 · CHOOSE</div><h2>One meaningful goal</h2><p>Connect it to the starting point you identified on Day 1.</p></article><article class="panel reveal"><div class="panel-tag">02 · PRACTISE</div><h2>One or two habits</h2><p>Choose actions that fit an ordinary workday, not only an ideal day.</p></article><article class="panel reveal"><div class="panel-tag">03 · RECORD</div><h2>Notice what happens</h2><p>Use a simple tick, note or tracker to see what you actually practise.</p></article></div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>08</b> / 19</span></div>
+<div class="content">
+<div class="card-grid three-grid">
+  <article class="panel reveal">
+    <div class="panel-tag">DAYS 1–3 · COMPLETED</div>
+    <h2>Decode · Design · Deploy</h2>
+    <p>You already completed this awareness phase — your baseline, goals, and six pillars of health map are ready.</p>
+  </article>
+  <article class="panel reveal" style="border-top:6px solid #2D74A8;">
+    <div class="panel-tag" style="color:#2D74A8;">DAYS 4–8 · 5-DAY DETOX</div>
+    <h2>Clear Toxins First</h2>
+    <p>Without clearing toxins, habit building is far less effective. Our 5-Day Detox (inside Gold) resets your body for lasting results.</p>
+  </article>
+  <article class="panel reveal" style="border-top:6px solid #2F6B3B;">
+    <div class="panel-tag">DAYS 9–30 · STARTER</div>
+    <h2>Begin Habit Building</h2>
+    <p>Missions 1–4: Inception · The Golden Equation · The Quantum Code · The Swing Effect. Build momentum one habit at a time.</p>
+  </article>
+</div>
+</div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>08</b> / 19</span></div>
 <div class="notes-data" hidden>For the first 30 days, keep your plan small. Choose one meaningful goal and one or two habits that support it. Attach each habit to a realistic time, place or existing routine. Record what happens. The first month is about starting and learning from your real week, not proving that you can be perfect.</div></section><section class="slide phase" data-index="8" data-label="DAYS 31–60 · BUILD">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">DAYS 31–60 · BUILD</div><h1 class="slide-title">Month 2 · Builder (Days 31–60).</h1><p class="slide-subtitle">Repeat and strengthen your daily habits inside Gold Health Mastery.</p>
-<div class="content"><div class="card-grid three-grid"><article class="panel reveal"><div class="panel-tag">01 · OBSERVE</div><h2>Find the barrier</h2><p>Notice what interrupts your routine: time, travel, deadlines or surroundings.</p></article><article class="panel reveal"><div class="panel-tag">02 · ADJUST</div><h2>Make one useful change</h2><p>Change the timing, cue or size of the action so it is easier to repeat.</p></article><article class="panel reveal"><div class="panel-tag">03 · REPEAT</div><h2>Practise through busy days</h2><p>Use the adjusted routine in normal and demanding weeks.</p></article></div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>09</b> / 19</span></div>
+<div class="content">
+<div class="card-grid three-grid">
+  <article class="panel reveal">
+    <div class="panel-tag">MISSION 05 · CHECKPOINT</div>
+    <h2>The Hidden Dimension</h2>
+    <p>Review your progress and identify the single weakest area inside your personal health system.</p>
+  </article>
+  <article class="panel reveal">
+    <div class="panel-tag">MISSIONS 06–07</div>
+    <h2>Sleep &amp; Environment</h2>
+    <p><b>The Regeneration Matrix</b> unlocks deep recovery; <b>The Reality Shift</b> redesigns your surroundings.</p>
+  </article>
+  <article class="panel reveal">
+    <div class="panel-tag">MISSION 08 · MIND</div>
+    <h2>The Chaos Theory</h2>
+    <p>Recognise emotional triggers and make healthy decisions steady even on stressful workdays.</p>
+  </article>
+</div>
+</div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>09</b> / 19</span></div>
 <div class="notes-data" hidden>During days 31 to 60, look at what made your habits easy or difficult. Was it a deadline, travel, an unpredictable schedule or your surroundings? Choose one adjustment. You might change the cue, the timing or make the action smaller. Then practise that version. A useful system is one you can adapt when real life changes.</div></section><section class="slide phase" data-index="9" data-label="DAYS 61–90 · CONTINUE">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">DAYS 61–90 · CONTINUE</div><h1 class="slide-title">Month 3 · Superstar (Days 61–90).</h1><p class="slide-subtitle">Lock in your routine so healthy living becomes reliable and automatic.</p>
-<div class="content"><div class="card-grid three-grid"><article class="panel reveal"><div class="panel-tag">01 · REVIEW</div><h2>Look at your pattern</h2><p>What became easier? What still needs attention?</p></article><article class="panel reveal"><div class="panel-tag">02 · KEEP</div><h2>Retain useful habits</h2><p>Continue actions that fit your life and support your goal.</p></article><article class="panel reveal"><div class="panel-tag">03 · REFINE</div><h2>Choose the next milestone</h2><p>Use your evidence to decide what you want to improve next.</p></article></div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>10</b> / 19</span></div>
+<div class="content">
+<div class="card-grid three-grid">
+  <article class="panel reveal">
+    <div class="panel-tag">MISSION 09 · CHECKPOINT</div>
+    <h2>The Time Paradox</h2>
+    <p>Second progress review: spot gaps, course-correct, and rewrite the trajectory of your health.</p>
+  </article>
+  <article class="panel reveal">
+    <div class="panel-tag">MISSIONS 10–11</div>
+    <h2>Strength &amp; Alliance</h2>
+    <p><b>The Gamma Protocol</b> builds muscle &amp; pranayama; <b>The Alliance</b> brings family and community on board.</p>
+  </article>
+  <article class="panel reveal">
+    <div class="panel-tag">MISSION 12 · FINALE</div>
+    <h2>The Endgame</h2>
+    <p>Celebrate your 90-day transformation and lock in your independent personal health roadmap.</p>
+  </article>
+</div>
+</div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>10</b> / 19</span></div>
 <div class="notes-data" hidden>During days 61 to 90, review the pattern you have created. Which actions became easier? Which are genuinely useful? Keep those. If something is not working, do not assume you have failed. It may need a different cue, a smaller version or a different approach. At the end of the 90 days, use what you learned to choose your next milestone.</div></section><section class="slide review" data-index="10" data-label="YOUR WEEKLY REVIEW">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">YOUR WEEKLY REVIEW</div><h1 class="slide-title">A short weekly review keeps your plan alive.</h1><p class="slide-subtitle">Choose one fixed day and time. Keep the review simple.</p>
@@ -376,23 +489,63 @@ html body .stage .slide .cover-bottom {
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">GOLD · 90-DAY HEALTH UPGRADE</div><h1 class="slide-title">Make health a hands-on mission.</h1><p class="slide-subtitle">Nine missions across 90 days, brought to life through practical Health Hackathons.</p>
 <div class="gold-art"><svg viewBox="0 0 320 340" role="img" aria-label="Gold medal illustration" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="d3v05svg0-goldMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2b8"/><stop offset=".28" stop-color="#e7bc52"/><stop offset=".58" stop-color="#a96e14"/><stop offset=".8" stop-color="#f9df8a"/><stop offset="1" stop-color="#9d6512"/></linearGradient><linearGradient id="d3v05svg0-goldRibbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7d878"/><stop offset="1" stop-color="#a96d16"/></linearGradient></defs><path d="M108 28h48l-4 114-32 26-31-26z" fill="url(#d3v05svg0-goldRibbon)" stroke="#8b5b15" stroke-width="4"/><path d="M164 28h48l20 114-32 26-32-26z" fill="url(#d3v05svg0-goldRibbon)" stroke="#8b5b15" stroke-width="4"/><circle cx="160" cy="178" r="112" fill="#7b4e0d" opacity=".18"/><circle cx="160" cy="168" r="102" fill="url(#d3v05svg0-goldMetal)" stroke="#8b5a12" stroke-width="8"/><circle cx="160" cy="168" r="82" fill="#fff6d8" stroke="#b57a1c" stroke-width="5"/><circle cx="160" cy="168" r="70" fill="none" stroke="#dbb34c" stroke-width="3" stroke-dasharray="4 7"/><path d="M160 112l13 35 38 2-29 23 10 37-32-21-32 21 10-37-29-23 38-2z" fill="url(#d3v05svg0-goldMetal)" stroke="#9b6516" stroke-width="3"/><path d="M52 244c-20-19-30-46-27-71m27 71c-2-23-13-43-31-55m31 55c7-22 4-46-9-66m225 66c20-19 30-46 27-71m-27 71c2-23 13-43 31-55m-31 55c-7-22-4-46 9-66" fill="none" stroke="#b17a24" stroke-width="8" stroke-linecap="round"/><path d="M55 257l-22 3 8-21m224 18 22 3-8-21" fill="none" stroke="#b17a24" stroke-width="6" stroke-linecap="round"/></svg><div class="art-caption">THE GOLD JOURNEY</div><div class="art-subcaption">LIVE · PRACTICAL · ACTION</div></div>
-<div class="content"><div class="card-grid three-grid">
-<article class="panel reveal"><div class="panel-tag">DAYS 01–30</div><h2>Audit · Nourish · Move</h2><p>Understand your starting point, make practical food upgrades and bring more movement into your day.</p><div class="mission-chips"><span>01 Audit</span><span>02 Nourish</span><span>03 Move</span></div></article>
-<article class="panel reveal"><div class="panel-tag">DAYS 31–60</div><h2>Sleep · Hydrate · Reset</h2><p>Practise simple actions that support recovery, hydration and everyday stress management.</p><div class="mission-chips"><span>04 Sleep</span><span>05 Hydrate</span><span>06 Reset</span></div></article>
-<article class="panel reveal"><div class="panel-tag">DAYS 61–90</div><h2>Strengthen · Sustain · Thrive</h2><p>Turn what you learn into action, work through real-life barriers and keep building consistency.</p><div class="mission-chips"><span>07 Strengthen</span><span>08 Sustain</span><span>09 Thrive</span></div></article>
-</div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>14</b> / 19</span></div>
+<div class="content">
+<div class="card-grid three-grid">
+  <article class="panel reveal">
+    <div class="panel-tag">INCLUDED FIRST</div>
+    <h2>5-Day Detox + Healthathon</h2>
+    <p>Clear toxins first, then run the full 12-Mission 90-Day Healthathon from Starter to Superstar.</p>
+  </article>
+  <article class="panel reveal">
+    <div class="panel-tag">TOP GOLD COURSES</div>
+    <h2>10 Focused Courses</h2>
+    <p>Health Mastery, Sleep Smarter, Face Yoga, Goal Mastery, Stress Management, Diabetes &amp; Hypertension lifestyle guides.</p>
+  </article>
+  <article class="panel reveal">
+    <div class="panel-tag">OUTCOMES &amp; ACCESS</div>
+    <h2>Lasting Transformation</h2>
+    <p>Build sustainable habits for weight, energy &amp; digestion without compromising career. Full details linked below this video.</p>
+  </article>
+</div>
+</div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>14</b> / 19</span></div>
 <div class="notes-data" hidden>Gold is the live, hands-on continuation for someone who wants to do more than watch self-paced lessons. The 90-Day Health Upgrade is organised into nine missions: Audit, Nourish, Move, Sleep, Hydrate, Reset, Strengthen, Sustain and Thrive. We bring members together for practical Health Hackathon sessions where we work on an activity and translate the learning into a real action. Weekly accountability and progress tracking continue as part of the programme, but the exciting difference to highlight here is the live practical experience. Don't promise a specific session calendar until dates and frequency are confirmed. The Gold price is not shown here because the final price is still to be set.</div></section><section class="slide diamond" data-index="14" data-label="OPTIONAL · DIAMOND">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">DIAMOND · PREMIUM HEALTH MASTERY</div><h1 class="slide-title">Go deeper into your health.</h1><p class="slide-subtitle">Diamond Certification · Includes everything in Gold (Detox + Habit Mastery) + 1-to-1 coaching, done-for-you plans &amp; advanced courses.</p>
 <div class="diamond-art"><img src="assets/d03v05/diamond_mastery.jpg" alt="Diamond Health Mastery — six pillars of health" style="width:100%;height:auto;border-radius:18px;box-shadow:0 16px 36px rgba(11,36,56,.26);display:block;margin-bottom:14px;"><div class="art-caption">THE DIAMOND PATH</div><div class="art-subcaption">ADVANCED · DEEPER · PREMIUM</div></div>
-<div class="content"><div class="card-grid six-grid">
-<article class="panel reveal"><div class="panel-tag">01 · METABOLIC</div><h2>Metabolic Health Mastery</h2><p>Weight management and metabolic-health education.</p></article>
-<article class="panel reveal"><div class="panel-tag">02 · NUTRITION</div><h2>Advanced Nutrition Blueprint</h2><p>Personalised nutrition learning and Indian meal strategy.</p></article>
-<article class="panel reveal"><div class="panel-tag">03 · HORMONES</div><h2>Hormonal Health Mastery</h2><p>Thyroid, PCOS and hormone-related education.</p></article>
-<article class="panel reveal"><div class="panel-tag">04 · BLOOD SUGAR</div><h2>Blood Sugar &amp; Liver Health System</h2><p>Blood-sugar awareness and liver-health education.</p></article>
-<article class="panel reveal"><div class="panel-tag">05 · FITNESS</div><h2>Strength &amp; Fitness Formula</h2><p>Strength, mobility, activity and recovery.</p></article>
-<article class="panel reveal"><div class="panel-tag">06 · MIND-BODY</div><h2>Mind-Body Wellness Mastery</h2><p>Sleep, stress, mindset and sustainable habits.</p></article>
-</div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>15</b> / 19</span></div>
+<div class="content">
+<div class="card-grid six-grid">
+  <article class="panel reveal">
+    <div class="panel-tag">EVERYTHING IN GOLD</div>
+    <h2>1-to-1 Coaching &amp; Audits</h2>
+    <p>Personal roadmap, regular 1-to-1 reviews &amp; weekly Leadership Council hotseat audits.</p>
+  </article>
+  <article class="panel reveal">
+    <div class="panel-tag">DONE-FOR-YOU</div>
+    <h2>Personalised Plans</h2>
+    <p>Custom diet chart, health report analysis, workout plan, grocery list &amp; daily routine.</p>
+  </article>
+  <article class="panel reveal">
+    <div class="panel-tag">ADVANCED LEARNING</div>
+    <h2>10+ Mastery Courses</h2>
+    <p>Thyroid &amp; PCOS, Liver, Leaky Gut, Inflammation, Cholesterol, Immunity, Chakra &amp; Self-Talk.</p>
+  </article>
+  <article class="panel reveal">
+    <div class="panel-tag">GAMIFICATION</div>
+    <h2>Control Centre &amp; Points</h2>
+    <p>Habit &amp; results dashboard, Polestar points, Diamond Club (1 yr) &amp; Masters Club (3 yr).</p>
+  </article>
+  <article class="panel reveal">
+    <div class="panel-tag">FAMILY &amp; EXPERTS</div>
+    <h2>Family School &amp; Experts</h2>
+    <p>Add spouse &amp; kids, monthly Experts Club sessions, and Angel Mentor nominations.</p>
+  </article>
+  <article class="panel reveal">
+    <div class="panel-tag">COMMUNITY &amp; LEADERSHIP</div>
+    <h2>4 Diamond Houses</h2>
+    <p>Udaygiri · Shivalik · Nilgiri · Aravali, weekend Hives &amp; Partner Program. Details below video.</p>
+  </article>
+</div>
+</div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>15</b> / 19</span></div>
 <div class="notes-data" hidden>Diamond Health Mastery is the premium, deeper-learning pathway for someone who wants to go beyond the foundational journey. It brings together six advanced courses: Metabolic Health Mastery, Advanced Nutrition Blueprint, Hormonal Health Mastery, Blood Sugar and Liver Health System, Strength and Fitness Formula, and Mind-Body Wellness Mastery. The stated programme investment is . This is for the member's own personal health transformation, not health-coach certification. Keep the presentation focused on the advanced curriculum and premium positioning. Explain any additional personal reviews, support frequency or programme duration only after those delivery details have been finalised.</div></section><section class="slide choice" data-index="15" data-label="WHICH SUPPORT FITS YOUR NEXT STEP?">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">CHOOSE YOUR NEXT LEVEL</div><h1 class="slide-title">Two ways to go beyond the basics.</h1><p class="slide-subtitle">Silver is your self-paced foundation. Choose the next step that matches what you want now.</p>
