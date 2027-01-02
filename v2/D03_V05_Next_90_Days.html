@@ -323,6 +323,70 @@ html, body { background: #F6F8F5 !important; margin: 0 !important; padding: 0 !i
   bottom: 88px !important;
 }
 
+
+/* === Grand Gold Shine, Diamond Sparkle & Subtle 3D Book Styling (Revert point: 299fe28) === */
+@keyframes shcShineSweep {
+  0% { background-position: -220% 0; }
+  100% { background-position: 220% 0; }
+}
+@keyframes shcGoldGlow {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(231,188,82,.42)); }
+  50% { filter: drop-shadow(0 0 26px rgba(255,228,128,.88)); }
+}
+@keyframes shcDiamondGlow {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(120,185,255,.42)); transform: scale(1); }
+  50% { filter: drop-shadow(0 0 28px rgba(160,220,255,.92)); transform: scale(1.03); }
+}
+.slide.gold {
+  position: relative;
+  overflow: hidden;
+}
+.slide.gold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 28%, rgba(255,224,130,.12) 45%, rgba(255,245,205,.24) 50%, rgba(255,224,130,.12) 55%, transparent 72%);
+  background-size: 260% 100%;
+  animation: shcShineSweep 6s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.slide.diamond {
+  position: relative;
+  overflow: hidden;
+}
+.slide.diamond::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 26%, rgba(155,210,255,.12) 45%, rgba(255,255,255,.26) 50%, rgba(155,210,255,.12) 55%, transparent 74%);
+  background-size: 260% 100%;
+  animation: shcShineSweep 5.2s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.slide.gold .gold-art svg { animation: shcGoldGlow 3.2s ease-in-out infinite; }
+.slide.diamond .diamond-art svg { animation: shcDiamondGlow 3.4s ease-in-out infinite; }
+/* Subtle 3D book spine depth on course cards without altering layout/safe zones */
+.slide.gold .course-card,
+.slide.diamond .course-card {
+  position: relative;
+  border-radius: 6px 14px 14px 6px !important;
+  padding-left: 22px !important;
+  box-shadow: -6px 8px 18px rgba(0,0,0,.18), inset 8px 0 12px rgba(0,0,0,.08) !important;
+}
+.slide.gold .course-card::before,
+.slide.diamond .course-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  border-radius: 6px 0 0 6px;
+  background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(255,255,255,.22) 55%, rgba(0,0,0,.2));
+}
+/* === End Grand Gold/Diamond & 3D Book Styling === */
 </style>
 <style id="shc-v2-clean-layout">
 /* SHC v2: Clean lower-right video safe zone (410x265) + consistent branding ONLY.
@@ -496,7 +560,7 @@ html body .stage .slide .cover-bottom {
 <div class="content"><div class="card-grid three-grid">
 <article class="panel reveal"><div class="panel-tag">04 · START</div><h2>Set your start date</h2><p>Choose when you will begin practising your first habit.</p></article>
 <article class="panel reveal"><div class="panel-tag">05 · SAVE</div><h2>Keep your roadmap together</h2><p>Save it with your Audit, Health Upgrade Plan and Growth Card.</p></article>
-<article class="panel reveal upgrade-action"><div class="panel-tag">READY FOR MORE?</div><h2>Choose your upgrade</h2><p>Choose Gold for live Health Hackathons or Diamond for advanced learning. The direct upgrade links are below this video.</p><div class="choice-bottom"><span class="choice-link">GOLD · LINK BELOW VIDEO</span><span class="choice-link">DIAMOND · LINK BELOW VIDEO</span></div></article>
+<article class="panel reveal upgrade-action"><div class="panel-tag">READY FOR MORE?</div><h2>Choose your upgrade</h2><p>Choose Gold for live 90-Day Healthathons or Diamond for advanced learning. The direct upgrade links are below this video.</p><div class="choice-bottom"><span class="choice-link">GOLD · LINK BELOW VIDEO</span><span class="choice-link">DIAMOND · LINK BELOW VIDEO</span></div></article>
 </div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>17</b> / 18</span></div>
 <div class="notes-data" hidden>Your final actions are: set a start date, save your roadmap and begin practising. If you want to continue with guided live implementation, use the Gold upgrade link below this video. If you want the deeper six-course premium path, use the Diamond upgrade link below this video. There is no separate interest form in this journey; the links should take you directly to the correct checkout. Check the programme name, amount, payment confirmation and next-step instructions on the checkout page before completing payment.</div></section>
 <section class="slide close dark" data-index="17" data-label="YOUR NEXT 90 DAYS START HERE">
