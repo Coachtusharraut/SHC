@@ -178,38 +178,58 @@ html, body { background: #F6F8F5 !important; margin: 0 !important; padding: 0 !i
 .diamond .panel p { font-size: 19px !important; line-height: 1.32 !important; }
 
 
-/* === SHC D03_V05 consistent spacing & single-line heading polish === */
-.slide-title {
+/* === SHC D03_V05 balanced spacing rhythm (cover breathes, content pulls up cleanly) === */
+.slide:not(.cover) .lesson-tag {
+  top: 192px !important;
+}
+.slide:not(.cover) .slide-title {
   width: 1480px !important;
   font-size: 56px !important;
-  line-height: 1.08 !important;
-  max-height: 120px !important;
+  line-height: 1.12 !important;
+  max-height: 132px !important;
   top: 232px !important;
 }
-.slide-subtitle {
-  width: 1400px !important;
-  top: 312px !important;
-  max-height: 76px !important;
+.slide:not(.cover) .slide-subtitle {
+  width: 1420px !important;
+  top: 318px !important;
+  max-height: 82px !important;
   font-size: 25px !important;
-  line-height: 1.28 !important;
+  line-height: 1.34 !important;
 }
-.content {
-  top: 400px !important;
+.slide:not(.cover) .content {
+  top: 384px !important;
   bottom: 92px !important;
-  gap: 18px !important;
+  gap: 20px !important;
+  justify-content: flex-start !important;
+}
+/* Intro / cover slide: generous breathing room, never cluttered */
+.slide.cover .lesson-tag { top: 250px !important; }
+.slide.cover .slide-title {
+  width: 1320px !important;
+  font-size: 86px !important;
+  line-height: 1.08 !important;
+  top: 302px !important;
+  max-height: none !important;
+}
+.slide.cover .slide-subtitle {
+  width: 1120px !important;
+  font-size: 30px !important;
+  line-height: 1.4 !important;
+  top: 432px !important;
+  max-height: none !important;
 }
 .card-grid,
 .three-grid,
 .six-grid {
-  gap: 18px !important;
-  align-content: center !important;
+  gap: 20px !important;
+  align-content: start !important;
   align-items: stretch !important;
 }
 .card-grid > .panel {
-  height: 100% !important;
+  height: auto !important;
   display: flex !important;
   flex-direction: column !important;
-  justify-content: center !important;
+  justify-content: flex-start !important;
   padding: 22px 26px !important;
 }
 
