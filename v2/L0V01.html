@@ -652,149 +652,171 @@ html body .stage .slide .cover-bottom {
   width: auto !important;
 }
 </style>
+
+<style>
+.l0-panel {
+  box-sizing: border-box;
+  width: 100%;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 8px 22px rgba(11,36,56,.05);
+}
+.l0-panel:nth-child(2) { background: #F0F5EC; }
+.l0-panel:nth-child(3) { background: #F8F1E4; }
+.l0-panel:nth-child(4) { background: #EEF2F5; }
+.l0-panel .panel-tag { font-size: 16px; letter-spacing: 1.8px; font-weight: 850; color: var(--green); margin-bottom: 6px; }
+.l0-panel h2 { font-size: 27px; line-height: 1.15; margin: 0 0 6px; color: var(--navy); font-weight: 850; }
+.l0-panel p { font-size: 21px; line-height: 1.3; margin: 0; color: #465566; font-weight: 520; }
+.l0-img-wrap { display: inline-flex; border-radius: 20px; overflow: hidden; box-shadow: 0 14px 34px rgba(11,36,56,.16); max-width: 100%; }
+.l0-img-wrap img { display: block; width: 100%; max-height: 360px; object-fit: cover; border-radius: 20px; }
+</style>
 </head><body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage">
 
-<section class="slide dark cover active" data-label="LEVEL 0 · VIDEO 01">
-  
-  <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 
-  <div class="lesson-tag" style="top:232px;">LEVEL 0 · VIDEO 01</div>
-  <h1 class="slide-title" style="top:290px;font-size:82px;width:1180px;">Congratulations &amp; Welcome</h1>
-  <p class="slide-subtitle" style="top:418px;font-size:34px;width:1100px;">You just took the single best decision for your health and future.</p>
-  
-  <div class="b2-cover-img" style="position:absolute;left:78px;top:495px;display:inline-flex;border-radius:22px;overflow:hidden;box-shadow:0 18px 46px rgba(0,0,0,.38);z-index:2;">
-    <img src="assets/b02_dream_life.jpg" alt="" style="display:block;max-height:290px;max-width:520px;width:auto;height:auto;border-radius:22px;">
+<section class="slide dark active" data-index="0" data-label="LEVEL 0 · VIDEO 01">
+  <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+  <div class="b2-body" style="top:206px;">
+    <div class="b2-kicker" style="color:#F4C864;">LEVEL 0 · VIDEO 01 · ORIENTATION</div>
+    <h1 style="margin:0 0 14px;font-size:68px;line-height:1.06;font-weight:900;color:#fff;letter-spacing:-.02em;">Congratulations &amp; Welcome</h1>
+    <p style="margin:0 0 28px;font-size:28px;line-height:1.38;color:rgba(255,255,255,.86);max-width:1080px;">You just took the single best decision for your health and future.</p>
+    <div style="display:grid;grid-template-columns:460px minmax(0,1fr);gap:32px;align-items:center;">
+      <div class="l0-img-wrap" style="box-shadow:0 22px 54px rgba(0,0,0,.44);">
+        <img src="assets/l0v01_congrats.jpg" alt="Celebration confetti" style="max-height:285px;">
+      </div>
+      <div></div>
+    </div>
   </div>
-  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span>L0 · V01</span></div>
+  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span><b>01</b> / 05</span></div>
 </section>
 
-<section class="slide " data-label="CONGRATULATIONS">
-  
+<section class="slide" data-index="1" data-label="CONGRATULATIONS">
   <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
-
   <div class="lesson-tag">CONGRATULATIONS</div>
   <h1 class="slide-title">You Made the Best Decision Today</h1>
   <p class="slide-subtitle">Most people wait for a crisis. You chose to pause and take charge before it's too late.</p>
   <div class="content">
-    
-    <div style="display:grid;grid-template-columns:460px minmax(0,1fr);gap:28px;align-items:center;height:100%;">
-      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
-        <div style="display:inline-flex;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(11,36,56,.14);">
-          <img src="assets/b01_community_support.jpg" alt="" style="display:block;max-height:420px;max-width:450px;width:auto;height:auto;border-radius:22px;">
+    <div style="display:grid;grid-template-columns:440px minmax(0,1fr);gap:28px;align-items:center;height:100%;">
+      <div class="l0-img-wrap">
+        <img src="assets/l0v01_congrats.jpg" alt="Celebrating your first step">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0;width:100%;">
+        <div class="l0-panel">
+          <div class="panel-tag">FIRST STEP</div>
+          <h2>Pause &amp; Celebrate Yourself</h2>
+          <p>Taking action for your health puts you ahead of 90% of busy professionals.</p>
         </div>
-        
-      </div>
-      <div style="display:flex;flex-direction:column;gap:16px;justify-content:center;">
-        
-      <div class="panel" style="padding:22px 26px;">
-        <div class="panel-tag">FIRST STEP</div>
-        <h2 style="font-size:30px;margin-bottom:8px;">Pause &amp; Celebrate Yourself</h2>
-        <p style="font-size:24px;line-height:1.28;">Taking action for your own health puts you ahead of 90% of busy professionals.</p>
-      </div>
-      <div class="panel reveal" style="padding:22px 26px;">
-        <div class="panel-tag">YOU ARE IN THE RIGHT PLACE</div>
-        <h2 style="font-size:30px;margin-bottom:8px;">You Don't Have to Figure It Out Alone</h2>
-        <p style="font-size:24px;line-height:1.28;">Whether you're struggling today or just want to protect your future, you'll leave with clarity.</p>
-      </div>
-      <div class="panel reveal" style="padding:22px 26px;">
-        <div class="panel-tag">THE PROMISE</div>
-        <h2 style="font-size:30px;margin-bottom:8px;">A Clear Way Forward</h2>
-        <p style="font-size:24px;line-height:1.28;">A practical path toward a lighter, energetic, disease-free, medicine-free life.</p>
-      </div>
+        <div class="l0-panel reveal">
+          <div class="panel-tag">YOU ARE IN THE RIGHT PLACE</div>
+          <h2>You Don't Have to Figure It Out Alone</h2>
+          <p>Whether you're struggling today or protecting your future, you'll leave with clarity.</p>
+        </div>
+        <div class="l0-panel reveal">
+          <div class="panel-tag">THE PROMISE</div>
+          <h2>A Clear Way Forward</h2>
+          <p>A practical path toward a lighter, energetic, disease-free, medicine-free life.</p>
+        </div>
       </div>
     </div>
   </div>
-  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span>L0 · V01</span></div>
+  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span><b>02</b> / 05</span></div>
 </section>
 
-<section class="slide " data-label="WHY THIS MATTERS FOR YOU">
-  
+<section class="slide" data-index="2" data-label="WHY THIS MATTERS">
   <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
-
   <div class="lesson-tag">WHY THIS MATTERS FOR YOU</div>
   <h1 class="slide-title">Whatever You're Facing, There Is a Way</h1>
   <p class="slide-subtitle">You are not stuck with it forever — lifestyle challenges have lifestyle solutions.</p>
   <div class="content">
     <div class="card-grid four-grid">
-      <div class="panel">
+      <div class="l0-panel">
         <div class="panel-tag">LIFESTYLE DISEASES</div>
         <h2>Diabetes · BP · Thyroid · PCOD</h2>
         <p>Fatty liver, high cholesterol, and rising blood sugar — understand what's really driving them.</p>
       </div>
-      <div class="panel reveal">
+      <div class="l0-panel reveal">
         <div class="panel-tag">PHYSICAL HEALTH</div>
         <h2>Belly Fat, Fatigue &amp; Cravings</h2>
-        <p>Low stamina, stubborn weight, afternoon crashes, poor sleep, and constant chai/sugar cravings.</p>
+        <p>Low stamina, stubborn weight, afternoon crashes, poor sleep, and chai/sugar cravings.</p>
       </div>
-      <div class="panel reveal">
+      <div class="l0-panel reveal">
         <div class="panel-tag">MENTAL HEALTH</div>
         <h2>Stress, Brain Fog &amp; Low Drive</h2>
-        <p>Overthinking, irritability, poor focus, and feeling drained even when life looks fine on paper.</p>
+        <p>Overthinking, irritability, poor focus, and feeling drained even when life looks fine.</p>
       </div>
-      <div class="panel reveal">
+      <div class="l0-panel reveal">
         <div class="panel-tag">THE GOAL</div>
         <h2>Freedom From Lifelong Medicines</h2>
         <p>Discover the real way to heal at the root cause — naturally and sustainably.</p>
-      </div></div>
+      </div>
+    </div>
   </div>
-  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span>L0 · V01</span></div>
+  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span><b>03</b> / 05</span></div>
 </section>
 
-<section class="slide " data-label="HOW TO GET THE MOST">
-  
+<section class="slide" data-index="3" data-label="4 SIMPLE RULES">
   <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
-
   <div class="lesson-tag">HOW TO GET THE MOST</div>
   <h1 class="slide-title">4 Simple Rules for This Course</h1>
   <p class="slide-subtitle">Follow these so you get 10× more value in one sitting.</p>
   <div class="content">
-    <div class="card-grid four-grid">
-      <div class="panel">
-        <div class="panel-tag">RULE 01</div>
-        <h2>Finish in One Sitting</h2>
-        <p>Keep distractions away, silence notifications, and stay focused end-to-end.</p>
+    <div style="display:grid;grid-template-columns:420px minmax(0,1fr);gap:28px;align-items:center;height:100%;">
+      <div class="l0-img-wrap">
+        <img src="assets/l0v01_notebook.jpg" alt="Writing notes in notebook with focus">
       </div>
-      <div class="panel reveal">
-        <div class="panel-tag">RULE 02</div>
-        <h2>Keep Notebook &amp; Pen Ready</h2>
-        <p>Write down every realization, sign, and number you notice about yourself.</p>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;min-width:0;">
+        <div class="l0-panel">
+          <div class="panel-tag">RULE 01</div>
+          <h2>Finish in One Sitting</h2>
+          <p>Phone away, notifications off, full focus end-to-end.</p>
+        </div>
+        <div class="l0-panel reveal">
+          <div class="panel-tag">RULE 02</div>
+          <h2>Keep Notebook Ready</h2>
+          <p>Write down every realization and sign you notice.</p>
+        </div>
+        <div class="l0-panel reveal">
+          <div class="panel-tag">RULE 03</div>
+          <h2>Share Notes Below</h2>
+          <p>Comment your takeaway after each video.</p>
+        </div>
+        <div class="l0-panel reveal">
+          <div class="panel-tag">RULE 04</div>
+          <h2>Be 100% Honest</h2>
+          <p>Real change starts with honest self-awareness.</p>
+        </div>
       </div>
-      <div class="panel reveal">
-        <div class="panel-tag">RULE 03</div>
-        <h2>Share Your Notes Below</h2>
-        <p>Pause and comment your takeaways after each video — writing locks in learning.</p>
-      </div>
-      <div class="panel reveal">
-        <div class="panel-tag">RULE 04</div>
-        <h2>Be 100% Honest</h2>
-        <p>No one is judging you here. Real change starts with honest self-awareness.</p>
-      </div></div>
+    </div>
   </div>
-  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span>L0 · V01</span></div>
+  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span><b>04</b> / 05</span></div>
 </section>
 
-<section class="slide action" data-label="NEXT STEP">
-  
+<section class="slide action" data-index="4" data-label="NEXT STEP">
   <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
-
   <div class="lesson-tag">NEXT STEP</div>
   <h1 class="slide-title">Ready? Move to Video 2 Next</h1>
   <p class="slide-subtitle">Grab your notebook, take a deep breath, and hit play on Video 2.</p>
   <div class="content">
     <div class="card-grid two-grid">
-      <div class="panel">
-        <div class="panel-tag">VIDEO 02</div>
-        <h2>My Story, Mission &amp; Why I Do This</h2>
+      <div class="l0-panel" style="border-left:8px solid var(--green);">
+        <div class="panel-tag">UP NEXT · VIDEO 02</div>
+        <h2>My Story, Credibility &amp; Mission</h2>
         <p>Why I care so deeply about helping busy professionals reclaim their health.</p>
       </div>
-      <div class="panel reveal">
+      <div class="l0-panel reveal" style="border-left:8px solid var(--gold);">
         <div class="panel-tag">ACTION RIGHT NOW</div>
         <h2>Comment “I’M READY” Below</h2>
-        <p>Lock in your commitment before moving to the next video.</p>
-      </div></div>
+        <p>Lock in your commitment before moving to Video 2.</p>
+      </div>
+    </div>
   </div>
-  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span>L0 · V01</span></div>
+  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span><b>05</b> / 05</span></div>
 </section>
+
 
 
 </main></div>
