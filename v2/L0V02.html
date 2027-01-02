@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B2438"><meta name="description" content="Level 0 Lesson 01 — Welcome & Quick Start."><title>L0 · Video 2 — The Silent Lie</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B2438"><meta name="description" content="Level 0 Lesson 01 — Welcome & Quick Start."><title>L0 · Video 2 — Why Your Health Can’t Wait Anymore</title><style>
 :root{--navy:#0B2438;--green:#2F6B3B;--gold:#D49A28;--ivory:#F6F8F5;--ink:#17212B;--line:rgba(11,36,56,.14)}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e5ebe7;color:var(--ink);font-family:Inter,Arial,sans-serif}button{font:inherit}
 .app{height:100vh;width:100vw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px 18px 12px}
@@ -617,7 +617,12 @@ html, body { background: #F6F8F5 !important; margin: 0 !important; padding: 0 !i
 .b2-list li b{color:var(--green)}
 .b2-stepbadge{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;font-size:22px;font-weight:900;flex:none}
 .b2-safe{padding-right:260px}
+
+.card-grid { height: auto !important; align-content: start !important; align-items: stretch !important; }
+.l0-panel { padding: 18px 24px !important; height: auto !important; min-height: 0 !important; justify-content: flex-start !important; }
+.content { justify-content: flex-start !important; }
 </style>
+
 <style id="shc-v2-clean-layout">
 /* SHC v2: Clean lower-right video safe zone (410x265) + consistent branding ONLY.
    All slide content, wording, colours and artwork remain identical to v1. */
@@ -652,111 +657,268 @@ html body .stage .slide .cover-bottom {
   width: auto !important;
 }
 </style>
+
+<style>
+.l0-panel {
+  box-sizing: border-box;
+  width: 100%;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 8px 22px rgba(11,36,56,.05);
+}
+.l0-panel:nth-child(2) { background: #F0F5EC; }
+.l0-panel:nth-child(3) { background: #F8F1E4; }
+.l0-panel:nth-child(4) { background: #EEF2F5; }
+.l0-panel .panel-tag { font-size: 16px; letter-spacing: 1.8px; font-weight: 850; color: var(--green); margin-bottom: 6px; }
+.l0-panel h2 { font-size: 27px; line-height: 1.15; margin: 0 0 6px; color: var(--navy); font-weight: 850; }
+
+.l0-panel p { font-size: 21px; line-height: 1.3; margin: 0; color: #465566; font-weight: 400 !important; }
+.content { top: 404px !important; bottom: 84px !important; }
+.slide-subtitle { top: 324px !important; }
+.slide-title { top: 222px !important; }
+.lesson-tag { top: 184px !important; }
+.l0-img-wrap img { display: block; width: 100%; max-height: 440px !important; object-fit: cover; border-radius: 20px; }
+
+.l0-img-wrap { display: inline-flex; border-radius: 20px; overflow: hidden; box-shadow: 0 14px 34px rgba(11,36,56,.16); max-width: 100%; }
+.l0-img-wrap img { display: block; width: 100%; max-height: 360px; object-fit: cover; border-radius: 20px; }
+</style>
 </head><body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage">
 
-<section class="slide dark cover active" data-label="LEVEL 0 · VIDEO 02">
-  
-  <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 
-  <div class="lesson-tag" style="top:232px;">LEVEL 0 · VIDEO 02</div>
-  <h1 class="slide-title" style="top:290px;font-size:82px;width:1180px;">“Reports Are Normal” Is a Lie</h1>
-  <p class="slide-subtitle" style="top:418px;font-size:34px;width:1100px;">Why waiting for bad lab numbers is the most dangerous mistake families make.</p>
-  
-  <div class="b2-cover-img" style="position:absolute;left:78px;top:495px;display:inline-flex;border-radius:22px;overflow:hidden;box-shadow:0 18px 46px rgba(0,0,0,.38);z-index:2;">
-    <img src="assets/b03_normal_reports.jpg" alt="" style="display:block;max-height:290px;max-width:520px;width:auto;height:auto;border-radius:22px;">
+
+<section class="slide dark active" data-index="0" data-label="LEVEL 0 · VIDEO 02">
+  <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+  <div class="b2-body" style="top:206px;">
+    <div class="b2-kicker" style="color:#F4C864;">LEVEL 0 · VIDEO 02</div>
+    <h1 style="margin:0 0 14px;font-size:66px;line-height:1.06;font-weight:900;color:#fff;letter-spacing:-.02em;">Why Your Health Can’t Wait Anymore</h1>
+    <p style="margin:0 0 28px;font-size:28px;line-height:1.38;color:rgba(255,255,255,.86);max-width:1080px;">“Normal reports” hide years of silent damage — and most families notice far too late.</p>
+    <div style="display:grid;grid-template-columns:460px minmax(0,1fr);gap:32px;align-items:center;">
+      <div style="width:360px;height:260px;border-radius:24px;background:linear-gradient(145deg,rgba(233,195,110,.16),rgba(255,255,255,.04));border:1.5px solid rgba(233,195,110,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.35);">
+  <svg width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M55 20L90 84H20L55 20Z" stroke="#E9C36E" stroke-width="4.5" stroke-linejoin="round" fill="#E9C36E" fill-opacity="0.16"/>
+    <path d="M55 44V62" stroke="#E9C36E" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="55" cy="72" r="3.8" fill="#E9C36E"/>
+  </svg>
+  <div style="font-size:18px;font-weight:800;letter-spacing:2.4px;color:#F4C864;">WAKE-UP CALL</div>
+</div>
+      <div></div>
+    </div>
   </div>
-  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span>L0 · V02</span></div>
+  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span><b>01</b> / 08</span></div>
 </section>
 
-<section class="slide " data-label="THE COMFORT TRAP">
-  
+<section class="slide" data-index="1" data-label="THE SHOCK">
   <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
-
-  <div class="lesson-tag">THE COMFORT TRAP</div>
-  <h1 class="slide-title">Normal Lab Numbers Hide Years of Damage</h1>
-  <p class="slide-subtitle">Your body compensates silently until the day it simply can't anymore.</p>
+  <div class="lesson-tag">THE SHOCK</div>
+  <h1 class="slide-title">“He Looked Completely Healthy”</h1>
+  <p class="slide-subtitle">We keep hearing about fit-looking 30-somethings suddenly collapsing without warning.</p>
   <div class="content">
-    
-    <div style="display:grid;grid-template-columns:460px minmax(0,1fr);gap:28px;align-items:center;height:100%;">
-      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
-        <div style="display:inline-flex;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(11,36,56,.14);">
-          <img src="assets/b03_sudden_heart.jpg" alt="" style="display:block;max-height:420px;max-width:450px;width:auto;height:auto;border-radius:22px;">
+    <div style="display:grid;grid-template-columns:440px minmax(0,1fr);gap:28px;align-items:start;">
+      <div style="width:100%;max-width:440px;height:360px;border-radius:24px;background:linear-gradient(145deg,#0B2438,#143a56);border:2px solid rgba(233,195,110,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;box-shadow:0 18px 42px rgba(11,36,56,.18);">
+  <svg width="180" height="120" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 64H46L60 28L78 96L96 42L110 64H168" stroke="#E9C36E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="110" cy="64" r="6" fill="#F87171"/>
+  </svg>
+  <div style="font-size:21px;font-weight:850;letter-spacing:1.6px;color:#fff;">SILENT BUILD-UP</div>
+  <div style="font-size:15px;font-weight:700;letter-spacing:2px;color:#E9C36E;">YEARS BEFORE SYMPTOMS</div>
+</div>
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0;width:100%;">
+        <div class="l0-panel">
+          <div class="panel-tag">NOT SUDDEN</div>
+          <h2>It Doesn’t Happen Overnight</h2>
+          <p>Lifestyle diseases build silently inside your arteries, liver, and cells for years.</p>
         </div>
-        
-      </div>
-      <div style="display:flex;flex-direction:column;gap:16px;justify-content:center;">
-        
-      <div class="panel" style="padding:22px 26px;">
-        <div class="panel-tag">THE SHOCK</div>
-        <h2 style="font-size:30px;margin-bottom:8px;">“He Looked Completely Healthy”</h2>
-        <p style="font-size:24px;line-height:1.28;">Every week we hear of a fit-looking 30-something suddenly collapsing with a heart attack.</p>
-      </div>
-      <div class="panel reveal" style="padding:22px 26px;">
-        <div class="panel-tag">THE BLIND SPOT</div>
-        <h2 style="font-size:30px;margin-bottom:8px;">Labs Show Late-Stage Damage</h2>
-        <p style="font-size:24px;line-height:1.28;">Blood reports often stay in the 'normal' range for 5–10 years while internal stress builds.</p>
-      </div>
-      <div class="panel reveal" style="padding:22px 26px;">
-        <div class="panel-tag">CORE TRUTH</div>
-        <h2 style="font-size:30px;margin-bottom:8px;">Common Is NOT Normal</h2>
-        <p style="font-size:24px;line-height:1.28;">Belly fat, fatigue, and rising medicines are common today — never normal.</p>
-      </div>
+        <div class="l0-panel reveal">
+          <div class="panel-tag">THE REAL DANGER</div>
+          <h2>No Pain ≠ No Problem</h2>
+          <p>Your body compensates quietly until the day it simply cannot compensate anymore.</p>
+        </div>
+        <div class="l0-panel reveal">
+          <div class="panel-tag">CORE TRUTH</div>
+          <h2>Common Is NOT Normal</h2>
+          <p>Just because everyone around you has it does not mean your body was built for it.</p>
+        </div>
       </div>
     </div>
   </div>
-  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span>L0 · V02</span></div>
+  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span><b>02</b> / 08</span></div>
 </section>
 
-<section class="slide " data-label="REAL-LIFE MIRRORS">
-  
+<section class="slide" data-index="2" data-label="THE BLIND SPOT">
   <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+  <div class="lesson-tag">THE BLIND SPOT</div>
+  <h1 class="slide-title">“Reports Are Normal” Is a Dangerous Lie</h1>
+  <p class="slide-subtitle">Waiting for red numbers on a lab report means waiting until damage is already advanced.</p>
+  <div class="content">
+    <div style="display:grid;grid-template-columns:440px minmax(0,1fr);gap:28px;align-items:start;">
+      <div style="width:100%;max-width:440px;height:360px;border-radius:24px;background:linear-gradient(145deg,#F8F1E4,#EFE2CB);border:2px solid #dec9a4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-shadow:0 14px 34px rgba(11,36,56,.10);">
+  <svg width="136" height="136" viewBox="0 0 136 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="28" y="18" width="80" height="100" rx="12" fill="#fff" stroke="#0B2438" stroke-width="4"/>
+    <path d="M44 44H92M44 62H78M44 80H92" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="96" cy="94" r="20" fill="#B91C1C"/>
+    <path d="M89 87L103 101M103 87L89 101" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+  </svg>
+  <div style="font-size:20px;font-weight:850;letter-spacing:1.6px;color:#0B2438;">“NORMAL” REPORTS</div>
+  <div style="font-size:15px;font-weight:700;letter-spacing:1.8px;color:#B91C1C;">NOT THE FULL PICTURE</div>
+</div>
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0;width:100%;">
+        <div class="l0-panel">
+          <div class="panel-tag">5–10 YEAR DELAY</div>
+          <h2>Labs Catch Late-Stage Stress</h2>
+          <p>Blood sugar, BP, and cholesterol often look “borderline fine” for years before crossing the line.</p>
+        </div>
+        <div class="l0-panel reveal">
+          <div class="panel-tag">HIDDEN SIGNALS</div>
+          <h2>Your Body Warns You First</h2>
+          <p>Low morning energy, belly fat, cravings, and poor sleep show up long before any diagnosis.</p>
+        </div>
+        <div class="l0-panel reveal">
+          <div class="panel-tag">STOP WAITING</div>
+          <h2>Prevention Beats Lifelong Pills</h2>
+          <p>Fixing the problem early takes a fraction of the effort of reversing it 10 years later.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span><b>03</b> / 08</span></div>
+</section>
 
-  <div class="lesson-tag">REAL-LIFE MIRRORS</div>
-  <h1 class="slide-title">Look Around Your Own Family</h1>
-  <p class="slide-subtitle">Most of us have already watched this exact pattern happen at home.</p>
+<section class="slide" data-index="3" data-label="COMMON ≠ NORMAL">
+  <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+  <div class="lesson-tag">EVERYDAY WARNING SIGNS</div>
+  <h1 class="slide-title">What Everyone Calls “Normal” Today</h1>
+  <p class="slide-subtitle">If you notice even two of these, your body is already asking for help.</p>
+  <div class="content">
+    <div class="card-grid four-grid">
+      <div class="l0-panel">
+        <div class="panel-tag">SIGN 01</div>
+        <h2>Growing Belly Fat</h2>
+        <p>Even without eating much more — stubborn weight around the waist that refuses to move.</p>
+      </div>
+      <div class="l0-panel reveal">
+        <div class="panel-tag">SIGN 02</div>
+        <h2>3 PM Energy Crashes</h2>
+        <p>Needing extra chai, coffee, or something sweet just to get through the afternoon.</p>
+      </div>
+      <div class="l0-panel reveal">
+        <div class="panel-tag">SIGN 03</div>
+        <h2>Unrefreshing Sleep</h2>
+        <p>Sleeping 6–7 hours and still waking up tired, heavy, or mentally foggy.</p>
+      </div>
+      <div class="l0-panel reveal">
+        <div class="panel-tag">SIGN 04</div>
+        <h2>Early Hair Fall &amp; Acidity</h2>
+        <p>Bloating, gas, skin dullness, irritability, or borderline sugar/BP numbers.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span><b>04</b> / 08</span></div>
+</section>
+
+<section class="slide" data-index="4" data-label="FAMILY MIRROR · 1">
+  <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+  <div class="lesson-tag">REAL-LIFE MIRROR · 01</div>
+  <h1 class="slide-title">The Story We’ve Seen in Our Fathers</h1>
+  <p class="slide-subtitle">Working relentlessly for the family — while putting his own health last.</p>
   <div class="content">
     <div class="card-grid three-grid">
-      <div class="panel">
-        <div class="panel-tag">FATHER</div>
-        <h2>Work First, Health Later</h2>
-        <p>Ignored belly fat and borderline BP for decades — until one sudden scare and a lifelong pill box.</p>
+      <div class="l0-panel" style="border-top:6px solid var(--navy);">
+        <div class="panel-tag">IN HIS 30s &amp; 40s</div>
+        <h2>Ignored the Early Signs</h2>
+        <p>Long work hours, rising belly fat, skipped walks, and “I’m fine, reports are okay.”</p>
       </div>
-      <div class="panel reveal">
-        <div class="panel-tag">MOTHER</div>
-        <h2>Silently Carrying Everyone</h2>
-        <p>Thyroid, knee pain, constant tiredness, sugar spikes — dismissed as 'just age' for years.</p>
+      <div class="l0-panel reveal" style="border-top:6px solid var(--gold);">
+        <div class="panel-tag">THE SUDDEN SCARE</div>
+        <h2>One Call Changes Everything</h2>
+        <p>BP, diabetes, or a heart scare arrives out of nowhere — and life revolves around clinics.</p>
       </div>
-      <div class="panel reveal">
-        <div class="panel-tag">YOUR GENERATION</div>
-        <h2>Same Story, 10 Years Earlier</h2>
-        <p>Fatty liver, pre-diabetes, PCOD, hair fall, and burnout showing up right in your 20s and 30s.</p>
-      </div></div>
+      <div class="l0-panel reveal" style="border-top:6px solid #B91C1C;">
+        <div class="panel-tag">TODAY</div>
+        <h2>A Lifelong Pill Box</h2>
+        <p>Morning tablet, afternoon tablet, night tablet — managing symptoms instead of living freely.</p>
+      </div>
+    </div>
   </div>
-  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span>L0 · V02</span></div>
+  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span><b>05</b> / 08</span></div>
 </section>
 
-<section class="slide action" data-label="THE REALITY CHECK">
-  
+<section class="slide" data-index="5" data-label="FAMILY MIRROR · 2">
   <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+  <div class="lesson-tag">REAL-LIFE MIRROR · 02</div>
+  <h1 class="slide-title">The Story We’ve Seen in Our Mothers</h1>
+  <p class="slide-subtitle">Taking care of everyone else — while calling her own pain “just aging.”</p>
+  <div class="content">
+    <div class="card-grid three-grid">
+      <div class="l0-panel" style="border-top:6px solid var(--green);">
+        <div class="panel-tag">ALWAYS GIVING</div>
+        <h2>Put Herself Last</h2>
+        <p>Ate leftovers, skipped rest, carried everyone’s stress silently without complaining.</p>
+      </div>
+      <div class="l0-panel reveal" style="border-top:6px solid var(--gold);">
+        <div class="panel-tag">THE SLOW DRIFT</div>
+        <h2>Pain Became Her Routine</h2>
+        <p>Thyroid, knee pain, constant fatigue, and rising sugar dismissed as “normal at this age.”</p>
+      </div>
+      <div class="l0-panel reveal" style="border-top:6px solid #B91C1C;">
+        <div class="panel-tag">THE COST</div>
+        <h2>Less Joy in Golden Years</h2>
+        <p>Instead of enjoying travel and family with energy, every day requires managing discomfort.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span><b>06</b> / 08</span></div>
+</section>
 
-  <div class="lesson-tag">THE REALITY CHECK</div>
-  <h1 class="slide-title">Do You Want to Repeat That Story?</h1>
-  <p class="slide-subtitle">Awareness hurts for a moment. Ignorance hurts for a lifetime.</p>
+<section class="slide choice" data-index="6" data-label="YOUR GENERATION">
+  <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+  <div class="lesson-tag">REAL-LIFE MIRROR · 03</div>
+  <h1 class="slide-title">Same Story — 10 Years Earlier</h1>
+  <p class="slide-subtitle">What happened to our parents at 50 is now happening to professionals at 30.</p>
   <div class="content">
     <div class="card-grid two-grid">
-      <div class="panel">
-        <div class="panel-tag">THE WARNING</div>
-        <h2>Silence ≠ Safety</h2>
-        <p>Feeling 'mostly okay' today does not mean your cells, liver, or arteries are thriving.</p>
+      <div class="l0-panel" style="background:#0B2438;border-color:#0B2438;border-bottom:8px solid var(--gold);">
+        <div class="panel-tag" style="color:#E9C36E;">OUR PARENTS’ GENERATION</div>
+        <h2 style="color:#fff;">Active Lives, Diagnosed at 50+</h2>
+        <p style="color:rgba(255,255,255,.85);">More walking, home-cooked food, earlier sleep, and far less digital stress.</p>
       </div>
-      <div class="panel reveal">
-        <div class="panel-tag">ACTION RIGHT NOW</div>
-        <h2>Share Your Reflection Below</h2>
-        <p>Write one thing you saw in your family that you refuse to repeat. Then play Video 3.</p>
-      </div></div>
+      <div class="l0-panel reveal" style="background:#F8F1E4;border-bottom:8px solid #B91C1C;">
+        <div class="panel-tag" style="color:#B91C1C;">OUR GENERATION TODAY</div>
+        <h2>Fatty Liver, PCOD &amp; Diabetes at 30</h2>
+        <p>10+ hours sitting, late nights, processed food, high stress — compounding every single day.</p>
+      </div>
+    </div>
   </div>
-  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span>L0 · V02</span></div>
+  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span><b>07</b> / 08</span></div>
 </section>
+
+<section class="slide action" data-index="7" data-label="REALITY CHECK">
+  <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
+  <div class="lesson-tag">REALITY CHECK &amp; NEXT STEP</div>
+  <h1 class="slide-title">Do You Want to Repeat That Story?</h1>
+  <p class="slide-subtitle">Awareness hurts for a moment. Ignoring it hurts for a lifetime.</p>
+  <div class="content">
+    <div class="card-grid two-grid">
+      <div class="l0-panel" style="border-left:8px solid var(--green);">
+        <div class="panel-tag">UP NEXT · VIDEO 03</div>
+        <h2>Calculate Your Real Health Score</h2>
+        <p>See exactly where your gaps are right now — before silent stress turns into a diagnosis.</p>
+      </div>
+      <div class="l0-panel reveal" style="border-left:8px solid var(--gold);">
+        <div class="panel-tag">ACTION RIGHT NOW</div>
+        <h2>Share One Reflection Below</h2>
+        <p>What did you see in your own family that you refuse to repeat? Write it down, then play Video 3.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>COACH TUSHAR RAUT · SHC</span><span><b>08</b> / 08</span></div>
+</section>
+
+
 
 
 </main></div>
