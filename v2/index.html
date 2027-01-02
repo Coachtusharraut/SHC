@@ -3,14 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SHC Presentations — V2 Index</title>
+<title>SHC Presentations — V2 Hub</title>
 <style>
   :root {
     --navy: #0B2438;
     --green: #2F6B3B;
+    --green-bg: #EAF2E6;
+    --green-border: #86B78D;
     --gold: #D49A28;
+    --yellow-bg: #FEF9E7;
+    --yellow-border: #E5B94C;
+    --yellow-ink: #92600A;
+    --red-bg: #FEF2F2;
+    --red-border: #E08A8A;
+    --red-ink: #991B1B;
     --ivory: #F6F8F5;
-    --pale: #EAF2E6;
     --ink: #17212B;
     --slate: #64748B;
     --white: #FFFFFF;
@@ -38,32 +45,85 @@
     background: var(--white);
     padding: 3px;
   }
-  header h1 { font-size: 1.4rem; font-weight: 700; }
+  header h1 { font-size: 1.45rem; font-weight: 700; }
   header p { font-size: 0.9rem; color: #CBD5E1; margin-top: 2px; }
   main {
-    max-width: 1120px;
+    max-width: 1140px;
     margin: 0 auto;
-    padding: 32px 24px 56px;
+    padding: 28px 24px 64px;
   }
-  section {
-    margin-bottom: 32px;
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding: 12px 16px;
+    background: var(--white);
+    border: 1px solid #DCE5DD;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
   }
-  h2 {
-    font-size: 1.1rem;
+  .legend-item { display: flex; align-items: center; gap: 7px; }
+  .dot { width: 12px; height: 12px; border-radius: 999px; display: inline-block; }
+  .dot.green { background: var(--green); }
+  .dot.yellow { background: var(--gold); }
+  .dot.red { background: #DC2626; }
+  .tier {
+    margin-bottom: 40px;
+    padding: 22px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.65);
+    border: 1px solid #DCE5DD;
+  }
+  .tier-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #E2E8F0;
+  }
+  .tier-header h2 {
+    font-size: 1.25rem;
+    color: var(--navy);
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+  .tier-badge {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .tier-badge.ready { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .tier-badge.planned-gold { background: var(--yellow-bg); color: var(--yellow-ink); border: 1px solid var(--yellow-border); }
+  .tier-badge.planned-diamond { background: var(--red-bg); color: var(--red-ink); border: 1px solid var(--red-border); }
+  section.module { margin-bottom: 24px; }
+  section.module:last-child { margin-bottom: 0; }
+  h3.module-title {
+    font-size: 1.02rem;
     color: var(--navy);
     border-left: 4px solid var(--green);
     padding-left: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
+  h3.module-title.gold { border-left-color: var(--gold); }
+  h3.module-title.diamond { border-left-color: #DC2626; }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
     gap: 12px;
   }
   a.card {
     display: block;
     background: var(--white);
-    border: 1px solid #DCE5DD;
+    border: 1.5px solid var(--green-border);
     border-radius: 10px;
     padding: 14px 16px;
     text-decoration: none;
@@ -81,7 +141,7 @@
     font-weight: 700;
     letter-spacing: 0.04em;
     color: var(--green);
-    background: var(--pale);
+    background: var(--green-bg);
     padding: 2px 8px;
     border-radius: 999px;
     margin-bottom: 6px;
@@ -98,31 +158,37 @@
     color: var(--slate);
     margin-top: 4px;
   }
-  .badge-skip {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: #92400E;
-    background: #FEF3C7;
-    border: 1px solid #FDE68A;
-    padding: 2px 9px;
-    border-radius: 999px;
-    margin-left: 8px;
-    vertical-align: middle;
-  }
   a.card.muted {
-    opacity: 0.72;
+    opacity: 0.78;
     border-style: dashed;
+    border-color: var(--yellow-border);
+    background: var(--yellow-bg);
   }
   a.card.muted .code {
-    color: #92400E;
-    background: #FEF3C7;
+    color: var(--yellow-ink);
+    background: #FDE68A;
+  }
+  a.card.pending-yellow {
+    background: var(--yellow-bg);
+    border: 1.5px dashed var(--yellow-border);
+  }
+  a.card.pending-yellow .code {
+    color: var(--yellow-ink);
+    background: #FDE68A;
+  }
+  a.card.pending-red {
+    background: var(--red-bg);
+    border: 1.5px dashed var(--red-border);
+  }
+  a.card.pending-red .code {
+    color: var(--red-ink);
+    background: #FECACA;
   }
   footer {
     text-align: center;
     font-size: 0.8rem;
     color: var(--slate);
-    padding: 16px 24px 32px;
+    padding: 16px 24px 36px;
   }
 </style>
 </head>
@@ -130,74 +196,138 @@
   <header>
     <img src="shc-logo.jpg" alt="SHC Logo" />
     <div>
-      <h1>SHC Presentations — V2</h1>
-      <p>All 24 standardized presentation decks (348 slides) &middot; Bottom-right camera safe zone: 410&times;265px</p>
+      <h1>SHC Presentations — V2 Overall Hub</h1>
+      <p>L0 (₹499 Basic) &middot; L1 (Silver Membership) &middot; Gold Membership &middot; Diamond Membership</p>
     </div>
   </header>
 
   <main>
-    <section>
-      <h2>Day 01 (D01) &mdash; Core</h2>
-      <div class="grid">
-        <a class="card" href="D01V01.html"><span class="code">D01 &middot; V01</span><span class="title">Orientation</span><span class="meta">12 slides</span></a>
-        <a class="card" href="D01V02.html"><span class="code">D01 &middot; V02</span><span class="title">Six-Step Health Model</span><span class="meta">12 slides</span></a>
-        <a class="card muted" href="D01V03.html"><span class="code">D01 &middot; V03 &middot; Video Only</span><span class="title">Self-Discovery Starting Point</span><span class="meta">20 slides &middot; No deck needed</span></a>
-        <a class="card" href="D01V04.html"><span class="code">D01 &middot; V04</span><span class="title">90-Day Goal Card</span><span class="meta">20 slides</span></a>
-        <a class="card" href="D01V05.html"><span class="code">D01 &middot; V05</span><span class="title">Community Rules &amp; Commitment</span><span class="meta">20 slides</span></a>
-      </div>
-    </section>
+    <div class="legend">
+      <div class="legend-item"><span class="dot green"></span> Ready / Completed Presentation</div>
+      <div class="legend-item"><span class="dot yellow"></span> Yet to Create (Planned — Gold / Video Only)</div>
+      <div class="legend-item"><span class="dot red"></span> Yet to Create (Planned — Diamond)</div>
+    </div>
 
-    <section>
-      <h2>Day 02 (D02) &mdash; Core</h2>
-      <div class="grid">
-        <a class="card" href="D02V01.html"><span class="code">D02 &middot; V01</span><span class="title">Six Foundational Capabilities</span><span class="meta">20 slides</span></a>
-        <a class="card" href="D02V02.html"><span class="code">D02 &middot; V02</span><span class="title">What You Eat</span><span class="meta">11 slides</span></a>
-        
-        <a class="card" href="D02V03.html"><span class="code">D02 &middot; V03</span><span class="title">How You Eat</span><span class="meta">19 slides</span></a>
-        <a class="card" href="D02V04.html"><span class="code">D02 &middot; V04</span><span class="title">Activity/Exercise</span><span class="meta">14 slides</span></a>
-        <a class="card" href="D02V05.html"><span class="code">D02 &middot; V05</span><span class="title">Six Acceleration Tips</span><span class="meta">13 slides</span></a>
+    <!-- LEVEL 0 -->
+    <div class="tier">
+      <div class="tier-header">
+        <h2>Level 0 (L0) &mdash; ₹499 Basic Course</h2>
+        <span class="tier-badge ready">6 Decks Ready</span>
       </div>
-    </section>
+      <section class="module">
+        <div class="grid">
+          <a class="card" href="L0V01.html"><span class="code">L0 &middot; V01 &middot; Ready</span><span class="title">Welcome &amp; Quick Start</span><span class="meta">7 slides &middot; 10–12 mins</span></a>
+          <a class="card" href="L0V02.html"><span class="code">L0 &middot; V02 &middot; Ready</span><span class="title">The Six-Step Health Model</span><span class="meta">6 slides &middot; 12 mins</span></a>
+          <a class="card" href="L0V03.html"><span class="code">L0 &middot; V03 &middot; Ready</span><span class="title">Your Starting Point &amp; 1 Big Goal</span><span class="meta">5 slides &middot; 10 mins</span></a>
+          <a class="card" href="L0V04.html"><span class="code">L0 &middot; V04 &middot; Ready</span><span class="title">What &amp; How You Eat (Foundations)</span><span class="meta">5 slides &middot; 15 mins</span></a>
+          <a class="card" href="L0V05.html"><span class="code">L0 &middot; V05 &middot; Ready</span><span class="title">Movement, Sleep &amp; Body Clock</span><span class="meta">5 slides &middot; 12–15 mins</span></a>
+          <a class="card" href="L0V06.html"><span class="code">L0 &middot; V06 &middot; Ready</span><span class="title">Your Action Plan + Next Step (L1 Invite)</span><span class="meta">5 slides &middot; 10–12 mins</span></a>
+        </div>
+      </section>
+    </div>
 
-    <section>
-      <h2>Day 03 (D03) &mdash; Core</h2>
-      <div class="grid">
-        <a class="card" href="D03V01.html"><span class="code">D03 &middot; V01</span><span class="title">Sleep</span><span class="meta">12 slides</span></a>
-        <a class="card" href="D03V02.html"><span class="code">D03 &middot; V02</span><span class="title">Emotions</span><span class="meta">17 slides</span></a>
-        <a class="card" href="D03V03.html"><span class="code">D03 &middot; V03</span><span class="title">Environment</span><span class="meta">16 slides</span></a>
-        <a class="card" href="D03V04.html"><span class="code">D03 &middot; V04</span><span class="title">Growth Stages</span><span class="meta">16 slides</span></a>
-        <a class="card" href="D03V05.html"><span class="code">D03 &middot; V05</span><span class="title">Next 90 Days</span><span class="meta">18 slides</span></a>
+    <!-- LEVEL 1: SILVER MEMBERSHIP -->
+    <div class="tier">
+      <div class="tier-header">
+        <h2>Level 1 (L1) &mdash; Silver Membership</h2>
+        <span class="tier-badge ready">24 Decks &middot; 348 Slides</span>
       </div>
-    </section>
 
-    <section>
-      <h2>Bonus 01 (B01) &mdash; Smart Fat-Loss Blueprint</h2>
-      <div class="grid">
-        <a class="card" href="B01V01.html"><span class="code">B01 &middot; V01</span><span class="title">Intro</span><span class="meta">7 slides</span></a>
-        <a class="card" href="B01V02.html"><span class="code">B01 &middot; V02</span><span class="title">Core Content</span><span class="meta">24 slides</span></a>
-        <a class="card" href="B01V03.html"><span class="code">B01 &middot; V03</span><span class="title">Implementation Outro</span><span class="meta">9 slides</span></a>
-      </div>
-    </section>
+      <section class="module">
+        <h3 class="module-title">Day 01 (D01) &mdash; Core</h3>
+        <div class="grid">
+          <a class="card" href="D01V01.html"><span class="code">D01 &middot; V01 &middot; Ready</span><span class="title">Orientation</span><span class="meta">12 slides</span></a>
+          <a class="card" href="D01V02.html"><span class="code">D01 &middot; V02 &middot; Ready</span><span class="title">Six-Step Health Model</span><span class="meta">12 slides</span></a>
+          <a class="card muted" href="D01V03.html"><span class="code">D01 &middot; V03 &middot; Video Only</span><span class="title">Self-Discovery Starting Point</span><span class="meta">20 slides &middot; No deck needed</span></a>
+          <a class="card" href="D01V04.html"><span class="code">D01 &middot; V04 &middot; Ready</span><span class="title">90-Day Goal Card</span><span class="meta">20 slides</span></a>
+          <a class="card" href="D01V05.html"><span class="code">D01 &middot; V05 &middot; Ready</span><span class="title">Community Rules &amp; Commitment</span><span class="meta">20 slides</span></a>
+        </div>
+      </section>
 
-    <section>
-      <h2>Bonus 02 (B02) &mdash; Break Free From Negative Thinking</h2>
-      <div class="grid">
-        <a class="card" href="B02V01.html"><span class="code">B02 &middot; V01</span><span class="title">Intro</span><span class="meta">7 slides</span></a>
-        <a class="card" href="B02V02.html"><span class="code">B02 &middot; V02</span><span class="title">Core Content</span><span class="meta">33 slides</span></a>
-        <a class="card" href="B02V03.html"><span class="code">B02 &middot; V03</span><span class="title">Outro</span><span class="meta">8 slides</span></a>
-      </div>
-    </section>
+      <section class="module">
+        <h3 class="module-title">Day 02 (D02) &mdash; Core</h3>
+        <div class="grid">
+          <a class="card" href="D02V01.html"><span class="code">D02 &middot; V01 &middot; Ready</span><span class="title">Six Foundational Capabilities</span><span class="meta">20 slides</span></a>
+          <a class="card" href="D02V02.html"><span class="code">D02 &middot; V02 &middot; Ready</span><span class="title">What You Eat</span><span class="meta">11 slides</span></a>
+          <a class="card" href="D02V03.html"><span class="code">D02 &middot; V03 &middot; Ready</span><span class="title">How You Eat</span><span class="meta">19 slides</span></a>
+          <a class="card" href="D02V04.html"><span class="code">D02 &middot; V04 &middot; Ready</span><span class="title">Activity/Exercise</span><span class="meta">14 slides</span></a>
+          <a class="card" href="D02V05.html"><span class="code">D02 &middot; V05 &middot; Ready</span><span class="title">Six Acceleration Tips</span><span class="meta">13 slides</span></a>
+        </div>
+      </section>
 
-    <section>
-      <h2>Bonus 03 (B03) &mdash; Reversing Lifestyle Diseases Naturally</h2>
-      <div class="grid">
-        <a class="card" href="B03V01.html"><span class="code">B03 &middot; V01</span><span class="title">Intro</span><span class="meta">7 slides</span></a>
-        <a class="card" href="B03V02.html"><span class="code">B03 &middot; V02</span><span class="title">Core Content</span><span class="meta">20 slides</span></a>
-        <a class="card" href="B03V03.html"><span class="code">B03 &middot; V03</span><span class="title">Outro</span><span class="meta">8 slides</span></a>
+      <section class="module">
+        <h3 class="module-title">Day 03 (D03) &mdash; Core</h3>
+        <div class="grid">
+          <a class="card" href="D03V01.html"><span class="code">D03 &middot; V01 &middot; Ready</span><span class="title">Sleep</span><span class="meta">12 slides</span></a>
+          <a class="card" href="D03V02.html"><span class="code">D03 &middot; V02 &middot; Ready</span><span class="title">Emotions</span><span class="meta">17 slides</span></a>
+          <a class="card" href="D03V03.html"><span class="code">D03 &middot; V03 &middot; Ready</span><span class="title">Environment</span><span class="meta">16 slides</span></a>
+          <a class="card" href="D03V04.html"><span class="code">D03 &middot; V04 &middot; Ready</span><span class="title">Growth Stages</span><span class="meta">16 slides</span></a>
+          <a class="card" href="D03V05.html"><span class="code">D03 &middot; V05 &middot; Ready</span><span class="title">Next 90 Days</span><span class="meta">18 slides</span></a>
+        </div>
+      </section>
+
+      <section class="module">
+        <h3 class="module-title">Bonus 01 (B01) &mdash; Smart Fat-Loss Blueprint</h3>
+        <div class="grid">
+          <a class="card" href="B01V01.html"><span class="code">B01 &middot; V01 &middot; Ready</span><span class="title">Intro</span><span class="meta">7 slides</span></a>
+          <a class="card" href="B01V02.html"><span class="code">B01 &middot; V02 &middot; Ready</span><span class="title">Core Content</span><span class="meta">24 slides</span></a>
+          <a class="card" href="B01V03.html"><span class="code">B01 &middot; V03 &middot; Ready</span><span class="title">Implementation Outro</span><span class="meta">9 slides</span></a>
+        </div>
+      </section>
+
+      <section class="module">
+        <h3 class="module-title">Bonus 02 (B02) &mdash; Break Free From Negative Thinking</h3>
+        <div class="grid">
+          <a class="card" href="B02V01.html"><span class="code">B02 &middot; V01 &middot; Ready</span><span class="title">Intro</span><span class="meta">7 slides</span></a>
+          <a class="card" href="B02V02.html"><span class="code">B02 &middot; V02 &middot; Ready</span><span class="title">Core Content</span><span class="meta">33 slides</span></a>
+          <a class="card" href="B02V03.html"><span class="code">B02 &middot; V03 &middot; Ready</span><span class="title">Outro</span><span class="meta">8 slides</span></a>
+        </div>
+      </section>
+
+      <section class="module">
+        <h3 class="module-title">Bonus 03 (B03) &mdash; Reversing Lifestyle Diseases Naturally</h3>
+        <div class="grid">
+          <a class="card" href="B03V01.html"><span class="code">B03 &middot; V01 &middot; Ready</span><span class="title">Intro</span><span class="meta">7 slides</span></a>
+          <a class="card" href="B03V02.html"><span class="code">B03 &middot; V02 &middot; Ready</span><span class="title">Core Content</span><span class="meta">20 slides</span></a>
+          <a class="card" href="B03V03.html"><span class="code">B03 &middot; V03 &middot; Ready</span><span class="title">Outro</span><span class="meta">8 slides</span></a>
+        </div>
+      </section>
+    </div>
+
+    <!-- GOLD MEMBERSHIP -->
+    <div class="tier">
+      <div class="tier-header">
+        <h2>Level 2 (L2) &mdash; Gold Membership</h2>
+        <span class="tier-badge planned-gold">Yet to Create</span>
       </div>
-    </section>
+      <section class="module">
+        <h3 class="module-title gold">Gold Core Modules (Reserved URLs)</h3>
+        <div class="grid">
+          <a class="card pending-yellow" href="G01V01.html"><span class="code">G01 &middot; V01 &middot; Yet to Create</span><span class="title">Gold Welcome &amp; Deep Implementation</span><span class="meta">Reserved: G01V01.html</span></a>
+          <a class="card pending-yellow" href="G01V02.html"><span class="code">G01 &middot; V02 &middot; Yet to Create</span><span class="title">Personalized Nutrition &amp; Blood Markers</span><span class="meta">Reserved: G01V02.html</span></a>
+          <a class="card pending-yellow" href="G01V03.html"><span class="code">G01 &middot; V03 &middot; Yet to Create</span><span class="title">Advanced Training &amp; Metabolic Health</span><span class="meta">Reserved: G01V03.html</span></a>
+          <a class="card pending-yellow" href="G01V04.html"><span class="code">G01 &middot; V04 &middot; Yet to Create</span><span class="title">Weekly Accountability &amp; Habit Mastery</span><span class="meta">Reserved: G01V04.html</span></a>
+        </div>
+      </section>
+    </div>
+
+    <!-- DIAMOND MEMBERSHIP -->
+    <div class="tier">
+      <div class="tier-header">
+        <h2>Level 3 (L3) &mdash; Diamond Membership</h2>
+        <span class="tier-badge planned-diamond">Yet to Create</span>
+      </div>
+      <section class="module">
+        <h3 class="module-title diamond">Diamond Leadership &amp; 1-on-1 Mastery (Reserved URLs)</h3>
+        <div class="grid">
+          <a class="card pending-red" href="DM01V01.html"><span class="code">DM01 &middot; V01 &middot; Yet to Create</span><span class="title">Diamond Orientation &amp; 1-on-1 Roadmap</span><span class="meta">Reserved: DM01V01.html</span></a>
+          <a class="card pending-red" href="DM01V02.html"><span class="code">DM01 &middot; V02 &middot; Yet to Create</span><span class="title">Peak Longevity &amp; Bio-Optimization</span><span class="meta">Reserved: DM01V02.html</span></a>
+          <a class="card pending-red" href="DM01V03.html"><span class="code">DM01 &middot; V03 &middot; Yet to Create</span><span class="title">Legacy Health &amp; Annual Review</span><span class="meta">Reserved: DM01V03.html</span></a>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer>SHC V2 Presentation Library &middot; 24 Decks &middot; 348 Slides</footer>
+  <footer>SHC V2 Overall Presentation Hub &middot; L0 (6 Ready) &middot; L1 Silver (24 Ready) &middot; Gold (Planned) &middot; Diamond (Planned)</footer>
 </body>
 </html>

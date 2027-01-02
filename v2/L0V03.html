@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>L0V03 — Your Starting Point &amp; 1 Big Goal | SHC V2</title>
+<style>
+  :root {
+    --navy: #0B2438;
+    --green: #2F6B3B;
+    --gold: #D49A28;
+    --ivory: #F6F8F5;
+    --pale: #EAF2E6;
+    --ink: #17212B;
+    --slate: #475569;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #061522;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+  }
+  .deck { position: relative; width: 100vw; height: 100vh; }
+  .slide {
+    position: absolute; inset: 0; display: none;
+    background: var(--ivory); padding: 42px 56px;
+  }
+  .slide.active { display: block; }
+  .slide.cover.dark { background: var(--navy); color: var(--white); }
+  .slide.cover.light { background: var(--ivory); color: var(--navy); }
+  .brand-row {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 24px;
+  }
+  .logo-box {
+    width: 56px; height: 56px; border-radius: 10px;
+    overflow: hidden; background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+  .deck-pill {
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em;
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--pale); color: var(--green);
+  }
+  .slide.cover.dark .deck-pill { background: rgba(212,154,40,0.2); color: #FDE68A; }
+  .cover-body {
+    position: absolute; left: 56px; right: 452px; max-width: 1388px; top: 50%;
+    transform: translateY(-45%);
+  }
+  .kicker {
+    font-size: 0.9rem; font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--green); margin-bottom: 12px;
+  }
+  .slide.cover.dark .kicker { color: var(--gold); }
+  h1 { font-size: clamp(2.4rem, 4.4vw, 4rem); line-height: 1.1; margin-bottom: 18px; }
+  .subtitle { font-size: clamp(1.15rem, 1.8vw, 1.6rem); opacity: 0.86; margin-bottom: 30px; }
+  .cover-meta { font-size: 0.95rem; opacity: 0.72; font-weight: 600; }
+  .slide:not(.cover) .content {
+    position: absolute; left: 56px; right: 452px; max-width: 1388px;
+    top: 124px; bottom: 72px;
+    display: flex; flex-direction: column; justify-content: flex-start;
+    margin-left: 0; padding-left: 0;
+  }
+  h2 {
+    font-size: clamp(1.8rem, 2.8vw, 2.55rem); color: var(--navy);
+    line-height: 1.15; margin-bottom: 24px;
+  }
+  .list-stack { display: flex; flex-direction: column; gap: 16px; }
+  .item {
+    background: var(--white); border-left: 5px solid var(--green);
+    border-radius: 10px; padding: 18px 22px;
+    box-shadow: 0 3px 10px rgba(11,36,56,0.06);
+  }
+  .item h3 { font-size: 1.18rem; color: var(--navy); margin-bottom: 4px; }
+  .item p { font-size: 1rem; color: var(--slate); line-height: 1.45; }
+  .cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card {
+    background: var(--white); border: 1px solid #DCE5DD;
+    border-top: 5px solid var(--green); border-radius: 12px;
+    padding: 22px; box-shadow: 0 4px 14px rgba(11,36,56,0.06);
+  }
+  .card .tag {
+    display: inline-block; font-size: 0.78rem; font-weight: 800;
+    color: var(--green); background: var(--pale);
+    padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .card h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 8px; }
+  .card p { font-size: 0.98rem; color: var(--slate); line-height: 1.5; }
+  .bottom-insight {
+    margin-top: 24px; align-self: flex-start;
+    background: var(--navy); color: var(--white);
+    border-left: 5px solid var(--gold);
+    border-radius: 8px; padding: 14px 20px;
+    font-size: 1.02rem; font-weight: 600;
+  }
+  .footer {
+    position: absolute; left: 56px; right: 452px; max-width: 1388px; bottom: 24px;
+    font-size: 0.85rem; color: var(--slate); font-weight: 600;
+  }
+  .webcam-safe {
+    position: absolute; bottom: 18px; right: 18px;
+    width: 410px; height: 265px;
+    border: 2px dashed rgba(11,36,56,0.16);
+    border-radius: 12px; pointer-events: none;
+  }
+  .slide.cover.dark .webcam-safe { border-color: rgba(255,255,255,0.2); }
+  .reveal { opacity: 0; transform: translateY(10px); transition: opacity 0.25s ease, transform 0.25s ease; }
+  .reveal.shown { opacity: 1; transform: translateY(0); }
+  .hud {
+    position: fixed; top: 18px; right: 24px; z-index: 50;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hud a, .hud button {
+    background: rgba(11,36,56,0.86); color: #fff; border: none;
+    padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
+    cursor: pointer; text-decoration: none;
+  }
+  .hud a:hover, .hud button:hover { background: var(--green); }
+</style>
+</head>
+<body>
+<div class="hud">
+  <a href="index.html">&#8592; Hub</a>
+  <button id="prevBtn" type="button">&#8592;</button>
+  <button id="nextBtn" type="button">&#8594;</button>
+</div>
+<main class="deck">
+
+  <section class="slide cover dark active" data-index="1">
+    <div class="brand-row">
+      <div class="logo-box"><img src="shc-logo.jpg" alt="SHC" /></div>
+      <span class="deck-pill">L0 · V03 &middot; 10 mins</span>
+    </div>
+    <div class="cover-body">
+      <div class="kicker">Smart Health Club &middot; Level 0 (₹499 Basic Course)</div>
+      <h1>Your Starting Point &amp; 1 Big Goal</h1>
+      <p class="subtitle">Turn Vague Wishes Into a Clear 30-Day Target</p>
+      <div class="cover-meta">Coach Tushar Raut &middot; Slide 1 / 5</div>
+    </div>
+    <div class="webcam-safe" aria-hidden="true"></div>
+  </section>
+  <section class="slide" data-index="2">
+    <div class="brand-row">
+      <div class="logo-box"><img src="shc-logo.jpg" alt="SHC" /></div>
+      <span class="deck-pill">L0 · V03 &middot; Your Starting Point &amp; 1 Big Goal</span>
+    </div>
+    <div class="content">
+      <div class="kicker">Honest Baseline</div>
+      <h2>Start Where You Are, Not Where You Wish</h2>
+      <div class="list-stack"><div class="item reveal"><h3>Zero Guilt</h3><p>Past stops and starts are just data — not proof that you can&#x27;t do it.</p></div><div class="item reveal"><h3>Track 3 Signals</h3><p>Weight/waist, afternoon energy level, and sleep quality.</p></div><div class="item reveal"><h3>Take a Snapshot</h3><p>Write today&#x27;s numbers down so you can celebrate progress in 30 days.</p></div></div>
+      <div class="bottom-insight reveal">What gets measured clearly gets improved calmly.</div>
+    </div>
+    <div class="footer">Smart Health Club &middot; Level 0 (₹499 Basic Course) &nbsp;|&nbsp; Slide 2 / 5</div>
+    <div class="webcam-safe" aria-hidden="true"></div>
+  </section>
+  <section class="slide" data-index="3">
+    <div class="brand-row">
+      <div class="logo-box"><img src="shc-logo.jpg" alt="SHC" /></div>
+      <span class="deck-pill">L0 · V03 &middot; Your Starting Point &amp; 1 Big Goal</span>
+    </div>
+    <div class="content">
+      <div class="kicker">Goal Clarity</div>
+      <h2>Outcome Goal vs. Process Habit</h2>
+      <div class="cards-2"><div class="card reveal"><h3>Outcome (Result)</h3><p>Lose 2–3 kg, drop 1 inch off waist, wake up refreshed without alarm fatigue.</p></div><div class="card reveal"><h3>Process (Daily Action)</h3><p>Walk 20 mins after dinner, eat protein at breakfast, screens off by 10:30 PM.</p></div></div>
+      <div class="bottom-insight reveal">You don&#x27;t control the scale today — you control your daily process.</div>
+    </div>
+    <div class="footer">Smart Health Club &middot; Level 0 (₹499 Basic Course) &nbsp;|&nbsp; Slide 3 / 5</div>
+    <div class="webcam-safe" aria-hidden="true"></div>
+  </section>
+  <section class="slide" data-index="4">
+    <div class="brand-row">
+      <div class="logo-box"><img src="shc-logo.jpg" alt="SHC" /></div>
+      <span class="deck-pill">L0 · V03 &middot; Your Starting Point &amp; 1 Big Goal</span>
+    </div>
+    <div class="content">
+      <div class="kicker">Your 30-Day Goal Card</div>
+      <h2>Fill in These 4 Lines Right Now</h2>
+      <div class="list-stack"><div class="item reveal"><h3>My 1 Big Goal</h3><p>The single health result I want most in the next 30 days.</p></div><div class="item reveal"><h3>My Top 2 Daily Habits</h3><p>Two small actions I can do even on my busiest day.</p></div><div class="item reveal"><h3>My Biggest Obstacle</h3><p>The #1 thing that usually breaks my routine — and my backup plan.</p></div><div class="item reveal"><h3>My Reward</h3><p>A healthy celebration when I hit 80% consistency.</p></div></div>
+      <div class="bottom-insight reveal">Keep your Goal Card where you see it every single morning.</div>
+    </div>
+    <div class="footer">Smart Health Club &middot; Level 0 (₹499 Basic Course) &nbsp;|&nbsp; Slide 4 / 5</div>
+    <div class="webcam-safe" aria-hidden="true"></div>
+  </section>
+  <section class="slide" data-index="5">
+    <div class="brand-row">
+      <div class="logo-box"><img src="shc-logo.jpg" alt="SHC" /></div>
+      <span class="deck-pill">L0 · V03 &middot; Your Starting Point &amp; 1 Big Goal</span>
+    </div>
+    <div class="content">
+      <div class="kicker">Up Next</div>
+      <h2>Video 04: What &amp; How You Eat (Foundations)</h2>
+      <div class="list-stack"><div class="item reveal"><h3>Simple Plate Rule</h3><p>No calorie counting apps or weird imported foods required.</p></div><div class="item reveal"><h3>Indian Kitchen Swaps</h3><p>Practical upgrades for dal, roti, rice, tea, and snacks.</p></div><div class="item reveal"><h3>Meal Timing</h3><p>How eating rhythm transforms digestion and cravings.</p></div></div>
+      <div class="bottom-insight reveal">Next, let&#x27;s fix the biggest lever for energy and fat loss: your food.</div>
+    </div>
+    <div class="footer">Smart Health Club &middot; Level 0 (₹499 Basic Course) &nbsp;|&nbsp; Slide 5 / 5</div>
+    <div class="webcam-safe" aria-hidden="true"></div>
+  </section>
+</main>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let cur = 0;
+  function getReveals(s) { return Array.from(s.querySelectorAll('.reveal')); }
+  function showSlide(i) {
+    slides[cur].classList.remove('active');
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides[cur].classList.add('active');
+    getReveals(slides[cur]).forEach(el => el.classList.remove('shown'));
+  }
+  function nextStep() {
+    const pending = getReveals(slides[cur]).find(el => !el.classList.contains('shown'));
+    if (pending) { pending.classList.add('shown'); return; }
+    if (cur < slides.length - 1) showSlide(cur + 1);
+  }
+  function prevStep() {
+    const shown = getReveals(slides[cur]).filter(el => el.classList.contains('shown'));
+    if (shown.length) { shown[shown.length - 1].classList.remove('shown'); return; }
+    if (cur > 0) {
+      showSlide(cur - 1);
+      getReveals(slides[cur]).forEach(el => el.classList.add('shown'));
+    }
+  }
+  document.getElementById('nextBtn').addEventListener('click', nextStep);
+  document.getElementById('prevBtn').addEventListener('click', prevStep);
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); nextStep(); }
+    if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prevStep(); }
+  });
+</script>
+</body>
+</html>

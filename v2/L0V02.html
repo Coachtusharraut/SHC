@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>L0V02 — The Six-Step Health Model | SHC V2</title>
+<style>
+  :root {
+    --navy: #0B2438;
+    --green: #2F6B3B;
+    --gold: #D49A28;
+    --ivory: #F6F8F5;
+    --pale: #EAF2E6;
+    --ink: #17212B;
+    --slate: #475569;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #061522;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+  }
+  .deck { position: relative; width: 100vw; height: 100vh; }
+  .slide {
+    position: absolute; inset: 0; display: none;
+    background: var(--ivory); padding: 42px 56px;
+  }
+  .slide.active { display: block; }
+  .slide.cover.dark { background: var(--navy); color: var(--white); }
+  .slide.cover.light { background: var(--ivory); color: var(--navy); }
+  .brand-row {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 24px;
+  }
+  .logo-box {
+    width: 56px; height: 56px; border-radius: 10px;
+    overflow: hidden; background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+  .deck-pill {
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em;
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--pale); color: var(--green);
+  }
+  .slide.cover.dark .deck-pill { background: rgba(212,154,40,0.2); color: #FDE68A; }
+  .cover-body {
+    position: absolute; left: 56px; right: 452px; max-width: 1388px; top: 50%;
+    transform: translateY(-45%);
+  }
+  .kicker {
+    font-size: 0.9rem; font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--green); margin-bottom: 12px;
+  }
+  .slide.cover.dark .kicker { color: var(--gold); }
+  h1 { font-size: clamp(2.4rem, 4.4vw, 4rem); line-height: 1.1; margin-bottom: 18px; }
+  .subtitle { font-size: clamp(1.15rem, 1.8vw, 1.6rem); opacity: 0.86; margin-bottom: 30px; }
+  .cover-meta { font-size: 0.95rem; opacity: 0.72; font-weight: 600; }
+  .slide:not(.cover) .content {
+    position: absolute; left: 56px; right: 452px; max-width: 1388px;
+    top: 124px; bottom: 72px;
+    display: flex; flex-direction: column; justify-content: flex-start;
+    margin-left: 0; padding-left: 0;
+  }
+  h2 {
+    font-size: clamp(1.8rem, 2.8vw, 2.55rem); color: var(--navy);
+    line-height: 1.15; margin-bottom: 24px;
+  }
+  .list-stack { display: flex; flex-direction: column; gap: 16px; }
+  .item {
+    background: var(--white); border-left: 5px solid var(--green);
+    border-radius: 10px; padding: 18px 22px;
+    box-shadow: 0 3px 10px rgba(11,36,56,0.06);
+  }
+  .item h3 { font-size: 1.18rem; color: var(--navy); margin-bottom: 4px; }
+  .item p { font-size: 1rem; color: var(--slate); line-height: 1.45; }
+  .cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card {
+    background: var(--white); border: 1px solid #DCE5DD;
+    border-top: 5px solid var(--green); border-radius: 12px;
+    padding: 22px; box-shadow: 0 4px 14px rgba(11,36,56,0.06);
+  }
+  .card .tag {
+    display: inline-block; font-size: 0.78rem; font-weight: 800;
+    color: var(--green); background: var(--pale);
+    padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .card h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 8px; }
+  .card p { font-size: 0.98rem; color: var(--slate); line-height: 1.5; }
+  .bottom-insight {
+    margin-top: 24px; align-self: flex-start;
+    background: var(--navy); color: var(--white);
+    border-left: 5px solid var(--gold);
+    border-radius: 8px; padding: 14px 20px;
+    font-size: 1.02rem; font-weight: 600;
+  }
+  .footer {
+    position: absolute; left: 56px; right: 452px; max-width: 1388px; bottom: 24px;
+    font-size: 0.85rem; color: var(--slate); font-weight: 600;
+  }
+  .webcam-safe {
+    position: absolute; bottom: 18px; right: 18px;
+    width: 410px; height: 265px;
+    border: 2px dashed rgba(11,36,56,0.16);
+    border-radius: 12px; pointer-events: none;
+  }
+  .slide.cover.dark .webcam-safe { border-color: rgba(255,255,255,0.2); }
+  .reveal { opacity: 0; transform: translateY(10px); transition: opacity 0.25s ease, transform 0.25s ease; }
+  .reveal.shown { opacity: 1; transform: translateY(0); }
+  .hud {
+    position: fixed; top: 18px; right: 24px; z-index: 50;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hud a, .hud button {
+    background: rgba(11,36,56,0.86); color: #fff; border: none;
+    padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
+    cursor: pointer; text-decoration: none;
+  }
+  .hud a:hover, .hud button:hover { background: var(--green); }
+</style>
+</head>
+<body>
+<div class="hud">
+  <a href="index.html">&#8592; Hub</a>
+  <button id="prevBtn" type="button">&#8592;</button>
+  <button id="nextBtn" type="button">&#8594;</button>
+</div>
+<main class="deck">
+
+  <section class="slide cover light active" data-index="1">
+    <div class="brand-row">
+      <div class="logo-box"><img src="shc-logo.jpg" alt="SHC" /></div>
+      <span class="deck-pill">L0 · V02 &middot; 12 mins</span>
+    </div>
+    <div class="cover-body">
+      <div class="kicker">Smart Health Club &middot; Level 0 (₹499 Basic Course)</div>
+      <h1>The Six-Step Health Model</h1>
+      <p class="subtitle">The Simple Framework Behind Lasting Energy &amp; Fat Loss</p>
+      <div class="cover-meta">Coach Tushar Raut &middot; Slide 1 / 6</div>
+    </div>
+    <div class="webcam-safe" aria-hidden="true"></div>
+  </section>
+  <section class="slide" data-index="2">
+    <div class="brand-row">
+      <div class="logo-box"><img src="shc-logo.jpg" alt="SHC" /></div>
+      <span class="deck-pill">L0 · V02 &middot; The Six-Step Health Model</span>
+    </div>
+    <div class="content">
+      <div class="kicker">Why Most Plans Fail</div>
+      <h2>Fixing Only Food Never Works Alone</h2>
+      <div class="list-stack"><div class="item reveal"><h3>One-Piece Trap</h3><p>Cutting calories while sleeping 5 hours triggers cravings and fatigue.</p></div><div class="item reveal"><h3>Stress &amp; Hormones</h3><p>Unchecked stress and poor circadian rhythm block fat loss.</p></div><div class="item reveal"><h3>System Thinking</h3><p>When all 6 pillars align, healthy habits feel effortless.</p></div></div>
+      <div class="bottom-insight reveal">Health is a connected system, not a single diet chart.</div>
+    </div>
+    <div class="footer">Smart Health Club &middot; Level 0 (₹499 Basic Course) &nbsp;|&nbsp; Slide 2 / 6</div>
+    <div class="webcam-safe" aria-hidden="true"></div>
+  </section>
+  <section class="slide" data-index="3">
+    <div class="brand-row">
+      <div class="logo-box"><img src="shc-logo.jpg" alt="SHC" /></div>
+      <span class="deck-pill">L0 · V02 &middot; The Six-Step Health Model</span>
+    </div>
+    <div class="content">
+      <div class="kicker">Steps 1 to 3</div>
+      <h2>Fuel, Timing &amp; Movement</h2>
+      <div class="cards-3"><div class="card reveal"><h3>1. What You Eat</h3><p>Real whole foods, adequate protein, fiber, and smart Indian swaps.</p></div><div class="card reveal"><h3>2. How You Eat</h3><p>Mindful portions, meal timing, and ending late-night snacking.</p></div><div class="card reveal"><h3>3. Activity</h3><p>Breaking long sitting cycles + simple daily walking and strength.</p></div></div>
+      <div class="bottom-insight reveal">Start with Steps 1–3 to unlock immediate physical energy.</div>
+    </div>
+    <div class="footer">Smart Health Club &middot; Level 0 (₹499 Basic Course) &nbsp;|&nbsp; Slide 3 / 6</div>
+    <div class="webcam-safe" aria-hidden="true"></div>
+  </section>
+  <section class="slide" data-index="4">
+    <div class="brand-row">
+      <div class="logo-box"><img src="shc-logo.jpg" alt="SHC" /></div>
+      <span class="deck-pill">L0 · V02 &middot; The Six-Step Health Model</span>
+    </div>
+    <div class="content">
+      <div class="kicker">Steps 4 to 6</div>
+      <h2>Recovery, Mind &amp; Environment</h2>
+      <div class="cards-3"><div class="card reveal"><h3>4. Sleep &amp; Rhythm</h3><p>Deep recovery aligned with your natural body clock.</p></div><div class="card reveal"><h3>5. Emotions</h3><p>Managing stress, emotional eating, and inner self-talk.</p></div><div class="card reveal"><h3>6. Environment</h3><p>Designing your kitchen, desk, and home so good choices win.</p></div></div>
+      <div class="bottom-insight reveal">Steps 4–6 make your results permanent.</div>
+    </div>
+    <div class="footer">Smart Health Club &middot; Level 0 (₹499 Basic Course) &nbsp;|&nbsp; Slide 4 / 6</div>
+    <div class="webcam-safe" aria-hidden="true"></div>
+  </section>
+  <section class="slide" data-index="5">
+    <div class="brand-row">
+      <div class="logo-box"><img src="shc-logo.jpg" alt="SHC" /></div>
+      <span class="deck-pill">L0 · V02 &middot; The Six-Step Health Model</span>
+    </div>
+    <div class="content">
+      <div class="kicker">How to Use This Model</div>
+      <h2>Focus on Your Weakest Link</h2>
+      <div class="list-stack"><div class="item reveal"><h3>Audit All 6</h3><p>Score each pillar from 1 (struggling) to 10 (thriving).</p></div><div class="item reveal"><h3>Pick Only 1</h3><p>Do not try to fix all 6 pillars on Monday morning.</p></div><div class="item reveal"><h3>Stack Weekly</h3><p>Add the next small habit only after the first feels easy.</p></div></div>
+      <div class="bottom-insight reveal">A chain is only as strong as its weakest link.</div>
+    </div>
+    <div class="footer">Smart Health Club &middot; Level 0 (₹499 Basic Course) &nbsp;|&nbsp; Slide 5 / 6</div>
+    <div class="webcam-safe" aria-hidden="true"></div>
+  </section>
+  <section class="slide" data-index="6">
+    <div class="brand-row">
+      <div class="logo-box"><img src="shc-logo.jpg" alt="SHC" /></div>
+      <span class="deck-pill">L0 · V02 &middot; The Six-Step Health Model</span>
+    </div>
+    <div class="content">
+      <div class="kicker">Up Next</div>
+      <h2>Video 03: Your Starting Point &amp; 1 Big Goal</h2>
+      <div class="list-stack"><div class="item reveal"><h3>Self-Discovery</h3><p>Capture your honest baseline today — zero judgment.</p></div><div class="item reveal"><h3>One Clear Target</h3><p>Choose a realistic 30-day milestone you can actually hit.</p></div><div class="item reveal"><h3>Action Card</h3><p>Turn your goal into a daily 2-minute habit.</p></div></div>
+      <div class="bottom-insight reveal">Knowing where you are makes the next step obvious.</div>
+    </div>
+    <div class="footer">Smart Health Club &middot; Level 0 (₹499 Basic Course) &nbsp;|&nbsp; Slide 6 / 6</div>
+    <div class="webcam-safe" aria-hidden="true"></div>
+  </section>
+</main>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let cur = 0;
+  function getReveals(s) { return Array.from(s.querySelectorAll('.reveal')); }
+  function showSlide(i) {
+    slides[cur].classList.remove('active');
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides[cur].classList.add('active');
+    getReveals(slides[cur]).forEach(el => el.classList.remove('shown'));
+  }
+  function nextStep() {
+    const pending = getReveals(slides[cur]).find(el => !el.classList.contains('shown'));
+    if (pending) { pending.classList.add('shown'); return; }
+    if (cur < slides.length - 1) showSlide(cur + 1);
+  }
+  function prevStep() {
+    const shown = getReveals(slides[cur]).filter(el => el.classList.contains('shown'));
+    if (shown.length) { shown[shown.length - 1].classList.remove('shown'); return; }
+    if (cur > 0) {
+      showSlide(cur - 1);
+      getReveals(slides[cur]).forEach(el => el.classList.add('shown'));
+    }
+  }
+  document.getElementById('nextBtn').addEventListener('click', nextStep);
+  document.getElementById('prevBtn').addEventListener('click', prevStep);
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); nextStep(); }
+    if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prevStep(); }
+  });
+</script>
+</body>
+</html>
