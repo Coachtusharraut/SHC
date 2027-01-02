@@ -439,6 +439,107 @@ html, body { background: #F6F8F5 !important; margin: 0 !important; padding: 0 !i
 .slide.diamond .course-card {
   border-color: rgba(74,130,184,.55) !important;
 }
+
+/* === Slide 6 Compact Cards & Authentic 3D Book-Box Component (Matches Reference Mockup) === */
+.slide[data-index="5"] .four-grid {
+  align-items: stretch !important;
+  height: auto !important;
+}
+.slide[data-index="5"] .panel {
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 20px 22px !important;
+}
+/* 3D Book Box (Front + Angled Left Spine with Vertical Title) */
+.slide.gold .course-card,
+.slide.diamond .course-card {
+  position: relative !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDFDFC 78%, #F4F5F2 100%) !important;
+  border: 2px solid #D4A12A !important;
+  border-radius: 3px 12px 12px 3px !important;
+  padding: 16px 14px 12px 44px !important;
+  min-height: 150px !important;
+  box-shadow: -8px 10px 20px rgba(11,36,56,.18), 0 2px 0 rgba(255,255,255,.9) inset !important;
+  transform: perspective(900px) rotateY(-6deg) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+.slide.diamond .course-card {
+  border-color: #4A8FD6 !important;
+}
+/* Metallic Left Spine with Vertical Course Title via ::before */
+.slide.gold .course-card::before,
+.slide.diamond .course-card::before {
+  content: "GOLD" !important;
+  writing-mode: vertical-rl !important;
+  text-orientation: mixed !important;
+  transform: rotate(180deg) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 28px !important;
+  font-family: IBM Plex Mono, Consolas, monospace !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.16em !important;
+  color: #163C1A !important;
+  background: linear-gradient(180deg, #FFEFA3 0%, #E5B23A 35%, #FFF2B8 55%, #B98016 100%) !important;
+  border-right: 1px solid rgba(122,79,12,.35) !important;
+  border-radius: 3px 0 0 3px !important;
+  box-shadow: inset -3px 0 6px rgba(0,0,0,.15) !important;
+}
+.slide.diamond .course-card::before {
+  content: "DIAMOND" !important;
+  color: #0E2F54 !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #99C9F5 35%, #EBF5FF 55%, #3B78B8 100%) !important;
+  border-right: 1px solid rgba(27,68,112,.35) !important;
+}
+/* Metallic Ribbon Badge on Top-Right of Book Cover via ::after */
+.slide.gold .course-card::after,
+.slide.diamond .course-card::after {
+  content: "GOLD COURSE";
+  position: absolute;
+  top: 0;
+  right: 12px;
+  padding: 3px 7px 6px;
+  font-family: IBM Plex Mono, Consolas, monospace;
+  font-size: 8.5px;
+  font-weight: 900;
+  letter-spacing: .06em;
+  color: #4A3000;
+  background: linear-gradient(180deg, #FFF3B8 0%, #E5B23A 70%, #C58B17 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  box-shadow: 0 2px 6px rgba(0,0,0,.18);
+}
+.slide.diamond .course-card::after {
+  content: "DIAMOND COURSE";
+  color: #0B2A4D;
+  background: linear-gradient(180deg, #FFFFFF 0%, #9FD0FA 70%, #4A8FD6 100%);
+}
+/* Crisp dark-green / navy book cover typography */
+.slide.gold .course-card b,
+.slide.gold .course-card h3,
+.slide.gold .course-card .course-title {
+  color: #0F4716 !important;
+}
+.slide.diamond .course-card b,
+.slide.diamond .course-card h3,
+.slide.diamond .course-card .course-title {
+  color: #0D2F54 !important;
+}
+/* Curved gold / diamond wave accent at top of book cover */
+.slide.gold .course-card p,
+.slide.diamond .course-card p {
+  color: #475569 !important;
+  font-size: 13px !important;
+}
+/* === End 3D Book-Box Component === */
 /* === End Consistent Gold/Diamond Labels & 3D Books === */
 /* === End Clean SHC v2 D03_V05 Polish === */
 </style>
@@ -504,7 +605,7 @@ html body .stage .slide .cover-bottom {
 <section class="slide artifacts" data-index="5" data-label="KEEP WHAT YOU HAVE ALREADY CREATED">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">KEEP WHAT YOU HAVE ALREADY CREATED</div><h1 class="slide-title">Your next plan should build on this work.</h1><p class="slide-subtitle">Keep these pieces together; you do not need to start again.</p>
-<div class="content"><div class="card-grid four-grid"><article class="panel reveal"><div class="panel-tag">STARTING POINT</div><h2>Personal Health Audit</h2><p>Remember where you began and what matters most.</p></article><article class="panel reveal"><div class="panel-tag">HEALTH MAP</div><h2>SIX PILLARS OF HEALTH Map</h2><p>Keep your six areas and starting reflection in view.</p></article><article class="panel reveal"><div class="panel-tag">YOUR PLAN</div><h2>Health Upgrade Plan</h2><p>Use the habits and practical choices you selected.</p></article><article class="panel reveal"><div class="panel-tag">NEXT MILESTONE</div><h2>Growth Card + Day 3 plans</h2><p>Carry forward your stage, sleep, reset and environment actions.</p></article></div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>06</b> / 18</span></div>
+<div class="content"><div class="card-grid four-grid"><article class="panel reveal"><div class="panel-tag">STARTING POINT</div><h2>Personal Health Audit</h2><p>Remember where you began and what matters most.</p></article><article class="panel reveal"><div class="panel-tag">HEALTH MAP</div><h2>SIX PILLARS OF HEALTH Map</h2><p>Keep your six areas and starting reflection in view.</p></article><article class="panel reveal"><div class="panel-tag">YOUR PLAN</div><h2>Health Upgrade Plan</h2><p>Use the habits and practical choices you selected.</p></article><article class="panel reveal"><div class="panel-tag">NEXT 90 DAYS</div><h2>Growth Card &amp; Day 3 Actions</h2><p>Take your stage, sleep, emotion &amp; environment habits into your 90-day journey.</p></article></div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>06</b> / 18</span></div>
 <div class="notes-data" hidden>Before we plan ahead, gather your existing work: your Personal Health Audit, SIX PILLARS OF HEALTH Map, Health Upgrade Plan and Growth Card. Keep your Sleep, Emotions and Environment actions with them. They are not separate pieces of homework to forget. Together, they show your starting point, your priorities and the next practical action you chose.</div></section>
 <section class="slide framework" data-index="6" data-label="THE NEXT 90 DAYS">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
